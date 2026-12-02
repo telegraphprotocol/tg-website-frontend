@@ -29,7 +29,7 @@ const STEPS = [
   "Evaluation identifies improved performance.",
   "A new leader moves up the ranking, and the next request routes to it.",
 ];
-const DURATION = 5500;
+const DURATION = 3600;
 const TICK = 100;
 
 function Stage({

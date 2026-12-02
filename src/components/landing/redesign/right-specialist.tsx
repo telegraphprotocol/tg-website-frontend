@@ -41,7 +41,7 @@ const TASKS = [
   },
 ];
 
-const CYCLE_MS = 4000;
+const CYCLE_MS = 2800;
 
 function Rankings() {
   const { ref, inView } = useInView<HTMLDivElement>(0.2, false);
@@ -141,7 +141,7 @@ function Rankings() {
               </div>
               <div className="mt-3 h-1.5 rounded-full bg-[var(--tg-line)]">
                 <div
-                  className={`h-full rounded-full transition-[width] duration-700 ease-out ${
+                  className={`h-full rounded-full transition-[width] duration-500 ease-out ${
                     i === 0 ? "bg-emerald-500" : "bg-[var(--tg-line-strong)]"
                   }`}
                   style={{

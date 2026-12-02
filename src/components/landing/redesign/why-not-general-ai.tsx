@@ -31,7 +31,7 @@ const POINTS = [
   "Connect any model or agent by API or MCP.",
 ];
 
-const DURATION = 11000;
+const DURATION = 3600;
 const TICK = 100;
 
 // Dashes flow down while the step above is working, solid once it is done
