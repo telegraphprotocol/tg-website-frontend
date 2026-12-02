@@ -15,18 +15,19 @@ export function Anjoman() {
         query the network.
       </SectionHeading>
 
-      <Reveal delay={150} className="mt-14">
-        <AnjomanPreview />
-      </Reveal>
-
-      <Reveal delay={250} className="mt-10 text-center">
+      <Reveal delay={200} className="mt-8">
         <CtaButton
           href="https://anjoman.ai"
           target="_blank"
-          className="h-10 border border-black/10 hover:!bg-neutral-300"
+          variant="themed"
+          className="hover:!animate-none"
         >
           Try Anjoman
         </CtaButton>
+      </Reveal>
+
+      <Reveal delay={250} className="mt-12">
+        <AnjomanPreview />
       </Reveal>
     </Section>
   );
