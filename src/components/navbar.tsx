@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   Coins,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
   FileBarChart,
   FileText,
   Lightbulb,
@@ -22,10 +23,12 @@ import { THEMED_PATHS, useRedesignTheme } from "./landing/redesign/theme-context
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
 const MACHINA_REPORT_URL = "/Machina_Token_Price_Scenarios_v66.pdf";
 const MACHINA_COINGECKO_URL = "https://www.coingecko.com/en/coins/machina-2";
 const WHITEPAPER_URL = "/whitepaper";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
 const tokenReportBtnMobileClass =
   "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-amber-500/80 bg-amber-500/10 px-2 py-[9px] text-[11px] font-semibold uppercase tracking-[0.04em] text-amber-400 no-underline transition-colors hover:border-amber-400 hover:bg-amber-500/15 hover:text-amber-300";
 const anjomanBtnMobileClass =

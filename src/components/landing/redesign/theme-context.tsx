@@ -29,6 +29,7 @@ export function RedesignThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only available on the client
     if (stored === "light" || stored === "dark") setTheme(stored);
     setResolved(true);
   }, []);

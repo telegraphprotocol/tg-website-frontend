@@ -113,7 +113,7 @@ export function ToolLayerSection() {
               <AnimateOnScroll direction="up" delay={0.25}>
                 <p className="mb-8 lg:text-lg text-base leading-relaxed text-muted-foreground max-w-3xl mx-auto">
                   Telegraph wraps complex open-source AI networks into simple
-                  'Tools' for your AI Agents. Because Telegraph removes all the
+                  &apos;Tools&apos; for your AI Agents. Because Telegraph removes all the
                   blockchain complexity, the routing, the verification, and the
                   micropayments, accessing this raw intelligence takes less than
                   20 lines of code.

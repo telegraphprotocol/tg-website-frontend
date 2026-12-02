@@ -59,7 +59,7 @@ export function SignalsSection() {
           <AnimateOnScroll direction="up" delay={0.2}>
             <div className="flex flex-col gap-1 lg:max-w-md lg:text-right text-left justify-end items-center lg:items-end">
               <p className="text-muted-foreground font-medium">
-                Can't find a signal?
+                Can&apos;t find a signal?
               </p>
               <p className="text-muted-foreground">Request one.</p>
 

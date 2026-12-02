@@ -47,7 +47,7 @@ export default function TermsPage() {
             1. Acceptance of Terms
           </h2>
           <p className="text-muted-foreground">
-            By accessing and using Telegraph Protocol ("the Service"), you
+            By accessing and using Telegraph Protocol (&quot;the Service&quot;), you
             accept and agree to be bound by the terms and provision of this
             agreement. If you do not agree to abide by the above, please do not
             use this service.
@@ -58,7 +58,7 @@ export default function TermsPage() {
           <h2 className="text-2xl font-semibold mb-4">2. Use License</h2>
           <p className="text-muted-foreground mb-2">
             Permission is granted to temporarily access the materials on
-            Telegraph Protocol's website for personal, non-commercial transitory
+            Telegraph Protocol&apos;s website for personal, non-commercial transitory
             viewing only. This is the grant of a license, not a transfer of
             title, and under this license you may not:
           </p>
@@ -70,14 +70,14 @@ export default function TermsPage() {
             </li>
             <li>
               Attempt to reverse engineer any software contained on Telegraph
-              Protocol's website
+              Protocol&apos;s website
             </li>
             <li>
               Remove any copyright or other proprietary notations from the
               materials
             </li>
             <li>
-              Transfer the materials to another person or "mirror" the materials
+              Transfer the materials to another person or &quot;mirror&quot; the materials
               on any other server
             </li>
           </ul>
@@ -135,8 +135,8 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">6. Disclaimer</h2>
           <p className="text-muted-foreground">
-            The materials on Telegraph Protocol's website are provided on an 'as
-            is' basis. Telegraph Protocol makes no warranties, expressed or
+            The materials on Telegraph Protocol&apos;s website are provided on an &apos;as
+            is&apos; basis. Telegraph Protocol makes no warranties, expressed or
             implied, and hereby disclaims and negates all other warranties
             including, without limitation, implied warranties or conditions of
             merchantability, fitness for a particular purpose, or
@@ -151,7 +151,7 @@ export default function TermsPage() {
             In no event shall Telegraph Protocol or its suppliers be liable for
             any damages (including, without limitation, damages for loss of data
             or profit, or due to business interruption) arising out of the use
-            or inability to use the materials on Telegraph Protocol's website,
+            or inability to use the materials on Telegraph Protocol&apos;s website,
             even if Telegraph Protocol or a Telegraph Protocol authorized
             representative has been notified orally or in writing of the
             possibility of such damage.

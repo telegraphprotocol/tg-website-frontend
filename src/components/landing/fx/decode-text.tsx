@@ -50,6 +50,7 @@ export function DecodeText({
       else setShown(text);
     };
     // Hide content until first frame fires to avoid flash of final text
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional initial scrambled frame
     setShown(scramble(text));
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);

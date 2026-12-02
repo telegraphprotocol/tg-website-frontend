@@ -77,9 +77,9 @@ export const marketplaceQueries = {
     return []
   },
 
-  getSubnetsFromBackend: async (): Promise<any[]> => {
+  getSubnetsFromBackend: async (): Promise<unknown[]> => {
     try {
-      const response = await axios.get<any[]>(
+      const response = await axios.get<unknown[]>(
         `${BACKEND_API_URL}/api/subnets`
       )
       return response.data

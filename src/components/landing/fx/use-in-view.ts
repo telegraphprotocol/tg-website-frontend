@@ -13,6 +13,7 @@ export function useInView<T extends Element>(
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- fallback when IntersectionObserver is unavailable
       setInView(true);
       return;
     }

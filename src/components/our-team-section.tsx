@@ -56,7 +56,7 @@ export function OurTeamSection() {
               Our team.
             </h2>
             <p className="mb-4 lg:text-lg text-base leading-relaxed text-muted-foreground">
-              We're global team of early blockchain, PR, and business experts,
+              We&apos;re global team of early blockchain, PR, and business experts,
               that are building the rails for the signal economy.
             </p>
           </div>

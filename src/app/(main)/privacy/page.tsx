@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. Introduction</h2>
           <p className="text-muted-foreground">
-            Telegraph Protocol ("we," "our," or "us") is committed to protecting
+            Telegraph Protocol (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting
             your privacy. This Privacy Policy explains how we collect, use,
             disclose, and safeguard your information when you use our Service.
             Please read this Privacy Policy carefully. If you do not agree with
@@ -292,7 +292,7 @@ export default function PrivacyPage() {
             We may update this Privacy Policy from time to time in order to
             reflect changes to our practices or for other operational, legal, or
             regulatory reasons. We will notify you of any changes by posting the
-            new Privacy Policy on this page and updating the "Last updated"
+            new Privacy Policy on this page and updating the &quot;Last updated&quot;
             date.
           </p>
         </section>
