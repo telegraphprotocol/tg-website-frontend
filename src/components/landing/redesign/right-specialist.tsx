@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Bug, FileCheck, ShieldAlert, Trophy } from "lucide-react";
+import { ArrowRight, Bug, FileCheck, GraduationCap, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Reveal } from "../fx/reveal";
@@ -10,21 +10,11 @@ import { Section, SectionHeading } from "./shared";
 // Top three per intent from the live Anjoman leaderboard, epoch 101
 const TASKS = [
   {
-    label: "Fraud risk",
-    task: "Fraud risk",
-    icon: ShieldAlert,
-    top: [
-      { name: "TxLens", score: 0.858 },
-      { name: "Riskwire Fraud Risk", score: 0.357 },
-      { name: "Telegraph Intent Miner", score: 0.292 },
-    ],
-  },
-  {
     label: "Security review",
     task: "Security review",
     icon: Bug,
     top: [
-      { name: "Codewire Security Review", score: 0.201 },
+      { name: "Codewire Security Review", score: 0.321 },
       { name: "Zk Pysec", score: 0.201 },
       { name: "Telegraph Intent Miner", score: 0.175 },
     ],
@@ -37,6 +27,16 @@ const TASKS = [
       { name: "ChainSight Oracle", score: 0.97 },
       { name: "Contract Fedreg Agencies", score: 0.619 },
       { name: "A1 Preflight", score: 0.262 },
+    ],
+  },
+  {
+    label: "Academic search",
+    task: "Academic search",
+    icon: GraduationCap,
+    top: [
+      { name: "Acad Pubmed", score: 1 },
+      { name: "TxLens", score: 0.999 },
+      { name: "Sentinel Risk Oracle", score: 0.965 },
     ],
   },
 ];
@@ -101,7 +101,7 @@ function Rankings() {
 
       <div className="p-4 sm:p-5">
         <div className="text-[11px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
-          Leaderboard · Epoch 101
+          Leaderboard
         </div>
         <div className="mt-1 text-[15px] text-[var(--tg-fg)]">{t.task}</div>
 
@@ -184,16 +184,6 @@ export function RightSpecialist() {
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                 />
               </Link>
-              <a
-                href="#comparison"
-                className="group inline-flex items-center gap-2.5 rounded-sm border border-[var(--tg-line-strong)] px-[18px] py-[11px] text-[14px] font-medium leading-none text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-line)]"
-              >
-                Why not just use Claude or ChatGPT?
-                <ArrowRight
-                  aria-hidden
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </a>
             </div>
             <div className="mt-6 grid max-w-[490px] gap-1 border-l-2 border-[var(--tg-line-strong)] pl-3 text-[12px] leading-[1.6]">
               <strong className="font-medium text-[var(--tg-fg)]">

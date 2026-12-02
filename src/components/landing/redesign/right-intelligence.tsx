@@ -41,7 +41,7 @@ const DEMOS = [
     label: "Business verification",
     icon: Building2,
     q: "Should we onboard Siemens AG as a supplier?",
-    title: "Active company — checks returned",
+    title: "ACTIVE — checks returned",
     detail:
       "Active registration and a valid certificate were returned, with no OFAC match found.",
     providers: [
@@ -303,26 +303,24 @@ function Replay({ onIndexChange }: { onIndexChange: (i: number) => void }) {
               <div key={label} className="p-1">
                 <div
                   style={{ animationDelay: `${i * 300}ms` }}
-                  className={`flex h-full items-start justify-between gap-2 rounded-sm border px-3 py-2 transition-colors ${
+                  className={`relative flex h-full flex-col rounded-sm border px-2.5 py-2.5 transition-colors ${
                     done
                       ? "border-[var(--tg-line-strong)] bg-[var(--tg-bg)]"
                       : "tg-chase border-[var(--tg-line)]"
                   }`}
                 >
-                  <span className="min-w-0">
-                    <span className="block text-[10px] leading-[1.3] text-[var(--tg-fg-faint)]">
-                      {label}
-                    </span>
-                    <span
-                      className={`mt-0.5 block truncate text-[12px] ${
-                        done ? "text-[var(--tg-fg)]" : "text-[var(--tg-fg-faint)]"
-                      }`}
-                    >
-                      {done ? provider : "Selecting…"}
-                    </span>
+                  <span className="pr-5 text-[10px] leading-[1.3] text-[var(--tg-fg-faint)]">
+                    {label}
                   </span>
                   <span
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                    className={`mt-1 break-words text-[12px] leading-[1.3] ${
+                      done ? "text-[var(--tg-fg)]" : "text-[var(--tg-fg-faint)]"
+                    }`}
+                  >
+                    {done ? provider : "Selecting…"}
+                  </span>
+                  <span
+                    className={`absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full ${
                       done
                         ? "bg-emerald-500/15 text-emerald-500"
                         : "border border-[var(--tg-line-strong)]"
