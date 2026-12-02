@@ -1,15 +1,13 @@
 import { RedesignHero } from "@/components/landing/redesign/hero";
 import type { Metadata } from "next";
 import { Explainer } from "@/components/landing/redesign/explainer";
-import { LiveDemo } from "@/components/landing/redesign/live-demo";
-import { Rough } from "@/components/landing/redesign/rough";
-import { Network } from "@/components/landing/redesign/network";
-import { EvaluatorCompetition } from "@/components/landing/redesign/evaluator-competition";
-import { Lanes } from "@/components/landing/redesign/lanes";
+import { OneIntegration } from "@/components/landing/redesign/one-integration";
+import { RightIntelligence } from "@/components/landing/redesign/right-intelligence";
+import { RightSpecialist } from "@/components/landing/redesign/right-specialist";
+import { WhyNotGeneralAI } from "@/components/landing/redesign/why-not-general-ai";
+import { EvaluationRouting } from "@/components/landing/redesign/evaluation-routing";
+import { Applications } from "@/components/landing/redesign/applications";
 import { Anjoman } from "@/components/landing/redesign/anjoman";
-import { RedesignFlywheel } from "@/components/landing/redesign/flywheel";
-import { Machina } from "@/components/landing/redesign/machina";
-import { Trust } from "@/components/landing/redesign/trust";
 import { GetStarted } from "@/components/landing/redesign/get-started";
 import { Hood } from "@/components/landing/redesign/hood";
 import { ThemeScope } from "@/components/landing/redesign/theme-scope";
@@ -28,15 +26,13 @@ export default function Home() {
       <ThemeScope>
         <RedesignHero />
         <Explainer />
-        <LiveDemo />
-        <Rough />
-        <Network />
-        <Lanes />
-        <EvaluatorCompetition />
-        <RedesignFlywheel />
+        <OneIntegration />
+        <RightIntelligence />
+        <RightSpecialist />
+        <WhyNotGeneralAI />
+        <EvaluationRouting />
+        <Applications />
         <Anjoman />
-        <Machina />
-        <Trust />
         <GetStarted />
         <Hood />
       </ThemeScope>
