@@ -68,7 +68,7 @@ export function PixelReveal({
 
     const fxState: Record<string, unknown> = {};
 
-    const fx = makeEffect(effect, w, h);
+    const fx = makeEffect(effect);
     fx.init(ctx, w, h, fxState);
 
     const step = (now: number) => {
@@ -111,7 +111,7 @@ type FxImpl = {
   draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number, state: Record<string, unknown>) => void;
 };
 
-function makeEffect(name: Effect, _w: number, _h: number): FxImpl {
+function makeEffect(name: Effect): FxImpl {
   switch (name) {
     case "scanline":
       return scanlineFx();

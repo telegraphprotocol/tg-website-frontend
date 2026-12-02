@@ -40,9 +40,9 @@ export function HeroSection() {
                 intelligence into a standardized commodities market for verified
                 truth. By plugging in the Telegraph skill (one skill to rule
                 them all), autonomous agents gain instant, programmatic access
-                to the world's best intelligence. Any agent, robot, or app can
+                to the world&apos;s best intelligence. Any agent, robot, or app can
                 pay per verified inference and plug these standardized signals
-                into pricing, risk, and automated decisions. They don't just get
+                into pricing, risk, and automated decisions. They don&apos;t just get
                 data that is faster and cheaper; they get the truth that they
                 can execute on instantly, automatically settled in the
                 background via machine-to-machine micropayments.

@@ -30,7 +30,7 @@ export function ActionableIntelligenceSection() {
               commodities. AI workers develop models that produce probabilities,
               scores, alerts, and classifications. Telegraph fetches these
               outputs and verifies them, turning raw compute into transferable
-              Inference Credits. This means you aren't just paying for an API
+              Inference Credits. This means you aren&apos;t just paying for an API
               call; you are buying a digital asset—access to intelligence—that
               you can use instantly or resell on a secondary market as demand
               for that model grows.
@@ -42,7 +42,7 @@ export function ActionableIntelligenceSection() {
               Because signals are commoditized and auditable, any
               market—especially prediction markets—can ingest open inference as
               a composable input for pricing, risk, and UX. This creates a
-              liquid market for truth where you don't just react to outcomes—you
+              liquid market for truth where you don&apos;t just react to outcomes—you
               can position for them before they happen.
             </p>
           </div>

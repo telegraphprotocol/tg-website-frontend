@@ -41,6 +41,7 @@ export default function AdminPage() {
       if (!token) {
         router.push("/dashboard/login")
       } else {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only available on the client
         setIsCheckingAuth(false)
       }
     }
@@ -341,7 +342,7 @@ export default function AdminPage() {
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="whyValuable">Why It's Valuable</Label>
+                    <Label htmlFor="whyValuable">Why It&apos;s Valuable</Label>
                     <Textarea
                       id="whyValuable"
                       value={formData.whyValuable}
@@ -503,7 +504,7 @@ export default function AdminPage() {
               ) : (
                 <TableRow>
                   <TableCell colSpan={8} className="text-center py-8">
-                    No subnets found. Click "Add Subnet" to create one.
+                    No subnets found. Click &quot;Add Subnet&quot; to create one.
                   </TableCell>
                 </TableRow>
               )}

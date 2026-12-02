@@ -32,8 +32,8 @@ export default function LoginPage() {
         localStorage.setItem("admin_token", response.data.access_token)
         router.push("/dashboard")
       }
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Invalid credentials")
+    } catch (err: unknown) {
+      setError((axios.isAxiosError(err) && err.response?.data?.message) || "Invalid credentials")
     } finally {
       setIsLoading(false)
     }

@@ -361,7 +361,7 @@ export function MarketplaceTable() {
                             </div>
                             <div>
                               <div className="mb-2 font-medium text-foreground">
-                                Why It's Valuable:
+                                Why It&apos;s Valuable:
                               </div>
                               <div className="text-sm text-muted-foreground">
                                 {row.details.whyValuable}

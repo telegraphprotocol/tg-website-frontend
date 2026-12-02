@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars -- link columns are not rendered yet */
 import Link from "next/link";
 import { FaDiscord, FaXTwitter } from "react-icons/fa6";
 
