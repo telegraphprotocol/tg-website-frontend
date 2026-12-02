@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { XPixel } from "@/components/x-pixel";
 
-const robotoMono = Roboto_Mono({
+// Self-hosted Roboto Mono (latin, variable 100-700): the next/font/google loader fails on
+// Google's new extensionless font URLs in Next 16.1.6
+const robotoMono = localFont({
+  src: "./fonts/RobotoMono-latin.woff2",
   variable: "--font-roboto-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 700",
+  style: "normal",
   display: "swap",
 });
 
