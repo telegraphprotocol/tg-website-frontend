@@ -1,6 +1,5 @@
 import { RedesignHero } from "@/components/landing/redesign/hero";
 import type { Metadata } from "next";
-import { Explainer } from "@/components/landing/redesign/explainer";
 import { OneIntegration } from "@/components/landing/redesign/one-integration";
 import { RightIntelligence } from "@/components/landing/redesign/right-intelligence";
 import { RightSpecialist } from "@/components/landing/redesign/right-specialist";
@@ -25,7 +24,6 @@ export default function Home() {
       <StructuredData />
       <ThemeScope>
         <RedesignHero />
-        <Explainer />
         <OneIntegration />
         <RightIntelligence />
         <RightSpecialist />
