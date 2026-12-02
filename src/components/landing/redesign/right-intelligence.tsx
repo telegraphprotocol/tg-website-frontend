@@ -80,7 +80,7 @@ const DEMOS = [
   },
 ];
 
-const DURATION = 6800;
+const DURATION = 4400;
 const TICK = 100;
 
 const outlineBtn =
@@ -211,7 +211,7 @@ function Replay({ onIndexChange }: { onIndexChange: (i: number) => void }) {
   };
 
   const demo = DEMOS[index];
-  const phase = Math.min(5, Math.floor(elapsed / 800));
+  const phase = Math.min(5, Math.floor(elapsed / 400));
   const answered = phase >= 4;
   const [verdict, summary] = demo.title.split(" — ");
 
