@@ -240,7 +240,7 @@ export function WhyNotGeneralAI() {
               target="_blank"
               className="group mt-8 inline-flex items-center gap-2.5 rounded-sm border border-[var(--tg-line-strong)] px-[18px] py-[11px] text-[14px] font-medium leading-none text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-line)]"
             >
-              Try Telegraph
+              Try Anjoman
               <ArrowRight
                 aria-hidden
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
