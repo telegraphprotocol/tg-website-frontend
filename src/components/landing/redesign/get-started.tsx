@@ -73,7 +73,7 @@ function Card({ item }: { item: Item }) {
 export function GetStarted() {
   return (
     <Section>
-      <SectionHeading lede="One integration. Pay per request. Avoid maintaining a separate connection to every specialist, and control consumption through the intelligence you request.">
+      <SectionHeading lede="One integration. Pay per request. Reach every specialist through a single connection, and control consumption through the intelligence you request.">
         Build with Telegraph.
       </SectionHeading>
 

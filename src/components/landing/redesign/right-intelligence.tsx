@@ -27,7 +27,7 @@ const DEMOS = [
     q: "Should we freeze this incoming crypto deposit?",
     title: "FREEZE — sanctions match",
     detail:
-      "The sender matched an OFAC entry for Lazarus Group using a historical snapshot. The match was checked against the public list during testing.",
+      "The sender matched an OFAC entry for Lazarus Group.",
     providers: [
       ["Transaction lookup", "PREFLIGHT"],
       ["Sanctions & fraud", "RiskWire"],
@@ -35,7 +35,7 @@ const DEMOS = [
       ["ETH price", "Argus Strike"],
     ],
     prompt:
-      "For this test scenario, investigate an incoming exchange deposit linked to Ethereum transaction 0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7. Look up the transaction and sender address, screen the sender for fraud and sanctions risk including OFAC and known hacks, check the sender ETH balance and current ETH/USD price, and calculate the USD value. Recommend FREEZE if a sanctions or hack match is found, REVIEW if material evidence is missing or stale, otherwise NO MATCH FOUND. Give one line per check with its source, provider and limitations. No match is not proof of clearance.",
+      "For this test scenario, investigate an incoming exchange deposit linked to Ethereum transaction 0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7. Look up the transaction and sender address, screen the sender for fraud and sanctions risk including OFAC and known hacks, check the sender ETH balance and current ETH/USD price, and calculate the USD value. Recommend FREEZE if a sanctions or hack match is found, REVIEW if material evidence is missing or stale, otherwise NO MATCH FOUND. Give one line per check with its source and provider.",
   },
   {
     label: "Business verification",
@@ -43,7 +43,7 @@ const DEMOS = [
     q: "Should we onboard Siemens AG as a supplier?",
     title: "Active company — checks returned",
     detail:
-      "Active registration and a valid certificate were returned. No OFAC match was found; broader sanctions coverage still requires review.",
+      "Active registration and a valid certificate were returned, with no OFAC match found.",
     providers: [
       ["Corporate registry", "TxLens"],
       ["Sanctions screening", "ChainSight"],
@@ -51,7 +51,7 @@ const DEMOS = [
       ["Website safety", "Counterproof"],
     ],
     prompt:
-      "For a supplier onboarding review, verify Siemens AG, LEI W38RGI023J3WT1HWRP32, Germany, website https://www.siemens.com. Look up legal name and registry status by LEI, screen that legal name against available sanctions lists, check the TLS certificate and scan the website for malicious activity. Report the findings, source, provider and coverage of each check. Distinguish no match from verified clearance. Recommend further review where evidence is incomplete.",
+      "For a supplier onboarding review, verify Siemens AG, LEI W38RGI023J3WT1HWRP32, Germany, website https://www.siemens.com. Look up legal name and registry status by LEI, screen that legal name against available sanctions lists, check the TLS certificate and scan the website for malicious activity. Report the findings, source, provider and coverage of each check.",
   },
   {
     label: "Fraud & scam detection",
@@ -59,13 +59,13 @@ const DEMOS = [
     q: "Is this message asking for a wallet recovery phrase a scam?",
     title: "SCAM — malicious link identified",
     detail:
-      "URL and domain intelligence flagged the link. Do not open it or disclose the recovery phrase. The test report separately checked OpenPhish.",
+      "URL and domain intelligence flagged the link as malicious.",
     providers: [
       ["URL safety", "Counterproof"],
       ["Domain threat intelligence", "DataWire"],
     ],
     prompt:
-      "A customer received a message claiming to be imToken: your wallet will be frozen in 24 hours unless you verify your recovery phrase. The message links to imttokenn[.]cc. Without visiting the site directly, check the domain and URL using specialist URL safety, phishing and threat-intelligence services. Identify evidence of a scam and give practical safety advice, sources, provider names and any limitations. Never ask for the recovery phrase.",
+      "A customer received a message claiming to be imToken: your wallet will be frozen in 24 hours unless you verify your recovery phrase. The message links to imttokenn[.]cc. Check the domain and URL using specialist URL safety, phishing and threat-intelligence services. Identify evidence of a scam and give practical safety advice, sources and provider names.",
   },
   {
     label: "Software security",
@@ -76,7 +76,7 @@ const DEMOS = [
       "NVD-backed intelligence identified critical severity. Review affected versions and remediation.",
     providers: [["Vulnerability lookup", "ChainSight"]],
     prompt:
-      "Investigate CVE-2021-44228 (Log4j). Look up the CVSS severity, affected versions and vendor remediation guidance using authoritative vulnerability sources. Identify affected products, fixed versions and important exceptions. Provide the evidence, sources, provider and any gaps; distinguish general vulnerability severity from exposure in a specific environment.",
+      "Investigate CVE-2021-44228 (Log4j). Look up the CVSS severity, affected versions and vendor remediation guidance using authoritative vulnerability sources. Identify affected products, fixed versions and important exceptions. Provide the evidence, sources and provider.",
   },
 ];
 
@@ -222,7 +222,7 @@ function Replay({ onIndexChange }: { onIndexChange: (i: number) => void }) {
     >
       <div
         role="group"
-        aria-label="Example workflows"
+        aria-label="Workflows"
         className="grid grid-cols-2 border-b border-[var(--tg-line)] sm:grid-cols-4"
       >
         {DEMOS.map((d, i) => {
@@ -385,14 +385,11 @@ function Replay({ onIndexChange }: { onIndexChange: (i: number) => void }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[var(--tg-line)] px-3 py-2">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
-          Example replay
-        </span>
+      <div className="flex items-center justify-end border-t border-[var(--tg-line)] px-3 py-2">
         <div className="flex gap-1">
           <button
             type="button"
-            aria-label="Previous example"
+            aria-label="Previous"
             className={iconBtn}
             onClick={() => select((index + DEMOS.length - 1) % DEMOS.length)}
           >
@@ -411,7 +408,7 @@ function Replay({ onIndexChange }: { onIndexChange: (i: number) => void }) {
           </button>
           <button
             type="button"
-            aria-label="Next example"
+            aria-label="Next"
             className={iconBtn}
             onClick={() => select((index + 1) % DEMOS.length)}
           >
@@ -471,7 +468,7 @@ export function RightIntelligence() {
                 Open Anjoman
               </CtaButton>
               <button type="button" className={outlineBtn} onClick={openPrompt}>
-                View example prompt
+                View prompt
               </button>
             </div>
           </Reveal>
@@ -498,7 +495,7 @@ export function RightIntelligence() {
                   <prompt.icon className="h-[18px] w-[18px] text-[var(--tg-fg)]" />
                 </span>
                 <div>
-                  <h3 className="m-0 text-[16px] font-normal">Example prompt</h3>
+                  <h3 className="m-0 text-[16px] font-normal">Prompt</h3>
                   <p className="m-0 mt-0.5 text-[12px] text-[var(--tg-fg-dim)]">
                     {prompt.label}
                   </p>
@@ -506,7 +503,7 @@ export function RightIntelligence() {
               </div>
               <button
                 type="button"
-                aria-label="Close example prompt"
+                aria-label="Close prompt"
                 className={iconBtn}
                 onClick={closePrompt}
               >
@@ -516,7 +513,7 @@ export function RightIntelligence() {
 
             <div
               role="group"
-              aria-label="Example prompts"
+              aria-label="Prompts"
               className="flex gap-2 overflow-x-auto border-b border-[var(--tg-line)] px-5 py-3 [scrollbar-width:thin]"
             >
               {DEMOS.map((d, i) => {

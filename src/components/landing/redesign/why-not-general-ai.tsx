@@ -28,7 +28,7 @@ const POINTS = [
   "Keep the models and agents you already use.",
   "Add competing specialist models, APIs, datasets and tools.",
   "Get intelligence ranked for each task.",
-  "Claude, ChatGPT and other agents can connect to Telegraph.",
+  "Connect any model or agent by API or MCP.",
 ];
 
 const DURATION = 11000;
@@ -165,10 +165,10 @@ function Comparison() {
               General-purpose AI
             </h3>
             <Node active={phase >= 1} muted={phase < 1}>
-              One model + its available tools
+              One model, plus any tools it calls
             </Node>
             <Down active={phase >= 1 && phase < 4} lit={phase >= 4} />
-            <Node muted={phase < 4}>Answer from its available sources</Node>
+            <Node muted={phase < 4}>Generates a response</Node>
           </div>
 
           <div className="flex flex-col">
@@ -182,15 +182,15 @@ function Comparison() {
             </Node>
             <Down active={phase >= 2 && phase < 4} lit={phase >= 4} />
             <Node success={phase >= 4} muted={phase < 4}>
-              {phase >= 4 ? ex.out : "Specialist evidence"}
+              {phase >= 4 ? ex.out : "Specialist result"}
             </Node>
           </div>
         </div>
 
         <p className="m-0 mt-6 min-h-[22px] text-center text-[12px] text-[var(--tg-fg-dim)]">
           {phase >= 5
-            ? "Claude, ChatGPT and other agents can connect to Telegraph."
-            : "Any model or agent can access Telegraph."}
+            ? "Telegraph returns the specialist's result, not a generated one."
+            : "Any model or agent can connect by API or MCP."}
         </p>
       </div>
 

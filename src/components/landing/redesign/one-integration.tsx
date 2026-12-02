@@ -90,7 +90,7 @@ export function OneIntegration() {
     <Section id="access">
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] md:gap-16">
         <div>
-          <SectionHeading lede="Connect once by API or MCP. Use specialist intelligence without managing a separate vendor or integration for every task. Pay per request.">
+          <SectionHeading lede="Connect once by API or MCP and use specialist intelligence for every task. Pay per request.">
             Everything you need.
             <br />
             One integration.

@@ -23,12 +23,13 @@ const TASKS = [
 ];
 
 const SUPPLY = ["Models", "APIs", "Datasets", "Tools"];
+const RANK_BARS = ["62%", "46%", "30%"];
 const STEPS = [
   "Providers compete on measured performance.",
   "Evaluation identifies improved performance.",
   "A new leader moves up the ranking, and the next request routes to it.",
 ];
-const DURATION = 11000;
+const DURATION = 5500;
 const TICK = 100;
 
 function Stage({
@@ -102,8 +103,7 @@ function Diagram() {
   const t = TASKS[index];
   const phase = Math.min(5, Math.floor((elapsed / DURATION) * 6));
   const changed = phase >= 3;
-  const leader = changed ? "Provider B" : "Provider A";
-  const rows = [leader, changed ? "Provider A" : "Provider B", "Provider C"];
+  const leader = t.provider;
   const note =
     phase < 2
       ? "Providers compete on measured performance."
@@ -111,7 +111,7 @@ function Diagram() {
         ? "Evaluation identifies improved performance."
         : phase < 5
           ? "A new leader moves up the ranking."
-          : `The next request routes to the new leader. Recorded specialist example: ${t.provider}.`;
+          : `The next request routes to the new leader, ${t.provider}.`;
 
   return (
     <div
@@ -183,20 +183,25 @@ function Diagram() {
               {t.task}
             </div>
             <div className="mt-4 grid gap-1.5">
-              {rows.map((r, i) => (
+              {RANK_BARS.map((width, i) => (
                 <div
-                  key={r}
-                  className={`flex items-center justify-between rounded-sm border px-2.5 py-1.5 text-[11px] transition-colors ${
+                  key={i}
+                  className={`flex h-8 items-center gap-3 rounded-sm border px-2.5 text-[11px] transition-colors ${
                     i === 0
                       ? "border-[var(--tg-fg)] text-[var(--tg-fg)]"
                       : "border-[var(--tg-line)] text-[var(--tg-fg-dim)]"
                   }`}
                 >
-                  <span>
-                    #{i + 1} {r}
-                  </span>
-                  {i === 0 ? (
-                    <span className="text-emerald-500">Leading</span>
+                  <span>#{i + 1}</span>
+                  <span
+                    className="h-1.5 rounded-full bg-[var(--tg-line-strong)]"
+                    style={{ width }}
+                  />
+                  {i === 0 && changed ? (
+                    <span className="ml-auto flex items-center gap-2">
+                      {leader}
+                      <span className="text-emerald-500">Leading</span>
+                    </span>
                   ) : null}
                 </div>
               ))}
@@ -241,7 +246,7 @@ function Diagram() {
 
       <div className="flex items-center justify-between gap-3 border-t border-[var(--tg-line)] px-3 py-2">
         <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
-          Illustrative ranking update · actual rankings in Explorer
+          Live rankings in Explorer
         </span>
         <div className="flex shrink-0 items-center gap-3">
           <button

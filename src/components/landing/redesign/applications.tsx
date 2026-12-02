@@ -10,7 +10,7 @@ const APPS = [
     eyebrow: "Procurement controls",
     headline: "Check before release",
     detail: "Supplier checks · policy gates · evidence receipts",
-    copy: "Check procurement and payment conditions before authorising a transaction.",
+    copy: "Check procurement and payment conditions before authorizing a transaction.",
   },
   {
     name: "Triad",
