@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 const GAP_PX = 16;
@@ -21,7 +20,6 @@ export function AppSlider({ children }: { children: ReactNode }) {
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
   const [hold, setHold] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   const measure = useCallback(() => {
     const el = ref.current;
@@ -33,7 +31,7 @@ export function AppSlider({ children }: { children: ReactNode }) {
     setPage(atEnd ? l.pages - 1 : Math.round(el.scrollLeft / l.step / l.perPage));
   }, []);
 
-  const goTo = (p: number) => {
+  const goTo = useCallback((p: number) => {
     const el = ref.current;
     if (!el) return;
     const l = layout(el);
@@ -42,16 +40,13 @@ export function AppSlider({ children }: { children: ReactNode }) {
     ignoreUntil.current = Date.now() + 900;
     el.scrollTo({ left: next * l.perPage * l.step, behavior: "smooth" });
     setPage(next);
-  };
+  }, []);
 
   useEffect(() => {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
-
-  const arrow =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] text-[var(--tg-fg)] transition-colors hover:bg-[var(--tg-line)]";
 
   return (
     <div
@@ -74,9 +69,6 @@ export function AppSlider({ children }: { children: ReactNode }) {
 
       {pages > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-4">
-          <button type="button" aria-label="Previous applications" onClick={() => goTo(page - 1)} className={arrow}>
-            <ChevronLeft aria-hidden className="h-5 w-5" />
-          </button>
           <div className="flex items-center gap-2">
             {Array.from({ length: pages }, (_, i) => (
               <button
@@ -97,7 +89,7 @@ export function AppSlider({ children }: { children: ReactNode }) {
                     onAnimationEnd={() => goTo(page + 1)}
                     style={{
                       animationDuration: `${AUTO_MS}ms`,
-                      animationPlayState: hold || paused ? "paused" : "running",
+                      animationPlayState: hold ? "paused" : "running",
                     }}
                     className="tg-progress absolute inset-0 block origin-left bg-[var(--tg-fg)]"
                   />
@@ -108,18 +100,6 @@ export function AppSlider({ children }: { children: ReactNode }) {
           <span className="w-10 text-center text-[12px] tabular-nums text-[var(--tg-fg-dim)]">
             {page + 1} / {pages}
           </span>
-          <button type="button" aria-label="Next applications" onClick={() => goTo(page + 1)} className={arrow}>
-            <ChevronRight aria-hidden className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-            aria-pressed={paused}
-            onClick={() => setPaused((p) => !p)}
-            className={arrow}
-          >
-            {paused ? <Play aria-hidden className="h-4 w-4" /> : <Pause aria-hidden className="h-4 w-4" />}
-          </button>
         </div>
       ) : null}
     </div>
