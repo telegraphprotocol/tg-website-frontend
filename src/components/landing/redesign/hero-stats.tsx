@@ -128,7 +128,7 @@ export function HeroStats() {
     <div className="mt-10 flex flex-wrap items-center justify-center divide-x divide-[var(--tg-line)]">
       <Stat
         value={formatCount(transactions)}
-        label="Transactions (testnet)"
+        label="Transactions"
         live
       />
       <Stat value={formatCount(miners)} label="Providers" live />
