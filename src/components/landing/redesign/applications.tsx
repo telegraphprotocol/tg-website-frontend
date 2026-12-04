@@ -143,22 +143,22 @@ export function Applications() {
                   sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                {/* Ecosystem badge: the first thing the eye lands on */}
-                {/* Fixed dark badge with a white ring: stands out on both light and dark screenshots */}
-                {app.company ? (
-                  <span className="absolute right-3 top-3 flex items-center gap-2 rounded-sm bg-neutral-950 px-3 py-1.5 text-[13px] font-bold uppercase leading-none tracking-[0.14em] text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] ring-2 ring-white/90">
-                    {(() => {
-                      const Logo = LOGOS[app.company];
-                      return Logo ? <Logo className="h-4 w-4 shrink-0" /> : null;
-                    })()}
-                    {app.company}
-                  </span>
-                ) : null}
               </div>
               <div className="grid content-start gap-1.5 px-[18px] pb-3.5 pt-4">
-                <h3 className="m-0 text-[16px] font-normal text-[var(--tg-fg)] [overflow-wrap:anywhere]">
-                  {app.name}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="m-0 text-[16px] font-normal text-[var(--tg-fg)] [overflow-wrap:anywhere]">
+                    {app.name}
+                  </h3>
+                  {app.company ? (
+                    <span className="flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-[var(--tg-fg)]">
+                      {(() => {
+                        const Logo = LOGOS[app.company];
+                        return Logo ? <Logo className="h-3.5 w-3.5 shrink-0" /> : null;
+                      })()}
+                      {app.company}
+                    </span>
+                  ) : null}
+                </div>
                 <span className="text-[11px] uppercase tracking-[0.08em] text-[var(--tg-fg-faint)]">
                   {app.category}
                 </span>
