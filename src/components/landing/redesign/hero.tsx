@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaButton } from "../cta-button";
@@ -22,9 +23,10 @@ export function RedesignHero() {
       </h1>
 
       <p className="m-0 mx-auto max-w-[690px] text-pretty text-[clamp(14px,1.3vw,17px)] leading-[1.7] text-[var(--tg-fg-dim)]">
-        Access specialist models, APIs, datasets and tools through one
-        integration. Get intelligence ranked for the task, and pay for what you
-        use.
+        Give your app or agent access to specialist models, APIs, datasets and
+        tools through one integration. Each request is automatically routed to
+        the best-performing available provider for that task. Pay only for what
+        you use.
       </p>
 
       <HeroStats />
@@ -36,13 +38,25 @@ export function RedesignHero() {
           variant="themed"
           className="hover:!animate-none"
         >
-          Buy intelligence
+          Try Anjoman
         </CtaButton>
+        <Link
+          href="https://anjoman.ai/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-sm border border-[var(--tg-line-strong)] px-[18px] py-[11px] text-[14px] font-medium leading-none text-[var(--tg-fg)] no-underline transition-all hover:bg-[var(--tg-line)]"
+        >
+          Start building
+          <ArrowRight
+            aria-hidden
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          />
+        </Link>
         <Link
           href="mailto:info@telegraphprotocol.com"
           className="inline-flex items-center whitespace-nowrap rounded-sm border border-[var(--tg-line-strong)] px-[18px] py-[11px] text-[14px] font-medium leading-none text-[var(--tg-fg)] no-underline transition-all hover:bg-[var(--tg-line)]"
         >
-          Contact team
+          Talk to the team
         </Link>
       </div>
     </section>
