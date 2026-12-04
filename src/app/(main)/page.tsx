@@ -1,14 +1,12 @@
 import { RedesignHero } from "@/components/landing/redesign/hero";
 import type { Metadata } from "next";
-import { OneIntegration } from "@/components/landing/redesign/one-integration";
-import { RightIntelligence } from "@/components/landing/redesign/right-intelligence";
-import { RightSpecialist } from "@/components/landing/redesign/right-specialist";
-import { WhyNotGeneralAI } from "@/components/landing/redesign/why-not-general-ai";
-import { EvaluationRouting } from "@/components/landing/redesign/evaluation-routing";
+import { Advantage } from "@/components/landing/redesign/advantage";
+import { Ranking } from "@/components/landing/redesign/ranking";
+import { Demo } from "@/components/landing/redesign/demo";
+import { Features } from "@/components/landing/redesign/features";
 import { Applications } from "@/components/landing/redesign/applications";
-import { Anjoman } from "@/components/landing/redesign/anjoman";
+import { TryAnjoman } from "@/components/landing/redesign/try-anjoman";
 import { GetStarted } from "@/components/landing/redesign/get-started";
-import { Hood } from "@/components/landing/redesign/hood";
 import { ThemeScope } from "@/components/landing/redesign/theme-scope";
 import { StructuredData } from "@/components/structured-data";
 
@@ -24,15 +22,13 @@ export default function Home() {
       <StructuredData />
       <ThemeScope>
         <RedesignHero />
-        <OneIntegration />
-        <RightIntelligence />
-        <RightSpecialist />
-        <WhyNotGeneralAI />
-        <EvaluationRouting />
+        <Advantage />
+        <Ranking />
+        <Demo />
+        <Features />
         <Applications />
-        <Anjoman />
+        <TryAnjoman />
         <GetStarted />
-        <Hood />
       </ThemeScope>
     </>
   );
