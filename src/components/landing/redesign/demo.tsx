@@ -71,16 +71,7 @@ export function Demo() {
         <SectionHeading align="center">You ask. The best specialists answer.</SectionHeading>
       </div>
 
-      <Reveal delay={150} className="mx-auto mt-6 flex max-w-[900px] flex-col items-center">
-        <CtaButton
-          href="https://anjoman.ai/"
-          target="_blank"
-          variant="themed"
-          className="mb-8 hover:!animate-none"
-        >
-          Start now
-        </CtaButton>
-
+      <Reveal delay={150} className="mx-auto mt-8 flex max-w-[900px] flex-col items-center">
         <div className="w-full overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] text-left">
           <div
             role="group"
@@ -148,6 +139,15 @@ export function Demo() {
             Real results, recorded on testnet
           </div>
         </div>
+
+        <CtaButton
+          href="https://anjoman.ai/"
+          target="_blank"
+          variant="themed"
+          className="mt-7 hover:!animate-none"
+        >
+          Start now
+        </CtaButton>
       </Reveal>
     </Section>
   );

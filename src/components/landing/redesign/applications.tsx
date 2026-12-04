@@ -145,8 +145,8 @@ export function Applications() {
                 />
               </div>
               <div className="grid content-start gap-1.5 px-[18px] pb-3.5 pt-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="m-0 text-[16px] font-normal text-[var(--tg-fg)] [overflow-wrap:anywhere]">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="m-0 min-w-0 text-[16px] font-normal text-[var(--tg-fg)] [overflow-wrap:anywhere]">
                     {app.name}
                   </h3>
                   {app.company ? (
