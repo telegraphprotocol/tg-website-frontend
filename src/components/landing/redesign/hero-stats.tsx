@@ -131,8 +131,8 @@ export function HeroStats() {
         label="Transactions (testnet)"
         live
       />
-      <Stat value={formatCount(miners)} label="Miners" live />
-      <Stat value="150+" label="Apps" live />
+      <Stat value={formatCount(miners)} label="Providers" live />
+      <Stat value="150+" label="Applications built" />
       <Stat value="8 / 64" label="Nodes secured" />
       <Stat value="Jan 2027" label="Mainnet" />
     </div>
