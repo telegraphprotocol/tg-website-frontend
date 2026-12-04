@@ -1,45 +1,32 @@
-import { Blocks, Lock, Plug, Receipt, Scale, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { Lock, Plug, Scale, ShieldCheck } from "lucide-react";
 import { CtaButton } from "../cta-button";
 import { Reveal } from "../fx/reveal";
 import { Section, SectionHeading } from "./shared";
 
 const FEATURES = [
   {
-    eyebrow: "Integration",
+    eyebrow: "Quick integration",
     icon: Plug,
-    title: "One integration. Thousands of providers.",
-    body: "Access specialist models, APIs, datasets and tools through a single API or MCP integration.",
-  },
-  {
-    eyebrow: "Capability",
-    icon: Blocks,
-    title: "Always access the best available intelligence.",
-    body: "Benefit from new capabilities and better-performing specialists without changing your integration.",
+    title: "2,000+ providers. One integration.",
+    body: "Connect once by API or MCP and reach every provider on the network. Track every request and manage billing in one place. Pay per request.",
   },
   {
     eyebrow: "Reliability",
     icon: ShieldCheck,
-    title: "Don't depend on a single provider.",
-    body: "If a provider fails, Telegraph can route to alternative qualified providers, reducing dependency on individual services.",
+    title: "Providers fail. Your results don't.",
+    body: "Providers lose quality, go down or hit rate limits. Telegraph keeps ranking them, and sends your request to the next best one when the leader slips. You change nothing.",
   },
   {
     eyebrow: "Control",
     icon: Lock,
-    title: "More control over who receives your data.",
-    body: "Select specific intelligence providers based on your business's data-sharing and provider requirements.",
-  },
-  {
-    eyebrow: "Spending",
-    icon: Receipt,
-    title: "Pay only for what you use.",
-    body: "Pay per request, with visibility into your intelligence consumption and costs.",
+    title: "Your data, your rules.",
+    body: "Choose which providers can receive your requests: only the ones you approve, in the countries you accept, with the certifications you require, under the price you set.",
   },
   {
     eyebrow: "Neutrality",
     icon: Scale,
     title: "Nobody can buy the top spot.",
-    body: "Rankings are determined by independently measured performance, not commercial arrangements. Rankings and request receipts provide transparency into provider selection and delivery.",
+    body: "Rankings are earned by performance, never paid for. Every request returns a receipt that names the providers that answered, so you can check it yourself.",
   },
 ];
 
@@ -50,7 +37,7 @@ export function Features() {
 
       {/* The 1px gap shows the background through, drawing the dividers at every breakpoint */}
       <Reveal delay={150} className="mt-8">
-        <div className="grid gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-2 xl:grid-cols-4">
           {FEATURES.map(({ eyebrow, icon: Icon, title, body }, i) => (
             <div
               key={eyebrow}
@@ -88,12 +75,12 @@ export function Features() {
         >
           Read the docs
         </CtaButton>
-        <Link
-          href="#closing"
+        <a
+          href="mailto:info@telegraphprotocol.com"
           className="inline-flex items-center whitespace-nowrap rounded-sm border border-[var(--tg-line-strong)] px-[18px] py-[11px] text-[14px] font-medium leading-none text-[var(--tg-fg)] no-underline transition-all hover:bg-[var(--tg-line)]"
         >
           Talk to the team
-        </Link>
+        </a>
       </Reveal>
     </Section>
   );
