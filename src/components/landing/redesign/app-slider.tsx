@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 const GAP_PX = 16;
@@ -15,7 +16,7 @@ function layout(el: HTMLDivElement) {
 
 export function AppSlider({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  // Scroll events from our own smooth scroll are ignored until it settles, so the dots don't flicker
+  // Scroll events from our own smooth scroll are ignored until it settles, so the page doesn't flicker
   const ignoreUntil = useRef(0);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -48,8 +49,21 @@ export function AppSlider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
+  // The next page slides in every 5s, except while the visitor points at or tabs into the slider,
+  // and never under reduced motion
+  useEffect(() => {
+    if (hold || pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => goTo(page + 1), AUTO_MS);
+    return () => clearTimeout(t);
+  }, [page, pages, hold, goTo]);
+
+  const arrow =
+    "absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] text-[var(--tg-fg)] opacity-0 shadow-sm transition-opacity hover:bg-[var(--tg-line)] focus-visible:opacity-100 group-hover/slider:opacity-100";
+
   return (
     <div
+      // The side padding reaches under the arrows, so they stay visible while the pointer moves onto them
+      className="group/slider relative md:-mx-14 md:px-14"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -67,40 +81,16 @@ export function AppSlider({ children }: { children: ReactNode }) {
         {children}
       </div>
 
+      {/* Arrows sit beside the cards (inside the edges on small screens) and show on hover or keyboard focus */}
       {pages > 1 ? (
-        <div className="mt-5 flex items-center justify-center gap-4">
-          <div className="flex items-center gap-2">
-            {Array.from({ length: pages }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Show applications page ${i + 1} of ${pages}`}
-                aria-current={i === page ? "true" : undefined}
-                onClick={() => goTo(i)}
-                className={`relative h-1.5 overflow-hidden rounded-full bg-[var(--tg-line-strong)] transition-all duration-300 ${
-                  i === page ? "w-12" : "w-6 hover:bg-[var(--tg-fg-faint)]"
-                }`}
-              >
-                {/* The active dot fills over 5s, then the next page slides in. It pauses while the
-                    visitor points at or tabs into the slider, and stays still under reduced motion. */}
-                {i === page ? (
-                  <i
-                    key={page}
-                    onAnimationEnd={() => goTo(page + 1)}
-                    style={{
-                      animationDuration: `${AUTO_MS}ms`,
-                      animationPlayState: hold ? "paused" : "running",
-                    }}
-                    className="tg-progress absolute inset-0 block origin-left bg-[var(--tg-fg)]"
-                  />
-                ) : null}
-              </button>
-            ))}
-          </div>
-          <span className="w-10 text-center text-[12px] tabular-nums text-[var(--tg-fg-dim)]">
-            {page + 1} / {pages}
-          </span>
-        </div>
+        <>
+          <button type="button" aria-label="Previous applications" onClick={() => goTo(page - 1)} className={`${arrow} left-2 md:left-0`}>
+            <ChevronLeft aria-hidden className="h-5 w-5" />
+          </button>
+          <button type="button" aria-label="Next applications" onClick={() => goTo(page + 1)} className={`${arrow} right-2 md:right-0`}>
+            <ChevronRight aria-hidden className="h-5 w-5" />
+          </button>
+        </>
       ) : null}
     </div>
   );

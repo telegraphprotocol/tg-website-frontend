@@ -109,12 +109,6 @@ const APPS = [
   },
 ];
 
-const MORE = [
-  { name: "Northstar", use: "trade profitability", href: "https://northstar.16-192-237-212.sslip.io" },
-  { name: "Ballast", use: "mining economics", href: "https://ballast-app.up.railway.app/" },
-  { name: "Scam Shield", use: "scam detection", href: "https://scam-shield-rouge.vercel.app/" },
-];
-
 export function Applications() {
   return (
     <Section id="applications">
@@ -150,10 +144,10 @@ export function Applications() {
                     {app.name}
                   </h3>
                   {app.company ? (
-                    <span className="flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-[var(--tg-fg)]">
+                    <span className="flex shrink-0 items-center gap-2 rounded-sm bg-[var(--tg-fg)] px-2.5 py-1.5 text-[13px] font-bold uppercase leading-none tracking-[0.12em] text-[var(--tg-bg)]">
                       {(() => {
                         const Logo = LOGOS[app.company];
-                        return Logo ? <Logo className="h-3.5 w-3.5 shrink-0" /> : null;
+                        return Logo ? <Logo className="h-4 w-4 shrink-0" /> : null;
                       })()}
                       {app.company}
                     </span>
@@ -209,23 +203,6 @@ export function Applications() {
             </div>
           ))}
         </AppSlider>
-
-        <p className="m-0 mt-3.5 text-[12px] leading-[1.8] text-[var(--tg-fg-dim)]">
-          Explore more:{" "}
-          {MORE.map((app, i) => (
-            <span key={app.name}>
-              {i > 0 ? " · " : null}
-              <a
-                href={app.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--tg-fg-dim)] underline underline-offset-[3px] hover:text-[var(--tg-fg)]"
-              >
-                {app.name} · {app.use}
-              </a>
-            </span>
-          ))}
-        </p>
 
         <CtaButton
           href="https://anjoman.ai/dashboard/apps"
