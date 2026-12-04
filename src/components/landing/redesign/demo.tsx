@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { CtaButton } from "../cta-button";
 import { Reveal } from "../fx/reveal";
+import { useInView } from "../fx/use-in-view";
 import { Section, SectionHeading } from "./shared";
+
+const SHOW_MS = 3000;
 
 const DEMOS = [
   {
@@ -63,6 +66,10 @@ function Eyebrow({ children }: { children: string }) {
 
 export function Demo() {
   const [active, setActive] = useState(0);
+  // Examples rotate on their own until the visitor picks one
+  const [auto, setAuto] = useState(true);
+  const [hold, setHold] = useState(false);
+  const { ref, inView } = useInView<HTMLDivElement>(0.3, false);
   const d = DEMOS[active];
 
   return (
@@ -72,7 +79,17 @@ export function Demo() {
       </div>
 
       <Reveal delay={150} className="mx-auto mt-8 flex max-w-[900px] flex-col items-center">
-        <div className="w-full overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] text-left">
+        <div
+          ref={ref}
+          // Rotation pauses while the visitor points at or tabs into the box
+          onMouseEnter={() => setHold(true)}
+          onMouseLeave={() => setHold(false)}
+          onFocus={() => setHold(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setHold(false);
+          }}
+          className="w-full overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] text-left"
+        >
           <div
             role="group"
             aria-label="Example requests"
@@ -83,7 +100,10 @@ export function Demo() {
                 key={x.label}
                 type="button"
                 aria-pressed={i === active}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setAuto(false);
+                  setActive(i);
+                }}
                 className={`rounded-[3px] border px-1.5 py-1.5 text-left text-[11px] md:px-[7px] ${
                   i === active
                     ? "border-[var(--tg-line-strong)] bg-[var(--tg-bg)] font-medium text-[var(--tg-fg)]"
@@ -93,6 +113,20 @@ export function Demo() {
                 {x.label}
               </button>
             ))}
+          </div>
+
+          <div className="h-0.5 bg-[var(--tg-line-soft)]">
+            {auto ? (
+              <i
+                key={active}
+                onAnimationEnd={() => setActive((active + 1) % DEMOS.length)}
+                style={{
+                  animationDuration: `${SHOW_MS}ms`,
+                  animationPlayState: inView && !hold ? "running" : "paused",
+                }}
+                className="tg-progress block h-0.5 origin-left bg-[var(--tg-fg)]"
+              />
+            ) : null}
           </div>
 
           <div className="grid gap-[18px] p-3.5 md:p-5">
