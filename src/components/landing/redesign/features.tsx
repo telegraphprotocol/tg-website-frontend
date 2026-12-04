@@ -1,4 +1,4 @@
-import { Blocks, Eye, Plug, Receipt } from "lucide-react";
+import { Blocks, Lock, Plug, Receipt, Scale, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { CtaButton } from "../cta-button";
 import { Reveal } from "../fx/reveal";
@@ -8,26 +8,38 @@ const FEATURES = [
   {
     eyebrow: "Integration",
     icon: Plug,
-    title: "2,000+ providers. One integration.",
-    body: "Connect your existing app, agent or model to the marketplace via API or MCP.",
+    title: "One integration. Thousands of providers.",
+    body: "Access specialist models, APIs, datasets and tools through a single API or MCP integration.",
   },
   {
     eyebrow: "Capability",
     icon: Blocks,
-    title: "Add new capabilities as you grow.",
-    body: "Access new specialist models, APIs, datasets and tools as they join the marketplace, without integrating each one separately.",
+    title: "Always access the best available intelligence.",
+    body: "Benefit from new capabilities and better-performing specialists without changing your integration.",
+  },
+  {
+    eyebrow: "Reliability",
+    icon: ShieldCheck,
+    title: "Don't depend on a single provider.",
+    body: "If a provider fails, Telegraph can route to alternative qualified providers, reducing dependency on individual services.",
+  },
+  {
+    eyebrow: "Control",
+    icon: Lock,
+    title: "More control over who receives your data.",
+    body: "Select specific intelligence providers based on your business's data-sharing and provider requirements.",
   },
   {
     eyebrow: "Spending",
     icon: Receipt,
-    title: "Pay for what you use.",
-    body: "Pay per request and track your usage and billing in one place.",
+    title: "Pay only for what you use.",
+    body: "Pay per request, with visibility into your intelligence consumption and costs.",
   },
   {
-    eyebrow: "Transparency",
-    icon: Eye,
-    title: "Know where your intelligence comes from.",
-    body: "See how providers rank, who answered your requests and what each request cost. Providers compete on independently measured performance.",
+    eyebrow: "Neutrality",
+    icon: Scale,
+    title: "Nobody can buy the top spot.",
+    body: "Rankings are determined by independently measured performance, not commercial arrangements. Rankings and request receipts provide transparency into provider selection and delivery.",
   },
 ];
 
@@ -38,7 +50,7 @@ export function Features() {
 
       {/* The 1px gap shows the background through, drawing the dividers at every breakpoint */}
       <Reveal delay={150} className="mt-8">
-        <div className="grid gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-2 xl:grid-cols-3">
           {FEATURES.map(({ eyebrow, icon: Icon, title, body }, i) => (
             <div
               key={eyebrow}

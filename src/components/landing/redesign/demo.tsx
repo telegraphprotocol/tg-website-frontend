@@ -119,7 +119,7 @@ export function Demo() {
         </SectionHeading>
       </div>
 
-      <Reveal delay={150} className="mx-auto mt-8 max-w-[780px]">
+      <Reveal delay={150} className="mx-auto mt-8 max-w-[1000px]">
         <div
           ref={ref}
           // Rotation pauses while the visitor points at or tabs into the box

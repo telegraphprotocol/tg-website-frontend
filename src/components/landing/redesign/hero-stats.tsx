@@ -71,7 +71,7 @@ function Stat({
           />
         ) : null}
       </span>
-      <span className="text-[10px] uppercase tracking-[0.15em] text-[var(--tg-fg-faint)]">
+      <span className="whitespace-pre-line text-center text-[10px] uppercase tracking-[0.15em] text-[var(--tg-fg-faint)]">
         {label}
       </span>
     </div>
@@ -125,14 +125,14 @@ export function HeroStats() {
   }, []);
 
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-center divide-x divide-[var(--tg-line)]">
+    <div className="mt-10 flex flex-wrap items-stretch justify-center divide-x divide-[var(--tg-line)]">
       <Stat
         value={formatCount(transactions)}
-        label="Transactions"
+        label={"Intelligence\nRequests"}
         live
       />
-      <Stat value={formatCount(miners)} label="Providers" live />
-      <Stat value="150+" label="Applications built" />
+      <Stat value={formatCount(miners)} label={"Intelligence\nProviders"} live />
+      <Stat value="150+" label={"Applications\nbuilt"} />
       <Stat value="8 / 64" label="Nodes secured" />
       <Stat value="Jan 2027" label="Mainnet" />
     </div>
