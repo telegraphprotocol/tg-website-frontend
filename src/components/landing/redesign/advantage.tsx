@@ -2,79 +2,46 @@ import { CtaButton } from "../cta-button";
 import { Reveal } from "../fx/reveal";
 import { Section, SectionHeading } from "./shared";
 
-const EXAMPLES = [
-  {
-    question: "Is this wallet address on a sanctions list?",
-    source: "Sanctions records",
-    detail: "Address matches and evidence",
-  },
-  {
-    question: "What will this order cost to import?",
-    source: "Trade & pricing data",
-    detail: "Exchange rates and duties",
-  },
-  {
-    question: "Is this package vulnerable?",
-    source: "Security advisories",
-    detail: "Known vulnerabilities",
-  },
-];
+const SOURCES = ["Specialized model", "API", "Dataset", "Tool"];
 
-// Each row lights question then source in turn, then hands off to the next row
-const STEP_MS = 270;
-const ROW_MS = STEP_MS * 3;
+const node =
+  "flex min-h-[42px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-sm border bg-[var(--tg-bg)] px-1 py-2.5 text-center text-[11px] leading-[1.4] text-[var(--tg-fg)] [overflow-wrap:anywhere] md:px-2.5 md:py-3 md:text-[13px]";
+const note = "text-[9px] not-italic text-[var(--tg-fg-faint)] md:text-[10px]";
+
+function Arrow() {
+  return (
+    <div aria-hidden className="relative flex items-center">
+      <div className="tg-flow-x h-px w-[calc(100%-7px)]" />
+      <span className="absolute right-0 top-1/2 -translate-y-1/2 border-y-[4px] border-l-[7px] border-y-transparent border-l-[var(--tg-fg-dim)]" />
+    </div>
+  );
+}
 
 function Examples() {
   return (
     <div className="w-full max-w-[560px] rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-4 md:p-[22px]">
-      <div className="flex items-start justify-between gap-3 pb-3 text-[11px] text-[var(--tg-fg-dim)]">
-        <span>The right intelligence for the job</span>
-        <span className="text-[10px] uppercase tracking-[0.13em] text-[var(--tg-fg-faint)]">
-          Examples
-        </span>
-      </div>
-
-      <div className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] gap-x-2 pb-2 text-[10px] uppercase tracking-[0.055em] text-[var(--tg-fg-faint)] md:gap-x-3">
-        <span>Your question</span>
-        <span />
-        <span>Specialist intelligence</span>
-      </div>
-
-      <div className="grid gap-[9px]">
-        {EXAMPLES.map(({ question, source, detail }, i) => (
-          <div
-            key={source}
-            className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] items-stretch gap-x-2 md:gap-x-3"
-          >
-            <div
-              style={{ animationDelay: `${i * ROW_MS}ms` }}
-              className="tg-chase flex min-h-16 items-center rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-2.5 py-3 text-[11px] leading-[1.5] text-[var(--tg-fg)] [overflow-wrap:anywhere] md:text-[12px]"
-            >
-              {question}
-            </div>
-            {/* Dashes flow from the question into the specialist */}
-            <div className="relative flex items-center">
-              <div className="tg-flow-x h-px w-[calc(100%-7px)]" />
-              <span
-                aria-hidden
-                className="absolute right-0 top-1/2 -translate-y-1/2 border-y-[4px] border-l-[7px] border-y-transparent border-l-[var(--tg-fg-dim)]"
-              />
-            </div>
-            <div
-              style={{ animationDelay: `${i * ROW_MS + STEP_MS * 2}ms` }}
-              className="tg-chase flex min-h-16 flex-col justify-center rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-2.5 py-3 text-[11px] leading-[1.5] text-[var(--tg-fg)] [overflow-wrap:anywhere] md:text-[12px]"
-            >
+      <div
+        role="img"
+        aria-label="Your request, for example: is this message a scam, goes to Telegraph, which picks the best source for it: a specialized model, API, dataset or tool."
+        className="grid grid-cols-[minmax(0,1.2fr)_14px_minmax(0,1.1fr)_14px_minmax(0,1.2fr)] items-center gap-[5px] md:grid-cols-[minmax(0,1.2fr)_26px_minmax(0,1.2fr)_26px_minmax(0,1.05fr)] md:gap-2"
+      >
+        <div className={`${node} border-[var(--tg-line-strong)]`}>
+          Your request
+          <em className={note}>&quot;Is this message a scam?&quot;</em>
+        </div>
+        <Arrow />
+        <div className={`${node} border-[var(--tg-fg)] md:py-[18px]`}>
+          Telegraph
+          <em className={note}>Picks the best source for this request</em>
+        </div>
+        <Arrow />
+        <div className="grid gap-2">
+          {SOURCES.map((source) => (
+            <div key={source} className={`${node} border-[var(--tg-line-strong)]`}>
               {source}
-              <em className="mt-0.5 text-[9px] not-italic text-[var(--tg-fg-faint)] md:text-[10px]">
-                {detail}
-              </em>
             </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="pt-3.5 text-[10px] leading-[1.6] text-[var(--tg-fg-dim)]">
-        Each task has its own ranking.
+          ))}
+        </div>
       </div>
     </div>
   );
