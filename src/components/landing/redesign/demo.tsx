@@ -70,7 +70,6 @@ export function Demo() {
   const [auto, setAuto] = useState(true);
   const [hold, setHold] = useState(false);
   const { ref, inView } = useInView<HTMLDivElement>(0.3, false);
-  const d = DEMOS[active];
 
   return (
     <Section id="demo">
@@ -129,44 +128,54 @@ export function Demo() {
             ) : null}
           </div>
 
-          <div className="grid gap-[18px] p-3.5 md:p-5">
-            <div className="min-w-0">
-              <Eyebrow>Request</Eyebrow>
-              <div className="rounded-[3px] border border-[var(--tg-line)] bg-[var(--tg-bg)] px-3.5 py-[13px] text-[14px] leading-[1.5] text-[var(--tg-fg)] [overflow-wrap:anywhere]">
-                {d.question}
-              </div>
-            </div>
-
-            <div className="min-w-0">
-              <Eyebrow>Result</Eyebrow>
-              <h3
-                className={`m-0 mb-1.5 text-[19px] font-medium leading-[1.35] ${
-                  d.red
-                    ? "text-[#ff8a80] [[data-tg-theme=light]_&]:text-[#b3261e]"
-                    : "text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700"
-                }`}
+          {/* Every example sits in the same cell, so the box keeps the tallest one's height */}
+          <div className="grid">
+            {DEMOS.map((d, i) => (
+              <div
+                key={d.label}
+                aria-hidden={i !== active}
+                inert={i !== active}
+                className={`grid content-start gap-[18px] p-3.5 [grid-area:1/1] md:p-5 ${i === active ? "" : "invisible"}`}
               >
-                {d.title}
-              </h3>
-              <p className="m-0 text-[13px] leading-[1.6] text-[var(--tg-fg-dim)]">{d.detail}</p>
-            </div>
-
-            <div className="min-w-0">
-              <Eyebrow>Answered by</Eyebrow>
-              <div className="grid gap-1.5 sm:grid-cols-2">
-                {d.providers.map(([label, provider]) => (
-                  <div
-                    key={label}
-                    className="flex min-w-0 items-center justify-between gap-2 rounded-[3px] border border-[var(--tg-line)] bg-[var(--tg-bg)] px-2.5 py-2 text-[11px] leading-[1.4]"
-                  >
-                    <span className="text-[var(--tg-fg-faint)]">{label}</span>
-                    <strong className="whitespace-nowrap font-medium text-[var(--tg-fg)]">
-                      {provider} ✓
-                    </strong>
+                <div className="min-w-0">
+                  <Eyebrow>Request</Eyebrow>
+                  <div className="rounded-[3px] border border-[var(--tg-line)] bg-[var(--tg-bg)] px-3.5 py-[13px] text-[14px] leading-[1.5] text-[var(--tg-fg)] [overflow-wrap:anywhere]">
+                    {d.question}
                   </div>
-                ))}
+                </div>
+
+                <div className="min-w-0">
+                  <Eyebrow>Result</Eyebrow>
+                  <h3
+                    className={`m-0 mb-1.5 text-[19px] font-medium leading-[1.35] ${
+                      d.red
+                        ? "text-[#ff8a80] [[data-tg-theme=light]_&]:text-[#b3261e]"
+                        : "text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700"
+                    }`}
+                  >
+                    {d.title}
+                  </h3>
+                  <p className="m-0 text-[13px] leading-[1.6] text-[var(--tg-fg-dim)]">{d.detail}</p>
+                </div>
+
+                <div className="min-w-0">
+                  <Eyebrow>Answered by</Eyebrow>
+                  <div className="grid gap-1.5 sm:grid-cols-2">
+                    {d.providers.map(([label, provider]) => (
+                      <div
+                        key={label}
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-[3px] border border-[var(--tg-line)] bg-[var(--tg-bg)] px-2.5 py-2 text-[11px] leading-[1.4]"
+                      >
+                        <span className="text-[var(--tg-fg-faint)]">{label}</span>
+                        <strong className="whitespace-nowrap font-medium text-[var(--tg-fg)]">
+                          {provider} ✓
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
 
           <div className="flex justify-center border-t border-[var(--tg-line)] px-3.5 py-[11px] text-[11px] text-[var(--tg-fg-faint)]">
