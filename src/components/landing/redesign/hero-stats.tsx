@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 const POLL_MS = 30_000;
 // Last good stats, so a returning visitor never sees "—" while the first request is in flight
 const CACHE_KEY = "tg_network_stats_v1";
+// Shown when neither a live nor a cached transaction count is available
+const FALLBACK_TRANSACTIONS = 141221;
 // Shown when neither a live nor a cached miner count is available
 const FALLBACK_MINERS = 1918;
 
@@ -86,6 +88,10 @@ export function HeroStats() {
   // Cached numbers are used until fresh ones arrive (the server render has none, so hydration sees null first)
   const cachedRaw = useSyncExternalStore(subscribeNever, readCachedRaw, () => null);
   const cached = useMemo(() => parseCache(cachedRaw), [cachedRaw]);
+  const transactions = Math.max(
+    stats.totalTransactions ?? cached?.totalTransactions ?? 0,
+    FALLBACK_TRANSACTIONS,
+  );
   const miners = stats.totalMiners ?? cached?.totalMiners ?? FALLBACK_MINERS;
 
   useEffect(() => {
@@ -120,8 +126,15 @@ export function HeroStats() {
 
   return (
     <div className="mt-10 flex flex-wrap items-center justify-center divide-x divide-[var(--tg-line)]">
-      <Stat value={formatCount(miners)} label="Providers" live />
-      <Stat value="150+" label="Applications built" />
+      <Stat
+        value={formatCount(transactions)}
+        label="Transactions (testnet)"
+        live
+      />
+      <Stat value={formatCount(miners)} label="Miners" live />
+      <Stat value="150+" label="Apps" live />
+      <Stat value="8 / 64" label="Nodes secured" />
+      <Stat value="Jan 2027" label="Mainnet" />
     </div>
   );
 }
