@@ -25,8 +25,7 @@ export function RedesignHero() {
       <p className="m-0 mx-auto max-w-[690px] text-pretty text-[clamp(14px,1.3vw,17px)] leading-[1.7] text-[var(--tg-fg-dim)]">
         Give your app or agent access to specialist models, APIs, datasets and
         tools through one integration. Each request is automatically routed to
-        the best-performing available provider for that task. Pay only for what
-        you use.
+        the best-performing available provider for that task.
       </p>
 
       <HeroStats />

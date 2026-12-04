@@ -118,14 +118,27 @@ export function Ranking() {
     <Section id="ranking">
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] md:gap-16">
         <div className="md:order-2">
-          <SectionHeading lede="Get the best-performing available intelligence for each task, based on independently measured performance. As better providers emerge, you benefit automatically, without changing your integration.">
-            Providers compete. You benefit.
+          <SectionHeading
+            lede={
+              <>
+                Specialists can outperform even the most powerful general-purpose AI
+                models on specific tasks. But finding the best specialist requires
+                measuring performance at the task level, rather than overall model
+                performance.
+                <br />
+                <br />
+                Telegraph independently evaluates and ranks specialist models, APIs,
+                datasets and tools for individual tasks, automatically routing each
+                request to the best-performing available provider.
+                <br />
+                <br />
+                As better specialists emerge, your application benefits
+                automatically, without changing your integration.
+              </>
+            }
+          >
+            The right intelligence for every task.
           </SectionHeading>
-          <Reveal delay={200}>
-            <p className="m-0 mt-3 text-[12px] leading-[1.7] text-[var(--tg-fg-dim)]">
-              Providers are ranked on performance, not on who owns them.
-            </p>
-          </Reveal>
           <Reveal delay={250} className="mt-8">
             <CtaButton
               href="https://anjoman.ai/dashboard/explore"
