@@ -122,17 +122,17 @@ export function Applications() {
                 aria-hidden
                 className="absolute inset-x-0 top-0 z-10 h-px bg-[var(--tg-fg)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
-              {/* Screenshots are 1100×894: the shorter frame crops them from the top to keep cards compact */}
-              <div className="relative aspect-[1100/520] overflow-hidden border-b border-[var(--tg-line)] bg-[var(--tg-surface-strong)]">
+              {/* Screenshots are 1100×894: the frame matches, so they fill the card width */}
+              <div className="relative aspect-[1100/894] overflow-hidden border-b border-[var(--tg-line)] bg-[var(--tg-surface-strong)]">
                 <Image
                   src={app.image}
                   alt={app.alt}
                   fill
                   sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="grid content-start gap-1.5 px-[18px] pb-3 pt-3">
+              <div className="grid content-start gap-1 px-4 pb-2 pt-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="m-0 min-w-0 text-[16px] font-normal text-[var(--tg-fg)] [overflow-wrap:anywhere]">
                     {app.name}
@@ -151,21 +151,21 @@ export function Applications() {
                   {app.category}
                 </span>
               </div>
-              <div className="border-y border-[var(--tg-line)] px-[18px] py-3">
-                <strong className="text-[18px] font-medium leading-[1.3] text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700">
+              <div className="border-y border-[var(--tg-line)] px-4 py-2">
+                <strong className="text-[16px] font-medium leading-[1.3] text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700">
                   {app.metric}
                 </strong>
               </div>
-              <div className="flex flex-col gap-2 p-4">
-                <h4 className="m-0 text-[15px] font-medium leading-[1.4] text-[var(--tg-fg)]">
+              <div className="flex flex-col gap-1.5 px-4 py-3">
+                <h4 className="m-0 text-[14px] font-medium leading-[1.35] text-[var(--tg-fg)]">
                   {app.headline}
                 </h4>
-                <div className="mt-auto grid gap-2.5 pt-2">
+                <div className="mt-auto grid gap-2 pt-1">
                   <a
                     href={app.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link flex items-center justify-between rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-line)]"
+                    className="group/link flex items-center justify-between rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-line)]"
                   >
                     Explore application
                     <ArrowRight

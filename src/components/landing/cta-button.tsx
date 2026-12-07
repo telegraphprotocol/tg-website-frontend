@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 
@@ -33,6 +33,9 @@ export function CtaButton({
   arrow?: boolean;
   onClick?: () => void;
 }) {
+  // Links out to Anjoman point diagonally up and to the right
+  const toAnjoman = href.startsWith("https://anjoman.ai");
+  const Arrow = toAnjoman ? ArrowUpRight : ArrowRight;
   return (
     <Link
       href={href}
@@ -44,9 +47,11 @@ export function CtaButton({
       {arrow ? (
         <span
           aria-hidden
-          className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+          className={`inline-block transition-transform duration-200 ${
+            toAnjoman ? "group-hover:-translate-y-0.5 group-hover:translate-x-0.5" : "group-hover:translate-x-1"
+          }`}
         >
-          <ArrowRight className="h-4 w-4" />
+          <Arrow className="h-4 w-4" />
         </span>
       ) : null}
     </Link>

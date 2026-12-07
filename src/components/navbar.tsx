@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   Coins,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
@@ -300,7 +300,7 @@ export function Navbar() {
             className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-black/10 px-2 py-[9px] text-[11px] font-semibold uppercase tracking-[0.04em] no-underline transition-colors ${isLight ? "bg-[#101012] text-white hover:bg-black" : "bg-[#f2f2f2] text-black hover:bg-neutral-300"}`}
           >
             <span>Start now</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
           </Link>
           <button
             type="button"
@@ -366,7 +366,7 @@ export function Navbar() {
             className={`inline-flex items-center gap-3 rounded-sm border border-black/10 px-4 py-3 text-[14px] font-semibold no-underline transition-colors ${isLight ? "bg-[#101012] text-white hover:bg-black" : "bg-[#f2f2f2] text-black hover:bg-neutral-300"}`}
           >
             <span>Start now</span>
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
 
           <GuideNavLinkOverlay onClick={close} />
