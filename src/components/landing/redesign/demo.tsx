@@ -10,49 +10,36 @@ const SHOW_MS = 3000;
 
 const DEMOS = [
   {
-    label: "Transaction risk",
-    question: "Screen this incoming deposit for sanctions and fraud.",
-    title: "FREEZE: sanctions match",
-    red: true,
-    detail: "The sender matched an OFAC entry for Lazarus Group.",
-    providers: [
-      ["Transaction lookup", "PREFLIGHT"],
-      ["Sanctions & fraud", "RiskWire"],
-      ["Wallet balance", "ChainWire"],
-      ["ETH price", "Argus Strike"],
-    ],
-  },
-  {
-    label: "Fraud & scam detection",
-    question: "Is this message asking for a wallet recovery phrase a scam?",
-    title: "SCAM: malicious link identified",
-    red: true,
-    detail: "URL and domain intelligence flagged the link. Do not open it or disclose the recovery phrase.",
-    providers: [
-      ["URL safety", "Counterproof"],
-      ["Domain threat intelligence", "DataWire"],
-    ],
-  },
-  {
-    label: "Business verification",
-    question: "Verify this supplier: registry, sanctions, website.",
-    title: "ACTIVE: checks returned",
+    label: "Money recovery",
+    question: "Am I owed money for a service that stopped working?",
+    title: "$250 the customer could claim back",
     red: false,
-    detail: "Active registration and a valid certificate were returned. No OFAC match was found.",
-    providers: [
-      ["Corporate registry", "TxLens"],
-      ["Sanctions screening", "ChainSight"],
-      ["Certificate check", "NetWire"],
-      ["Website safety", "Counterproof"],
-    ],
+    detail: "Checking outage records against the supplier's service agreement uncovered $250 in potentially recoverable credits.",
+    used: ["Service outage records", "Contract analysis", "Compensation calculation"],
   },
   {
-    label: "Software security",
-    question: "Look up the severity and affected versions of CVE-2021-44228.",
-    title: "CRITICAL: CVSS 10.0",
+    label: "Scam detection",
+    question: "Is this message a scam?",
+    title: "Malicious link identified",
     red: true,
-    detail: "NVD-backed intelligence identified critical severity in Log4j, with the affected versions listed.",
-    providers: [["Vulnerability lookup", "ChainSight"]],
+    detail: "Two specialist sources flagged the link as dangerous. Do not open it or share your private information.",
+    used: ["Website safety", "Domain reputation"],
+  },
+  {
+    label: "Import costs",
+    question: "What will it actually cost me to import these T-shirts?",
+    title: "$1,741 in overlooked import costs",
+    red: true,
+    detail: "Combining pricing, shipping and trade intelligence uncovered import duties missing from the buyer's original estimate.",
+    used: ["Exchange rates", "Shipping conditions", "Supplier checks", "Import duties"],
+  },
+  {
+    label: "Advertising checks",
+    question: "Is this advertisement accurate and ready to publish?",
+    title: "Incorrect product price detected",
+    red: true,
+    detail: "Specialist intelligence identified an incorrect price in an advertisement that had already passed human review twice.",
+    used: ["Image analysis", "Product information", "Price verification"],
   },
 ];
 
@@ -159,17 +146,15 @@ export function Demo() {
                 </div>
 
                 <div className="min-w-0">
-                  <Eyebrow>Answered by</Eyebrow>
+                  <Eyebrow>Intelligence used</Eyebrow>
                   <div className="grid gap-1.5 sm:grid-cols-2">
-                    {d.providers.map(([label, provider]) => (
+                    {d.used.map((label) => (
                       <div
                         key={label}
                         className="flex min-w-0 items-center justify-between gap-2 rounded-[3px] border border-[var(--tg-line)] bg-[var(--tg-bg)] px-2.5 py-2 text-[11px] leading-[1.4]"
                       >
-                        <span className="text-[var(--tg-fg-faint)]">{label}</span>
-                        <strong className="whitespace-nowrap font-medium text-[var(--tg-fg)]">
-                          {provider} ✓
-                        </strong>
+                        <span className="text-[var(--tg-fg-dim)]">{label}</span>
+                        <strong className="font-medium text-[var(--tg-fg)]">✓</strong>
                       </div>
                     ))}
                   </div>
@@ -179,7 +164,7 @@ export function Demo() {
           </div>
 
           <div className="flex justify-center border-t border-[var(--tg-line)] px-3.5 py-[11px] text-[11px] text-[var(--tg-fg-faint)]">
-            Real results, recorded on testnet
+            Real results from tests and applications built on Telegraph
           </div>
         </div>
 

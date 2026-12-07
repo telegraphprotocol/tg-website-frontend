@@ -3,9 +3,9 @@ import { Reveal } from "../fx/reveal";
 import { Section, SectionHeading } from "./shared";
 
 const RANKS = [
-  { rank: "#1", name: "Sanctions specialist", kind: "Specialist" },
-  { rank: "#2", name: "Blockchain analytics specialist", kind: "Specialist" },
-  { rank: "#3", name: "Large general model", kind: "General model" },
+  { rank: "#1", name: "Specialist weather service", kind: "Specialist" },
+  { rank: "#2", name: "Weather prediction model", kind: "Specialist" },
+  { rank: "#3", name: "General-purpose AI model", kind: "General model" },
 ];
 
 function BoardTitle({ children }: { children: string }) {
@@ -21,13 +21,10 @@ function Rankings() {
     <div className="w-full max-w-[560px] rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-4 md:p-[22px]">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 text-[11px] text-[var(--tg-fg-dim)]">
         <span>One task, one ranking</span>
-        <span className="text-[10px] uppercase leading-[1.5] tracking-[0.06em] text-[var(--tg-fg-faint)]">
-          Illustration
-        </span>
       </div>
 
       <div>
-        <BoardTitle>Sanctions check</BoardTitle>
+        <BoardTitle>Weather forecasting</BoardTitle>
         <div className="grid gap-[7px]">
           {RANKS.map(({ rank, name, kind }, i) => (
             <div
@@ -70,7 +67,7 @@ export function Ranking() {
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] md:gap-16">
         <div className="md:order-2">
           <SectionHeading
-            lede="Ask who is best at everything, and a large general model wins. Ask who is best at checking one wallet against sanctions lists, and a specialist wins. But finding the best specialist requires measuring performance at the task level, rather than overall model performance."
+            lede="A general-purpose AI model can answer questions about almost anything, but a specialist weather service can be better at predicting tomorrow's weather. Telegraph measures performance for each task, so you don't have to work out which provider to use."
           >
             A specialist beats a general model on its own task.
           </SectionHeading>
