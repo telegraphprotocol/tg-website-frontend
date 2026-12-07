@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowRight,
   ChevronDown,
   Coins,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
@@ -30,9 +31,6 @@ const WHITEPAPER_URL = "/whitepaper";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by the temporarily hidden Token Report link
 const tokenReportBtnMobileClass =
   "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-amber-500/80 bg-amber-500/10 px-2 py-[9px] text-[11px] font-semibold uppercase tracking-[0.04em] text-amber-400 no-underline transition-colors hover:border-amber-400 hover:bg-amber-500/15 hover:text-amber-300";
-const anjomanBtnMobileClass =
-  "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-blue-500/80 bg-blue-500/10 px-2 py-[9px] text-[11px] font-semibold uppercase tracking-[0.04em] text-blue-400 no-underline transition-colors hover:border-blue-400 hover:bg-blue-500/15 hover:text-blue-300";
-
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -149,8 +147,7 @@ export function Navbar() {
           <CtaButton
             href="https://anjoman.ai"
             target="_blank"
-            arrow={false}
-            className="h-10 border border-black/10 hover:!bg-neutral-300"
+            className={`h-10 border border-black/10 ${isLight ? "!bg-[#101012] !text-white hover:!bg-black" : "hover:!bg-neutral-300"}`}
           >
             <span className="font-semibold">Start now</span>
           </CtaButton>
@@ -300,9 +297,10 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Start now"
-            className={anjomanBtnMobileClass}
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-black/10 px-2 py-[9px] text-[11px] font-semibold uppercase tracking-[0.04em] no-underline transition-colors ${isLight ? "bg-[#101012] text-white hover:bg-black" : "bg-[#f2f2f2] text-black hover:bg-neutral-300"}`}
           >
             <span>Start now</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
           </Link>
           <button
             type="button"
@@ -365,9 +363,10 @@ export function Navbar() {
             href="https://anjoman.ai"
             target="_blank"
             onClick={close}
-            className="inline-flex items-center gap-3 rounded-sm border border-black/10 bg-[#f2f2f2] px-4 py-3 text-[14px] font-semibold text-black no-underline transition-colors hover:bg-neutral-300"
+            className={`inline-flex items-center gap-3 rounded-sm border border-black/10 px-4 py-3 text-[14px] font-semibold no-underline transition-colors ${isLight ? "bg-[#101012] text-white hover:bg-black" : "bg-[#f2f2f2] text-black hover:bg-neutral-300"}`}
           >
             <span>Start now</span>
+            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
 
           <GuideNavLinkOverlay onClick={close} />
