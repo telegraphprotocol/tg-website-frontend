@@ -36,7 +36,7 @@ export function RedesignHero() {
           variant="themed"
           className="hover:!animate-none"
         >
-          Try Anjoman
+          Start now
         </CtaButton>
         <Link
           href="mailto:info@telegraphprotocol.com"

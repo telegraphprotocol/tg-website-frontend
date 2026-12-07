@@ -62,7 +62,7 @@ export function Advantage() {
               variant="themed"
               className="hover:!animate-none"
             >
-              Try Anjoman
+              Start now
             </CtaButton>
           </Reveal>
         </div>
