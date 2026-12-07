@@ -14,8 +14,7 @@ export function GetStarted() {
           Build with Telegraph.
         </h2>
         <p className="m-0 mt-4 text-[14px] leading-[1.6] text-[var(--tg-fg-dim)]">
-          Get started via API or MCP. Access specialist intelligence and pay per
-          request.
+          One integration. Pay per request.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <CtaButton
@@ -24,28 +23,29 @@ export function GetStarted() {
             variant="themed"
             className="hover:!animate-none"
           >
-            Start building
+            Read the docs
           </CtaButton>
           <Link href="mailto:info@telegraphprotocol.com" className={outlineBtn}>
             Talk to the team
           </Link>
         </div>
         <p className="m-0 mt-[22px] text-[14px] text-[var(--tg-fg-dim)]">
-          Have a question? Email{" "}
+          Prefer to talk first? Write to{" "}
           <a
             href="mailto:info@telegraphprotocol.com"
             className="whitespace-nowrap border-b border-[var(--tg-line)] pb-px text-[var(--tg-fg)] no-underline"
           >
             info@telegraphprotocol.com
-          </a>
+          </a>{" "}
+          and tell us what you need.
         </p>
       </Reveal>
 
       <Reveal delay={150}>
         <div className="mt-[18px] flex flex-wrap items-center justify-between gap-3.5 rounded-sm border border-[var(--tg-line)] p-5 text-[13px] text-[var(--tg-fg)]">
           <span>
-            Have a model, API, dataset or tool? Earn by providing intelligence
-            through Telegraph.
+            Have a model, API, dataset or tool? Earn from every request it
+            answers.
           </span>
           <div className="flex flex-wrap items-center gap-3">
             <Link

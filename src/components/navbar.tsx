@@ -13,7 +13,6 @@ import {
   Moon,
   Newspaper,
   Sun,
-  Terminal,
   X,
 } from "lucide-react";
 import { FaDiscord, FaXTwitter } from "react-icons/fa6";
@@ -153,11 +152,7 @@ export function Navbar() {
             arrow={false}
             className="h-10 border border-black/10 hover:!bg-neutral-300"
           >
-            <Terminal className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-            <span className="font-semibold">Anjoman</span>
-            <span className="rounded-sm border border-current/30 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] opacity-70">
-              Beta
-            </span>
+            <span className="font-semibold">Start now</span>
           </CtaButton>
 
           <GuideNavLink />
@@ -304,11 +299,10 @@ export function Navbar() {
             href="https://anjoman.ai"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Explore Anjoman (beta)"
+            aria-label="Start now"
             className={anjomanBtnMobileClass}
           >
-            <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>Anjoman</span>
+            <span>Start now</span>
           </Link>
           <button
             type="button"
@@ -373,11 +367,7 @@ export function Navbar() {
             onClick={close}
             className="inline-flex items-center gap-3 rounded-sm border border-black/10 bg-[#f2f2f2] px-4 py-3 text-[14px] font-semibold text-black no-underline transition-colors hover:bg-neutral-300"
           >
-            <Terminal className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-            <span>Anjoman</span>
-            <span className="rounded-sm border border-black/30 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] opacity-70">
-              Beta
-            </span>
+            <span>Start now</span>
           </Link>
 
           <GuideNavLinkOverlay onClick={close} />

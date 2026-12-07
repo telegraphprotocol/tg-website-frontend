@@ -8,7 +8,12 @@ const FEATURES = [
     eyebrow: "Quick integration",
     icon: Plug,
     title: "2,000+ providers. One integration.",
-    body: "Connect once by API or MCP and reach every provider on the network. Track every request and manage billing in one place. Pay per request.",
+    body: (
+      <>
+        Connect once by API or MCP and reach every provider on the network. Track every request and manage billing in one place.{" "}
+        <strong className="text-[15.7px] font-bold text-[var(--tg-fg)]">Pay per request.</strong>
+      </>
+    ),
   },
   {
     eyebrow: "Reliability",

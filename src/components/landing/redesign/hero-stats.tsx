@@ -126,15 +126,9 @@ export function HeroStats() {
 
   return (
     <div className="mt-10 flex flex-wrap items-stretch justify-center divide-x divide-[var(--tg-line)]">
-      <Stat
-        value={formatCount(transactions)}
-        label={"Intelligence\nRequests"}
-        live
-      />
-      <Stat value={formatCount(miners)} label={"Intelligence\nProviders"} live />
+      <Stat value={formatCount(transactions)} label="Requests" live />
+      <Stat value={formatCount(miners)} label="Providers" live />
       <Stat value="150+" label={"Applications\nbuilt"} />
-      <Stat value="8 / 64" label="Nodes secured" />
-      <Stat value="Jan 2027" label="Mainnet" />
     </div>
   );
 }

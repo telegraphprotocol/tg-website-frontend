@@ -32,7 +32,7 @@ function Examples() {
         <Arrow />
         <div className={`${node} border-[var(--tg-fg)] md:py-[18px]`}>
           Telegraph
-          <em className={note}>Picks the best source for this request</em>
+          <em className={note}>Finds the right intelligence for your request</em>
         </div>
         <Arrow />
         <div className="grid gap-2">

@@ -40,7 +40,6 @@ const APPS = [
     alt: "Gold Rush map of historical gold workings in Queensland",
     metric: "8,132 historical gold workings mapped",
     headline: "Discover overlooked gold mining opportunities.",
-    copy: "Turn decades of fragmented geological records into actionable mining intelligence. Investigate historical mines, understand why they closed and identify opportunities worth exploring today.",
   },
   {
     company: "Alibaba",
@@ -53,7 +52,6 @@ const APPS = [
     alt: "Praman Desk delivery verification interface",
     metric: "$20,000 payment discrepancy identified",
     headline: "Trade with confidence, anywhere in the world.",
-    copy: "Verify suppliers, assess commercial risks and check whether deliveries meet agreed terms before releasing payments. Give businesses greater confidence when trading with unfamiliar suppliers.",
   },
   {
     company: "NVIDIA",
@@ -66,7 +64,6 @@ const APPS = [
     alt: "Dependency.Guard package security interface",
     metric: "7.6× faster security assessments",
     headline: "Make autonomous software development safer.",
-    copy: "Give applications and AI agents the specialist intelligence to identify vulnerable software before installation, reducing security risks as autonomous software development scales.",
   },
   {
     company: "Tencent",
@@ -79,7 +76,6 @@ const APPS = [
     alt: "MONEY OWED supplier monitoring interface",
     metric: "17 software suppliers monitored",
     headline: "Recover revenue hiding in your supplier contracts.",
-    copy: "Continuously monitor supplier performance and contractual obligations to uncover unclaimed refunds, missed service credits and money your business is owed.",
   },
   {
     company: "ByteDance",
@@ -92,7 +88,6 @@ const APPS = [
     alt: "AdversarialEval overview interface",
     metric: "9 invented advertising claims detected",
     headline: "Scale AI-generated advertising without compromising brand trust.",
-    copy: "Independently check AI-generated advertisements against actual product information, pricing and campaign requirements. Catch misleading claims before they reach customers.",
   },
   {
     company: "Virtuals",
@@ -105,7 +100,6 @@ const APPS = [
     alt: "Truvian Shield commercial assessment interface",
     metric: "Real-USDC mainnet commerce demonstrated",
     headline: "Turn autonomous agents into businesses.",
-    copy: "Build agents that sell specialist intelligence, purchase the expertise they need from other providers and generate revenue through autonomous commercial transactions.",
   },
 ];
 
@@ -166,9 +160,6 @@ export function Applications() {
                 <h4 className="m-0 text-[15px] font-medium leading-[1.4] text-[var(--tg-fg)]">
                   {app.headline}
                 </h4>
-                <p className="m-0 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]">
-                  {app.copy}
-                </p>
                 <div className="mt-auto grid gap-3 pt-4">
                   <a
                     href={app.href}
