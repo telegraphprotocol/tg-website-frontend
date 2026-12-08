@@ -1,6 +1,8 @@
+import { getNetworkStats } from "@/lib/network-stats";
 import { HeroStats } from "../redesign/hero-stats";
 
-export function EarnHero() {
+export async function EarnHero() {
+  const stats = await getNetworkStats();
   return (
     <section className="relative flex flex-col items-center justify-center border-b border-[var(--tg-line)] px-4 py-24 text-center md:px-8 md:py-32">
       <h1 className="m-0 mb-6 max-w-[900px] text-balance text-[clamp(27px,4.8vw,58px)] font-normal leading-[1.1] tracking-[0.005em] text-[var(--tg-fg)]">
@@ -20,7 +22,7 @@ export function EarnHero() {
         through the protocol economy.
       </p>
 
-      <HeroStats />
+      <HeroStats initial={stats} />
     </section>
   );
 }

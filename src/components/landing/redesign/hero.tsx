@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaButton } from "../cta-button";
+import { getNetworkStats } from "@/lib/network-stats";
 import { HeroStats } from "./hero-stats";
 
-export function RedesignHero() {
+export async function RedesignHero() {
+  const stats = await getNetworkStats();
   return (
     <section className="relative flex min-h-[calc(100vh-72px)] flex-col items-center justify-center border-b border-[var(--tg-line)] px-4 py-20 text-center md:px-8">
       <Image
@@ -27,7 +29,7 @@ export function RedesignHero() {
         the best-performing available provider for that task.
       </p>
 
-      <HeroStats />
+      <HeroStats initial={stats} />
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <CtaButton

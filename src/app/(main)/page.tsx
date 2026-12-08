@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
+// Rendered per request so the hero stats in the HTML are never frozen at build time
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>

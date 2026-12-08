@@ -38,6 +38,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Rendered per request so the hero stats in the HTML are never frozen at build time
+export const dynamic = "force-dynamic";
+
 export default function EarnPage() {
   return (
     <ThemeScope>
