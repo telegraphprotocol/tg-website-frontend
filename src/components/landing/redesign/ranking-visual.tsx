@@ -20,7 +20,7 @@ const signal = "text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700";
 
 function BoardTitle({ children }: { children: string }) {
   return (
-    <h3 className="m-0 mb-[7px] text-[11px] font-normal uppercase leading-[1.3] tracking-[0.1em] text-[var(--tg-fg-faint)]">
+    <h3 className="m-0 mb-[7px] text-[11px] font-bold uppercase leading-[1.3] tracking-[0.1em] text-[var(--tg-fg)]">
       {children}
     </h3>
   );
@@ -147,7 +147,7 @@ export function RankingVisual() {
       </div>
 
       <div>
-        <BoardTitle>Weather forecasting</BoardTitle>
+        <BoardTitle>Weather forecasting rank</BoardTitle>
         <div className="grid gap-[7px]">
           <div ref={toRef} className={`${row} transition-colors duration-300 ${landed ? leader : plain}`}>
             <span className={`text-[10px] ${landed ? "text-emerald-500 [[data-tg-theme=light]_&]:text-emerald-700" : "text-[var(--tg-fg-faint)]"}`}>#1</span>
