@@ -1,49 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import type { NetworkStats as Stats } from "@/lib/network-stats";
 
 const POLL_MS = 30_000;
-// Last good stats, so a returning visitor never sees "—" while the first request is in flight
-const CACHE_KEY = "tg_network_stats_v1";
-// Shown when neither a live nor a cached transaction count is available
-const FALLBACK_TRANSACTIONS = 141221;
-// Shown when neither a live nor a cached miner count is available
-const FALLBACK_MINERS = 1918;
-
-type Stats = {
-  totalMiners: number | null;
-  totalTransactions: number | null;
-  totalApps: number | null;
-};
-
-// The cache is only written by this component, so there is nothing to subscribe to
-function subscribeNever(): () => void {
-  return () => {};
-}
-
-function readCachedRaw(): string | null {
-  try {
-    return window.localStorage.getItem(CACHE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function parseCache(raw: string | null): Partial<Stats> | null {
-  try {
-    return raw ? (JSON.parse(raw) as Partial<Stats>) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(stats: Stats): void {
-  try {
-    window.localStorage.setItem(CACHE_KEY, JSON.stringify(stats));
-  } catch {
-    // storage full or unavailable: skip caching
-  }
-}
 
 function formatCount(n: number | null): string {
   if (n === null) return "—";
@@ -78,21 +38,9 @@ function Stat({
   );
 }
 
-export function HeroStats() {
-  const [stats, setStats] = useState<Stats>({
-    totalMiners: null,
-    totalTransactions: null,
-    totalApps: null,
-  });
-
-  // Cached numbers are used until fresh ones arrive (the server render has none, so hydration sees null first)
-  const cachedRaw = useSyncExternalStore(subscribeNever, readCachedRaw, () => null);
-  const cached = useMemo(() => parseCache(cachedRaw), [cachedRaw]);
-  const transactions = Math.max(
-    stats.totalTransactions ?? cached?.totalTransactions ?? 0,
-    FALLBACK_TRANSACTIONS,
-  );
-  const miners = stats.totalMiners ?? cached?.totalMiners ?? FALLBACK_MINERS;
+// `initial` is rendered on the server from the cached live stats, so the real numbers are in the first paint
+export function HeroStats({ initial }: { initial: Stats }) {
+  const [stats, setStats] = useState<Stats>(initial);
 
   useEffect(() => {
     let cancelled = false;
@@ -103,15 +51,10 @@ export function HeroStats() {
         const data = (await res.json()) as Stats;
         if (cancelled) return;
         // A null from the API means that upstream call failed: keep what is already shown
-        setStats((prev) => {
-          const next = {
-            totalMiners: data.totalMiners ?? prev.totalMiners,
-            totalTransactions: data.totalTransactions ?? prev.totalTransactions,
-            totalApps: data.totalApps ?? prev.totalApps,
-          };
-          writeCache(next);
-          return next;
-        });
+        setStats((prev) => ({
+          totalMiners: data.totalMiners ?? prev.totalMiners,
+          totalTransactions: data.totalTransactions ?? prev.totalTransactions,
+        }));
       } catch {
         // silently keep last-known values on transient network failure
       }
@@ -127,11 +70,15 @@ export function HeroStats() {
   return (
     <div className="mt-10 flex flex-wrap items-stretch justify-center divide-x divide-[var(--tg-line)]">
       <Stat
-        value={formatCount(transactions)}
+        value={formatCount(stats.totalTransactions)}
         label={"Intelligence\nRequests"}
         live
       />
-      <Stat value={formatCount(miners)} label={"Intelligence\nProviders"} live />
+      <Stat
+        value={formatCount(stats.totalMiners)}
+        label={"Intelligence\nProviders"}
+        live
+      />
       <Stat value="150+" label={"Applications\nbuilt"} />
     </div>
   );
