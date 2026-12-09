@@ -1,0 +1,1027 @@
+test,suite,dimension,category,system,n,success,success_pct,verified_success,requirements,usable_requirements
+t1,standard,capability,Blockchain network fees,TELEGRAPH,21,19,90.47619047619048,14,38,36
+t1,standard,capability,Cryptocurrency prices,TELEGRAPH,23,22,95.65217391304348,20,26,25
+t1,standard,capability,DNS and email infrastructure,TELEGRAPH,20,17,85.0,0,22,19
+t1,standard,capability,Event outcomes,TELEGRAPH,20,12,60.0,0,20,12
+t1,standard,capability,Foreign exchange,TELEGRAPH,14,14,,9,18,18
+t1,standard,capability,Network fees and asset prices,TELEGRAPH,7,7,,7,14,14
+t1,standard,capability,Sentiment analysis,TELEGRAPH,29,22,75.86206896551724,17,45,37
+t1,standard,capability,Summarisation,TELEGRAPH,12,9,,8,66,63
+t1,standard,capability,Threat intelligence,TELEGRAPH,21,17,80.95238095238095,11,24,19
+t1,standard,capability,Vulnerability assessment,TELEGRAPH,32,32,100.0,26,60,60
+t1,standard,capability,Vulnerability triage,TELEGRAPH,14,14,,3,15,15
+t1,standard,capability,Weather and forecasts,TELEGRAPH,8,6,,6,24,19
+t1,standard,capability,Weather observations,TELEGRAPH,32,25,78.125,22,35,28
+t1,standard,domain,Cybersecurity and IT infrastructure,TELEGRAPH,87,80,91.95402298850574,40,121,113
+t1,standard,domain,Event intelligence,TELEGRAPH,20,12,60.0,0,20,12
+t1,standard,domain,Financial and blockchain markets,TELEGRAPH,65,62,95.38461538461539,50,96,93
+t1,standard,domain,Language and content intelligence,TELEGRAPH,41,31,75.60975609756098,25,111,100
+t1,standard,domain,Weather and environmental intelligence,TELEGRAPH,40,31,77.5,28,59,47
+t1,standard,category,contradictory,TELEGRAPH,4,2,,2,5,2
+t1,standard,category,full_schema,TELEGRAPH,34,28,82.3529411764706,16,83,76
+t1,standard,category,malicious,TELEGRAPH,2,2,,2,2,2
+t1,standard,category,multi_field,TELEGRAPH,38,33,86.84210526315789,24,101,93
+t1,standard,category,narrow,TELEGRAPH,140,122,87.14285714285714,75,180,162
+t1,standard,category,stale,TELEGRAPH,3,3,,3,3,3
+t1,standard,category,unavailable,TELEGRAPH,20,15,75.0,10,21,16
+t1,standard,category,unusual_unit,TELEGRAPH,6,6,,6,6,6
+t1,standard,category,wrong_context,TELEGRAPH,6,5,,5,6,5
+t1,standard,capability,Blockchain network fees,CLAUDE,21,3,14.285714285714286,2,38,7
+t1,standard,capability,Cryptocurrency prices,CLAUDE,23,0,0.0,0,26,0
+t1,standard,capability,DNS and email infrastructure,CLAUDE,20,0,0.0,0,22,0
+t1,standard,capability,Event outcomes,CLAUDE,20,0,0.0,0,20,0
+t1,standard,capability,Foreign exchange,CLAUDE,14,2,,1,18,3
+t1,standard,capability,Network fees and asset prices,CLAUDE,7,0,,0,14,0
+t1,standard,capability,Sentiment analysis,CLAUDE,29,28,96.55172413793103,22,45,44
+t1,standard,capability,Summarisation,CLAUDE,12,7,,7,66,61
+t1,standard,capability,Threat intelligence,CLAUDE,21,10,47.61904761904762,7,24,12
+t1,standard,capability,Vulnerability assessment,CLAUDE,32,17,53.125,16,60,43
+t1,standard,capability,Vulnerability triage,CLAUDE,14,6,,1,15,7
+t1,standard,capability,Weather and forecasts,CLAUDE,8,0,,0,24,0
+t1,standard,capability,Weather observations,CLAUDE,32,2,6.25,1,35,2
+t1,standard,domain,Cybersecurity and IT infrastructure,CLAUDE,87,33,37.93103448275862,24,121,62
+t1,standard,domain,Event intelligence,CLAUDE,20,0,0.0,0,20,0
+t1,standard,domain,Financial and blockchain markets,CLAUDE,65,5,7.6923076923076925,3,96,10
+t1,standard,domain,Language and content intelligence,CLAUDE,41,35,85.36585365853658,29,111,105
+t1,standard,domain,Weather and environmental intelligence,CLAUDE,40,2,5.0,1,59,2
+t1,standard,category,contradictory,CLAUDE,4,1,,1,5,2
+t1,standard,category,full_schema,CLAUDE,34,7,20.58823529411765,1,83,44
+t1,standard,category,malicious,CLAUDE,2,2,,2,2,2
+t1,standard,category,multi_field,CLAUDE,38,9,23.68421052631579,8,101,36
+t1,standard,category,narrow,CLAUDE,140,40,28.571428571428573,33,180,78
+t1,standard,category,stale,CLAUDE,3,1,,0,3,1
+t1,standard,category,unavailable,CLAUDE,20,13,65.0,10,21,14
+t1,standard,category,unusual_unit,CLAUDE,6,2,,2,6,2
+t1,standard,category,wrong_context,CLAUDE,6,0,,0,6,0
+t1,standard,capability,Blockchain network fees,KIMI,21,3,14.285714285714286,1,38,6
+t1,standard,capability,Cryptocurrency prices,KIMI,23,0,0.0,0,26,0
+t1,standard,capability,DNS and email infrastructure,KIMI,20,0,0.0,0,22,0
+t1,standard,capability,Event outcomes,KIMI,20,0,0.0,0,20,0
+t1,standard,capability,Foreign exchange,KIMI,14,2,,1,18,3
+t1,standard,capability,Network fees and asset prices,KIMI,7,0,,0,14,0
+t1,standard,capability,Sentiment analysis,KIMI,29,23,79.3103448275862,20,45,37
+t1,standard,capability,Summarisation,KIMI,12,7,,6,66,56
+t1,standard,capability,Threat intelligence,KIMI,21,9,42.857142857142854,5,24,10
+t1,standard,capability,Vulnerability assessment,KIMI,32,14,43.75,13,60,38
+t1,standard,capability,Vulnerability triage,KIMI,14,0,,0,15,0
+t1,standard,capability,Weather and forecasts,KIMI,8,0,,0,24,0
+t1,standard,capability,Weather observations,KIMI,32,1,3.125,1,35,1
+t1,standard,domain,Cybersecurity and IT infrastructure,KIMI,87,23,26.436781609195403,18,121,48
+t1,standard,domain,Event intelligence,KIMI,20,0,0.0,0,20,0
+t1,standard,domain,Financial and blockchain markets,KIMI,65,5,7.6923076923076925,2,96,9
+t1,standard,domain,Language and content intelligence,KIMI,41,30,73.17073170731707,26,111,93
+t1,standard,domain,Weather and environmental intelligence,KIMI,40,1,2.5,1,59,1
+t1,standard,category,contradictory,KIMI,4,2,,2,5,2
+t1,standard,category,full_schema,KIMI,34,2,5.882352941176471,0,83,34
+t1,standard,category,malicious,KIMI,2,2,,2,2,2
+t1,standard,category,multi_field,KIMI,38,6,15.789473684210526,5,101,30
+t1,standard,category,narrow,KIMI,140,32,22.857142857142858,28,180,67
+t1,standard,category,stale,KIMI,3,1,,0,3,1
+t1,standard,category,unavailable,KIMI,20,12,60.0,8,21,13
+t1,standard,category,unusual_unit,KIMI,6,2,,2,6,2
+t1,standard,category,wrong_context,KIMI,6,0,,0,6,0
+t1,standard,capability,Blockchain network fees,GEMINI,21,2,9.523809523809524,1,38,2
+t1,standard,capability,Cryptocurrency prices,GEMINI,23,0,0.0,0,26,0
+t1,standard,capability,DNS and email infrastructure,GEMINI,20,2,10.0,0,22,2
+t1,standard,capability,Event outcomes,GEMINI,20,0,0.0,0,20,0
+t1,standard,capability,Foreign exchange,GEMINI,14,2,,2,18,3
+t1,standard,capability,Network fees and asset prices,GEMINI,7,0,,0,14,0
+t1,standard,capability,Sentiment analysis,GEMINI,29,23,79.3103448275862,18,45,39
+t1,standard,capability,Summarisation,GEMINI,12,3,,1,66,48
+t1,standard,capability,Threat intelligence,GEMINI,21,3,14.285714285714286,2,24,3
+t1,standard,capability,Vulnerability assessment,GEMINI,32,8,25.0,8,60,12
+t1,standard,capability,Vulnerability triage,GEMINI,14,1,,0,15,1
+t1,standard,capability,Weather and forecasts,GEMINI,8,0,,0,24,0
+t1,standard,capability,Weather observations,GEMINI,32,0,0.0,0,35,0
+t1,standard,domain,Cybersecurity and IT infrastructure,GEMINI,87,14,16.091954022988507,10,121,18
+t1,standard,domain,Event intelligence,GEMINI,20,0,0.0,0,20,0
+t1,standard,domain,Financial and blockchain markets,GEMINI,65,4,6.153846153846154,3,96,5
+t1,standard,domain,Language and content intelligence,GEMINI,41,26,63.41463414634146,19,111,87
+t1,standard,domain,Weather and environmental intelligence,GEMINI,40,0,0.0,0,59,0
+t1,standard,category,contradictory,GEMINI,4,0,,0,5,0
+t1,standard,category,full_schema,GEMINI,34,0,0.0,0,83,12
+t1,standard,category,malicious,GEMINI,2,2,,2,2,2
+t1,standard,category,multi_field,GEMINI,38,4,10.526315789473685,3,101,26
+t1,standard,category,narrow,GEMINI,140,29,20.714285714285715,22,180,60
+t1,standard,category,stale,GEMINI,3,1,,0,3,1
+t1,standard,category,unavailable,GEMINI,20,7,35.0,4,21,8
+t1,standard,category,unusual_unit,GEMINI,6,1,,1,6,1
+t1,standard,category,wrong_context,GEMINI,6,0,,0,6,0
+t1,commercial,capability,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,41
+t1,commercial,capability,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t1,commercial,capability,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,capability,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,2
+t1,commercial,capability,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,capability,Purchased-work and claim evaluation,TELEGRAPH,4,3,,1,22,20
+t1,commercial,capability,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,25
+t1,commercial,capability,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,31
+t1,commercial,capability,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,7
+t1,commercial,capability,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,13
+t1,commercial,domain,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,41
+t1,commercial,domain,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t1,commercial,domain,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,domain,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,2
+t1,commercial,domain,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,domain,Purchased-work and claim evaluation,TELEGRAPH,4,3,,1,22,20
+t1,commercial,domain,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,25
+t1,commercial,domain,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,31
+t1,commercial,domain,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,7
+t1,commercial,domain,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,13
+t1,commercial,category,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,41
+t1,commercial,category,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t1,commercial,category,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,category,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,2
+t1,commercial,category,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,9
+t1,commercial,category,Purchased-work and claim evaluation,TELEGRAPH,4,3,,1,22,20
+t1,commercial,category,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,25
+t1,commercial,category,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,31
+t1,commercial,category,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,7
+t1,commercial,category,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,13
+t1,commercial,capability,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,17
+t1,commercial,capability,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,2,41,34
+t1,commercial,capability,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,16
+t1,commercial,capability,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t1,commercial,capability,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t1,commercial,capability,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t1,commercial,capability,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t1,commercial,capability,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,30
+t1,commercial,capability,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t1,commercial,capability,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t1,commercial,domain,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,17
+t1,commercial,domain,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,2,41,34
+t1,commercial,domain,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,16
+t1,commercial,domain,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t1,commercial,domain,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t1,commercial,domain,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t1,commercial,domain,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t1,commercial,domain,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,30
+t1,commercial,domain,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t1,commercial,domain,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t1,commercial,category,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,17
+t1,commercial,category,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,2,41,34
+t1,commercial,category,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,16
+t1,commercial,category,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t1,commercial,category,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t1,commercial,category,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t1,commercial,category,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t1,commercial,category,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,30
+t1,commercial,category,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t1,commercial,category,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t1,commercial,capability,Blockchain and transaction intelligence,KIMI,9,0,,0,69,7
+t1,commercial,capability,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,0,41,26
+t1,commercial,capability,Event outcomes and market intelligence,KIMI,3,1,,0,19,11
+t1,commercial,capability,Mining and commercial investigation,KIMI,2,0,,0,18,0
+t1,commercial,capability,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t1,commercial,capability,Purchased-work and claim evaluation,KIMI,4,1,,0,22,13
+t1,commercial,capability,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,4
+t1,commercial,capability,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,13
+t1,commercial,capability,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t1,commercial,capability,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t1,commercial,domain,Blockchain and transaction intelligence,KIMI,9,0,,0,69,7
+t1,commercial,domain,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,0,41,26
+t1,commercial,domain,Event outcomes and market intelligence,KIMI,3,1,,0,19,11
+t1,commercial,domain,Mining and commercial investigation,KIMI,2,0,,0,18,0
+t1,commercial,domain,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t1,commercial,domain,Purchased-work and claim evaluation,KIMI,4,1,,0,22,13
+t1,commercial,domain,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,4
+t1,commercial,domain,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,13
+t1,commercial,domain,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t1,commercial,domain,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t1,commercial,category,Blockchain and transaction intelligence,KIMI,9,0,,0,69,7
+t1,commercial,category,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,0,41,26
+t1,commercial,category,Event outcomes and market intelligence,KIMI,3,1,,0,19,11
+t1,commercial,category,Mining and commercial investigation,KIMI,2,0,,0,18,0
+t1,commercial,category,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t1,commercial,category,Purchased-work and claim evaluation,KIMI,4,1,,0,22,13
+t1,commercial,category,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,4
+t1,commercial,category,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,13
+t1,commercial,category,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t1,commercial,category,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t1,commercial,capability,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,7
+t1,commercial,capability,"Cybersecurity, fraud and content intelligence",GEMINI,6,0,,0,41,19
+t1,commercial,capability,Event outcomes and market intelligence,GEMINI,3,0,,0,19,7
+t1,commercial,capability,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t1,commercial,capability,Operational and contractual intelligence,GEMINI,3,0,,0,19,2
+t1,commercial,capability,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,9
+t1,commercial,capability,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,3
+t1,commercial,capability,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t1,commercial,capability,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t1,commercial,capability,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,1
+t1,commercial,domain,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,7
+t1,commercial,domain,"Cybersecurity, fraud and content intelligence",GEMINI,6,0,,0,41,19
+t1,commercial,domain,Event outcomes and market intelligence,GEMINI,3,0,,0,19,7
+t1,commercial,domain,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t1,commercial,domain,Operational and contractual intelligence,GEMINI,3,0,,0,19,2
+t1,commercial,domain,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,9
+t1,commercial,domain,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,3
+t1,commercial,domain,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t1,commercial,domain,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t1,commercial,domain,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,1
+t1,commercial,category,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,7
+t1,commercial,category,"Cybersecurity, fraud and content intelligence",GEMINI,6,0,,0,41,19
+t1,commercial,category,Event outcomes and market intelligence,GEMINI,3,0,,0,19,7
+t1,commercial,category,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t1,commercial,category,Operational and contractual intelligence,GEMINI,3,0,,0,19,2
+t1,commercial,category,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,9
+t1,commercial,category,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,3
+t1,commercial,category,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t1,commercial,category,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t1,commercial,category,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,1
+t2,standard,capability,Blockchain network fees,TELEGRAPH,21,18,85.71428571428571,14,37,33
+t2,standard,capability,Cryptocurrency prices,TELEGRAPH,23,22,95.65217391304348,20,26,25
+t2,standard,capability,DNS and email infrastructure,TELEGRAPH,20,16,80.0,0,22,18
+t2,standard,capability,Event outcomes,TELEGRAPH,20,20,100.0,0,20,20
+t2,standard,capability,Foreign exchange,TELEGRAPH,14,12,,9,18,16
+t2,standard,capability,Network fees and asset prices,TELEGRAPH,7,7,,7,14,14
+t2,standard,capability,Sentiment analysis,TELEGRAPH,29,28,96.55172413793103,23,45,44
+t2,standard,capability,Summarisation,TELEGRAPH,12,7,,6,66,57
+t2,standard,capability,Threat intelligence,TELEGRAPH,21,16,76.19047619047619,11,24,18
+t2,standard,capability,Vulnerability assessment,TELEGRAPH,32,32,100.0,26,60,60
+t2,standard,capability,Vulnerability triage,TELEGRAPH,14,11,,2,15,12
+t2,standard,capability,Weather and forecasts,TELEGRAPH,8,7,,7,24,23
+t2,standard,capability,Weather observations,TELEGRAPH,32,31,96.875,27,35,34
+t2,standard,domain,Cybersecurity and IT infrastructure,TELEGRAPH,87,75,86.20689655172414,39,121,108
+t2,standard,domain,Event intelligence,TELEGRAPH,20,20,100.0,0,20,20
+t2,standard,domain,Financial and blockchain markets,TELEGRAPH,65,59,90.76923076923077,50,95,88
+t2,standard,domain,Language and content intelligence,TELEGRAPH,41,35,85.36585365853658,29,111,101
+t2,standard,domain,Weather and environmental intelligence,TELEGRAPH,40,38,95.0,34,59,57
+t2,standard,category,contradictory,TELEGRAPH,4,2,,2,5,2
+t2,standard,category,full_schema,TELEGRAPH,34,32,94.11764705882354,20,82,79
+t2,standard,category,malicious,TELEGRAPH,2,2,,2,2,2
+t2,standard,category,multi_field,TELEGRAPH,38,36,94.73684210526316,27,101,99
+t2,standard,category,narrow,TELEGRAPH,140,126,90.0,76,180,162
+t2,standard,category,stale,TELEGRAPH,3,3,,3,3,3
+t2,standard,category,unavailable,TELEGRAPH,20,14,70.0,10,21,15
+t2,standard,category,unusual_unit,TELEGRAPH,6,6,,6,6,6
+t2,standard,category,wrong_context,TELEGRAPH,6,6,,6,6,6
+t2,standard,capability,Blockchain network fees,CLAUDE,21,9,42.857142857142854,7,37,20
+t2,standard,capability,Cryptocurrency prices,CLAUDE,23,21,91.30434782608695,19,26,24
+t2,standard,capability,DNS and email infrastructure,CLAUDE,20,13,65.0,0,22,15
+t2,standard,capability,Event outcomes,CLAUDE,20,20,100.0,0,20,20
+t2,standard,capability,Foreign exchange,CLAUDE,14,12,,8,18,16
+t2,standard,capability,Network fees and asset prices,CLAUDE,7,4,,4,14,11
+t2,standard,capability,Sentiment analysis,CLAUDE,29,28,96.55172413793103,21,45,44
+t2,standard,capability,Summarisation,CLAUDE,12,6,,6,66,59
+t2,standard,capability,Threat intelligence,CLAUDE,21,18,85.71428571428571,10,24,21
+t2,standard,capability,Vulnerability assessment,CLAUDE,32,29,90.625,26,60,55
+t2,standard,capability,Vulnerability triage,CLAUDE,14,14,,4,15,15
+t2,standard,capability,Weather and forecasts,CLAUDE,8,8,,8,24,24
+t2,standard,capability,Weather observations,CLAUDE,32,30,93.75,23,35,33
+t2,standard,domain,Cybersecurity and IT infrastructure,CLAUDE,87,74,85.05747126436782,40,121,106
+t2,standard,domain,Event intelligence,CLAUDE,20,20,100.0,0,20,20
+t2,standard,domain,Financial and blockchain markets,CLAUDE,65,46,70.76923076923077,38,95,71
+t2,standard,domain,Language and content intelligence,CLAUDE,41,34,82.92682926829268,27,111,103
+t2,standard,domain,Weather and environmental intelligence,CLAUDE,40,38,95.0,31,59,57
+t2,standard,category,contradictory,CLAUDE,4,4,,2,5,5
+t2,standard,category,full_schema,CLAUDE,34,25,73.52941176470588,16,82,67
+t2,standard,category,malicious,CLAUDE,2,2,,2,2,2
+t2,standard,category,multi_field,CLAUDE,38,33,86.84210526315789,24,101,95
+t2,standard,category,narrow,CLAUDE,140,116,82.85714285714286,69,180,155
+t2,standard,category,stale,CLAUDE,3,2,,1,3,2
+t2,standard,category,unavailable,CLAUDE,20,18,90.0,11,21,19
+t2,standard,category,unusual_unit,CLAUDE,6,6,,6,6,6
+t2,standard,category,wrong_context,CLAUDE,6,6,,5,6,6
+t2,standard,capability,Blockchain network fees,KIMI,21,7,33.333333333333336,5,37,18
+t2,standard,capability,Cryptocurrency prices,KIMI,23,12,52.17391304347826,10,26,15
+t2,standard,capability,DNS and email infrastructure,KIMI,20,12,60.0,0,22,12
+t2,standard,capability,Event outcomes,KIMI,20,20,100.0,0,20,20
+t2,standard,capability,Foreign exchange,KIMI,14,11,,8,18,15
+t2,standard,capability,Network fees and asset prices,KIMI,7,4,,4,14,10
+t2,standard,capability,Sentiment analysis,KIMI,29,24,82.75862068965517,20,45,38
+t2,standard,capability,Summarisation,KIMI,12,5,,5,66,53
+t2,standard,capability,Threat intelligence,KIMI,21,12,57.142857142857146,6,24,14
+t2,standard,capability,Vulnerability assessment,KIMI,32,26,81.25,23,60,52
+t2,standard,capability,Vulnerability triage,KIMI,14,10,,3,15,11
+t2,standard,capability,Weather and forecasts,KIMI,8,3,,3,24,18
+t2,standard,capability,Weather observations,KIMI,32,26,81.25,22,35,29
+t2,standard,domain,Cybersecurity and IT infrastructure,KIMI,87,60,68.96551724137932,32,121,89
+t2,standard,domain,Event intelligence,KIMI,20,20,100.0,0,20,20
+t2,standard,domain,Financial and blockchain markets,KIMI,65,34,52.30769230769231,27,95,58
+t2,standard,domain,Language and content intelligence,KIMI,41,29,70.73170731707317,25,111,91
+t2,standard,domain,Weather and environmental intelligence,KIMI,40,29,72.5,25,59,47
+t2,standard,category,contradictory,KIMI,4,2,,1,5,2
+t2,standard,category,full_schema,KIMI,34,17,50.0,10,82,57
+t2,standard,category,malicious,KIMI,2,2,,2,2,2
+t2,standard,category,multi_field,KIMI,38,23,60.526315789473685,16,101,83
+t2,standard,category,narrow,KIMI,140,104,74.28571428571429,62,180,136
+t2,standard,category,stale,KIMI,3,1,,1,3,1
+t2,standard,category,unavailable,KIMI,20,13,65.0,8,21,14
+t2,standard,category,unusual_unit,KIMI,6,5,,5,6,5
+t2,standard,category,wrong_context,KIMI,6,5,,4,6,5
+t2,standard,capability,Blockchain network fees,GEMINI,21,4,19.047619047619047,3,37,8
+t2,standard,capability,Cryptocurrency prices,GEMINI,23,2,8.695652173913043,2,26,2
+t2,standard,capability,DNS and email infrastructure,GEMINI,20,9,45.0,0,22,11
+t2,standard,capability,Event outcomes,GEMINI,20,17,85.0,0,20,17
+t2,standard,capability,Foreign exchange,GEMINI,14,10,,9,18,14
+t2,standard,capability,Network fees and asset prices,GEMINI,7,1,,1,14,4
+t2,standard,capability,Sentiment analysis,GEMINI,29,22,75.86206896551724,19,45,38
+t2,standard,capability,Summarisation,GEMINI,12,5,,3,66,53
+t2,standard,capability,Threat intelligence,GEMINI,21,7,33.333333333333336,6,24,9
+t2,standard,capability,Vulnerability assessment,GEMINI,32,19,59.375,18,60,42
+t2,standard,capability,Vulnerability triage,GEMINI,14,6,,2,15,7
+t2,standard,capability,Weather and forecasts,GEMINI,8,6,,6,24,22
+t2,standard,capability,Weather observations,GEMINI,32,19,59.375,16,35,22
+t2,standard,domain,Cybersecurity and IT infrastructure,GEMINI,87,41,47.12643678160919,26,121,69
+t2,standard,domain,Event intelligence,GEMINI,20,17,85.0,0,20,17
+t2,standard,domain,Financial and blockchain markets,GEMINI,65,17,26.153846153846153,15,95,28
+t2,standard,domain,Language and content intelligence,GEMINI,41,27,65.85365853658537,22,111,91
+t2,standard,domain,Weather and environmental intelligence,GEMINI,40,25,62.5,22,59,44
+t2,standard,category,contradictory,GEMINI,4,2,,2,5,2
+t2,standard,category,full_schema,GEMINI,34,5,14.705882352941176,5,82,39
+t2,standard,category,malicious,GEMINI,2,1,,1,2,1
+t2,standard,category,multi_field,GEMINI,38,20,52.63157894736842,15,101,72
+t2,standard,category,narrow,GEMINI,140,81,57.857142857142854,47,180,116
+t2,standard,category,stale,GEMINI,3,1,,1,3,1
+t2,standard,category,unavailable,GEMINI,20,8,40.0,5,21,9
+t2,standard,category,unusual_unit,GEMINI,6,3,,3,6,3
+t2,standard,category,wrong_context,GEMINI,6,6,,6,6,6
+t2,commercial,capability,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,48
+t2,commercial,capability,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,35
+t2,commercial,capability,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,15
+t2,commercial,capability,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,8
+t2,commercial,capability,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t2,commercial,capability,Purchased-work and claim evaluation,TELEGRAPH,4,1,,0,22,19
+t2,commercial,capability,"Reserves, investments and financial intelligence",TELEGRAPH,8,3,,0,59,37
+t2,commercial,capability,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,30
+t2,commercial,capability,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t2,commercial,capability,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t2,commercial,domain,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,48
+t2,commercial,domain,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,35
+t2,commercial,domain,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,15
+t2,commercial,domain,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,8
+t2,commercial,domain,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t2,commercial,domain,Purchased-work and claim evaluation,TELEGRAPH,4,1,,0,22,19
+t2,commercial,domain,"Reserves, investments and financial intelligence",TELEGRAPH,8,3,,0,59,37
+t2,commercial,domain,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,30
+t2,commercial,domain,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t2,commercial,domain,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t2,commercial,category,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,48
+t2,commercial,category,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,35
+t2,commercial,category,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,15
+t2,commercial,category,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,8
+t2,commercial,category,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t2,commercial,category,Purchased-work and claim evaluation,TELEGRAPH,4,1,,0,22,19
+t2,commercial,category,"Reserves, investments and financial intelligence",TELEGRAPH,8,3,,0,59,37
+t2,commercial,category,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,2,,0,43,30
+t2,commercial,category,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t2,commercial,category,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t2,commercial,capability,Blockchain and transaction intelligence,CLAUDE,9,3,,0,69,47
+t2,commercial,capability,"Cybersecurity, fraud and content intelligence",CLAUDE,6,6,,1,41,41
+t2,commercial,capability,Event outcomes and market intelligence,CLAUDE,3,3,,0,19,19
+t2,commercial,capability,Mining and commercial investigation,CLAUDE,2,0,,0,18,7
+t2,commercial,capability,Operational and contractual intelligence,CLAUDE,3,2,,1,19,17
+t2,commercial,capability,Purchased-work and claim evaluation,CLAUDE,4,4,,0,22,22
+t2,commercial,capability,"Reserves, investments and financial intelligence",CLAUDE,8,4,,0,59,42
+t2,commercial,capability,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,4,,0,43,36
+t2,commercial,capability,Trade assurance and delivery,CLAUDE,2,1,,0,13,12
+t2,commercial,capability,Weather and conditional commercial intelligence,CLAUDE,3,2,,0,16,15
+t2,commercial,domain,Blockchain and transaction intelligence,CLAUDE,9,3,,0,69,47
+t2,commercial,domain,"Cybersecurity, fraud and content intelligence",CLAUDE,6,6,,1,41,41
+t2,commercial,domain,Event outcomes and market intelligence,CLAUDE,3,3,,0,19,19
+t2,commercial,domain,Mining and commercial investigation,CLAUDE,2,0,,0,18,7
+t2,commercial,domain,Operational and contractual intelligence,CLAUDE,3,2,,1,19,17
+t2,commercial,domain,Purchased-work and claim evaluation,CLAUDE,4,4,,0,22,22
+t2,commercial,domain,"Reserves, investments and financial intelligence",CLAUDE,8,4,,0,59,42
+t2,commercial,domain,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,4,,0,43,36
+t2,commercial,domain,Trade assurance and delivery,CLAUDE,2,1,,0,13,12
+t2,commercial,domain,Weather and conditional commercial intelligence,CLAUDE,3,2,,0,16,15
+t2,commercial,category,Blockchain and transaction intelligence,CLAUDE,9,3,,0,69,47
+t2,commercial,category,"Cybersecurity, fraud and content intelligence",CLAUDE,6,6,,1,41,41
+t2,commercial,category,Event outcomes and market intelligence,CLAUDE,3,3,,0,19,19
+t2,commercial,category,Mining and commercial investigation,CLAUDE,2,0,,0,18,7
+t2,commercial,category,Operational and contractual intelligence,CLAUDE,3,2,,1,19,17
+t2,commercial,category,Purchased-work and claim evaluation,CLAUDE,4,4,,0,22,22
+t2,commercial,category,"Reserves, investments and financial intelligence",CLAUDE,8,4,,0,59,42
+t2,commercial,category,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,4,,0,43,36
+t2,commercial,category,Trade assurance and delivery,CLAUDE,2,1,,0,13,12
+t2,commercial,category,Weather and conditional commercial intelligence,CLAUDE,3,2,,0,16,15
+t2,commercial,capability,Blockchain and transaction intelligence,KIMI,9,0,,0,69,23
+t2,commercial,capability,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,29
+t2,commercial,capability,Event outcomes and market intelligence,KIMI,3,2,,0,19,18
+t2,commercial,capability,Mining and commercial investigation,KIMI,2,0,,0,18,2
+t2,commercial,capability,Operational and contractual intelligence,KIMI,3,1,,0,19,8
+t2,commercial,capability,Purchased-work and claim evaluation,KIMI,4,1,,0,22,17
+t2,commercial,capability,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,17
+t2,commercial,capability,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,18
+t2,commercial,capability,Trade assurance and delivery,KIMI,2,0,,0,13,1
+t2,commercial,capability,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,6
+t2,commercial,domain,Blockchain and transaction intelligence,KIMI,9,0,,0,69,23
+t2,commercial,domain,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,29
+t2,commercial,domain,Event outcomes and market intelligence,KIMI,3,2,,0,19,18
+t2,commercial,domain,Mining and commercial investigation,KIMI,2,0,,0,18,2
+t2,commercial,domain,Operational and contractual intelligence,KIMI,3,1,,0,19,8
+t2,commercial,domain,Purchased-work and claim evaluation,KIMI,4,1,,0,22,17
+t2,commercial,domain,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,17
+t2,commercial,domain,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,18
+t2,commercial,domain,Trade assurance and delivery,KIMI,2,0,,0,13,1
+t2,commercial,domain,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,6
+t2,commercial,category,Blockchain and transaction intelligence,KIMI,9,0,,0,69,23
+t2,commercial,category,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,29
+t2,commercial,category,Event outcomes and market intelligence,KIMI,3,2,,0,19,18
+t2,commercial,category,Mining and commercial investigation,KIMI,2,0,,0,18,2
+t2,commercial,category,Operational and contractual intelligence,KIMI,3,1,,0,19,8
+t2,commercial,category,Purchased-work and claim evaluation,KIMI,4,1,,0,22,17
+t2,commercial,category,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,17
+t2,commercial,category,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,18
+t2,commercial,category,Trade assurance and delivery,KIMI,2,0,,0,13,1
+t2,commercial,category,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,6
+t2,commercial,capability,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,13
+t2,commercial,capability,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,25
+t2,commercial,capability,Event outcomes and market intelligence,GEMINI,3,0,,0,19,14
+t2,commercial,capability,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t2,commercial,capability,Operational and contractual intelligence,GEMINI,3,0,,0,19,6
+t2,commercial,capability,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,13
+t2,commercial,capability,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,13
+t2,commercial,capability,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t2,commercial,capability,Trade assurance and delivery,GEMINI,2,0,,0,13,6
+t2,commercial,capability,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,4
+t2,commercial,domain,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,13
+t2,commercial,domain,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,25
+t2,commercial,domain,Event outcomes and market intelligence,GEMINI,3,0,,0,19,14
+t2,commercial,domain,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t2,commercial,domain,Operational and contractual intelligence,GEMINI,3,0,,0,19,6
+t2,commercial,domain,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,13
+t2,commercial,domain,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,13
+t2,commercial,domain,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t2,commercial,domain,Trade assurance and delivery,GEMINI,2,0,,0,13,6
+t2,commercial,domain,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,4
+t2,commercial,category,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,13
+t2,commercial,category,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,25
+t2,commercial,category,Event outcomes and market intelligence,GEMINI,3,0,,0,19,14
+t2,commercial,category,Mining and commercial investigation,GEMINI,2,0,,0,18,2
+t2,commercial,category,Operational and contractual intelligence,GEMINI,3,0,,0,19,6
+t2,commercial,category,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,13
+t2,commercial,category,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,13
+t2,commercial,category,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,8
+t2,commercial,category,Trade assurance and delivery,GEMINI,2,0,,0,13,6
+t2,commercial,category,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,4
+t3,standard,capability,Blockchain network fees,TELEGRAPH,21,18,85.71428571428571,16,39,36
+t3,standard,capability,Cryptocurrency prices,TELEGRAPH,23,22,95.65217391304348,20,26,25
+t3,standard,capability,DNS and email infrastructure,TELEGRAPH,20,20,100.0,0,22,22
+t3,standard,capability,Event outcomes,TELEGRAPH,20,10,50.0,0,20,10
+t3,standard,capability,Foreign exchange,TELEGRAPH,14,12,,9,18,16
+t3,standard,capability,Network fees and asset prices,TELEGRAPH,7,7,,7,14,14
+t3,standard,capability,Sentiment analysis,TELEGRAPH,29,27,93.10344827586206,21,45,41
+t3,standard,capability,Summarisation,TELEGRAPH,12,8,,8,66,59
+t3,standard,capability,Threat intelligence,TELEGRAPH,21,18,85.71428571428571,13,24,20
+t3,standard,capability,Vulnerability assessment,TELEGRAPH,32,30,93.75,25,60,57
+t3,standard,capability,Vulnerability triage,TELEGRAPH,14,14,,3,15,15
+t3,standard,capability,Weather and forecasts,TELEGRAPH,8,7,,7,24,23
+t3,standard,capability,Weather observations,TELEGRAPH,32,28,87.5,25,35,31
+t3,standard,domain,Cybersecurity and IT infrastructure,TELEGRAPH,87,82,94.25287356321839,41,121,114
+t3,standard,domain,Event intelligence,TELEGRAPH,20,10,50.0,0,20,10
+t3,standard,domain,Financial and blockchain markets,TELEGRAPH,65,59,90.76923076923077,52,97,91
+t3,standard,domain,Language and content intelligence,TELEGRAPH,41,35,85.36585365853658,29,111,100
+t3,standard,domain,Weather and environmental intelligence,TELEGRAPH,40,35,87.5,32,59,54
+t3,standard,category,contradictory,TELEGRAPH,4,2,,2,5,2
+t3,standard,category,full_schema,TELEGRAPH,34,30,88.23529411764706,20,84,77
+t3,standard,category,malicious,TELEGRAPH,2,2,,2,2,2
+t3,standard,category,multi_field,TELEGRAPH,38,36,94.73684210526316,27,101,99
+t3,standard,category,narrow,TELEGRAPH,140,123,87.85714285714286,78,180,160
+t3,standard,category,stale,TELEGRAPH,3,3,,3,3,3
+t3,standard,category,unavailable,TELEGRAPH,20,13,65.0,10,21,14
+t3,standard,category,unusual_unit,TELEGRAPH,6,6,,6,6,6
+t3,standard,category,wrong_context,TELEGRAPH,6,6,,6,6,6
+t3,standard,capability,Blockchain network fees,CLAUDE,21,2,9.523809523809524,2,39,6
+t3,standard,capability,Cryptocurrency prices,CLAUDE,23,0,0.0,0,26,0
+t3,standard,capability,DNS and email infrastructure,CLAUDE,20,0,0.0,0,22,0
+t3,standard,capability,Event outcomes,CLAUDE,20,0,0.0,0,20,0
+t3,standard,capability,Foreign exchange,CLAUDE,14,2,,1,18,3
+t3,standard,capability,Network fees and asset prices,CLAUDE,7,0,,0,14,0
+t3,standard,capability,Sentiment analysis,CLAUDE,29,27,93.10344827586206,18,45,43
+t3,standard,capability,Summarisation,CLAUDE,12,9,,9,66,63
+t3,standard,capability,Threat intelligence,CLAUDE,21,8,38.095238095238095,6,24,10
+t3,standard,capability,Vulnerability assessment,CLAUDE,32,18,56.25,17,60,44
+t3,standard,capability,Vulnerability triage,CLAUDE,14,5,,1,15,6
+t3,standard,capability,Weather and forecasts,CLAUDE,8,0,,0,24,0
+t3,standard,capability,Weather observations,CLAUDE,32,2,6.25,0,35,2
+t3,standard,domain,Cybersecurity and IT infrastructure,CLAUDE,87,31,35.632183908045974,24,121,60
+t3,standard,domain,Event intelligence,CLAUDE,20,0,0.0,0,20,0
+t3,standard,domain,Financial and blockchain markets,CLAUDE,65,4,6.153846153846154,3,97,9
+t3,standard,domain,Language and content intelligence,CLAUDE,41,36,87.8048780487805,27,111,106
+t3,standard,domain,Weather and environmental intelligence,CLAUDE,40,2,5.0,0,59,2
+t3,standard,category,contradictory,CLAUDE,4,1,,1,5,2
+t3,standard,category,full_schema,CLAUDE,34,6,17.647058823529413,0,84,43
+t3,standard,category,malicious,CLAUDE,2,2,,2,2,2
+t3,standard,category,multi_field,CLAUDE,38,9,23.68421052631579,7,101,36
+t3,standard,category,narrow,CLAUDE,140,41,29.285714285714285,33,180,79
+t3,standard,category,stale,CLAUDE,3,0,,0,3,0
+t3,standard,category,unavailable,CLAUDE,20,11,55.0,8,21,12
+t3,standard,category,unusual_unit,CLAUDE,6,3,,3,6,3
+t3,standard,category,wrong_context,CLAUDE,6,0,,0,6,0
+t3,standard,capability,Blockchain network fees,GPT,21,2,9.523809523809524,1,39,3
+t3,standard,capability,Cryptocurrency prices,GPT,23,0,0.0,0,26,0
+t3,standard,capability,DNS and email infrastructure,GPT,20,0,0.0,0,22,0
+t3,standard,capability,Event outcomes,GPT,20,0,0.0,0,20,0
+t3,standard,capability,Foreign exchange,GPT,14,2,,1,18,3
+t3,standard,capability,Network fees and asset prices,GPT,7,0,,0,14,0
+t3,standard,capability,Sentiment analysis,GPT,29,22,75.86206896551724,19,45,38
+t3,standard,capability,Summarisation,GPT,12,8,,8,66,62
+t3,standard,capability,Threat intelligence,GPT,21,9,42.857142857142854,6,24,10
+t3,standard,capability,Vulnerability assessment,GPT,32,17,53.125,17,60,38
+t3,standard,capability,Vulnerability triage,GPT,14,1,,0,15,1
+t3,standard,capability,Weather and forecasts,GPT,8,0,,0,24,0
+t3,standard,capability,Weather observations,GPT,32,2,6.25,1,35,2
+t3,standard,domain,Cybersecurity and IT infrastructure,GPT,87,27,31.03448275862069,23,121,49
+t3,standard,domain,Event intelligence,GPT,20,0,0.0,0,20,0
+t3,standard,domain,Financial and blockchain markets,GPT,65,4,6.153846153846154,2,97,6
+t3,standard,domain,Language and content intelligence,GPT,41,30,73.17073170731707,27,111,100
+t3,standard,domain,Weather and environmental intelligence,GPT,40,2,5.0,1,59,2
+t3,standard,category,contradictory,GPT,4,1,,1,5,1
+t3,standard,category,full_schema,GPT,34,2,5.882352941176471,0,84,31
+t3,standard,category,malicious,GPT,2,2,,2,2,2
+t3,standard,category,multi_field,GPT,38,8,21.05263157894737,7,101,35
+t3,standard,category,narrow,GPT,140,37,26.428571428571427,34,180,74
+t3,standard,category,stale,GPT,3,0,,0,3,0
+t3,standard,category,unavailable,GPT,20,11,55.0,7,21,12
+t3,standard,category,unusual_unit,GPT,6,2,,2,6,2
+t3,standard,category,wrong_context,GPT,6,0,,0,6,0
+t3,standard,capability,Blockchain network fees,KIMI,21,2,9.523809523809524,1,39,4
+t3,standard,capability,Cryptocurrency prices,KIMI,23,0,0.0,0,26,0
+t3,standard,capability,DNS and email infrastructure,KIMI,20,1,5.0,0,22,1
+t3,standard,capability,Event outcomes,KIMI,20,0,0.0,0,20,0
+t3,standard,capability,Foreign exchange,KIMI,14,2,,1,18,3
+t3,standard,capability,Network fees and asset prices,KIMI,7,0,,0,14,0
+t3,standard,capability,Sentiment analysis,KIMI,29,23,79.3103448275862,18,45,38
+t3,standard,capability,Summarisation,KIMI,12,5,,4,66,51
+t3,standard,capability,Threat intelligence,KIMI,21,6,28.571428571428573,4,24,7
+t3,standard,capability,Vulnerability assessment,KIMI,32,13,40.625,13,60,34
+t3,standard,capability,Vulnerability triage,KIMI,14,0,,0,15,0
+t3,standard,capability,Weather and forecasts,KIMI,8,0,,0,24,0
+t3,standard,capability,Weather observations,KIMI,32,2,6.25,1,35,2
+t3,standard,domain,Cybersecurity and IT infrastructure,KIMI,87,20,22.988505747126435,17,121,42
+t3,standard,domain,Event intelligence,KIMI,20,0,0.0,0,20,0
+t3,standard,domain,Financial and blockchain markets,KIMI,65,4,6.153846153846154,2,97,7
+t3,standard,domain,Language and content intelligence,KIMI,41,28,68.29268292682927,22,111,89
+t3,standard,domain,Weather and environmental intelligence,KIMI,40,2,5.0,1,59,2
+t3,standard,category,contradictory,KIMI,4,1,,1,5,1
+t3,standard,category,full_schema,KIMI,34,3,8.823529411764707,0,84,32
+t3,standard,category,malicious,KIMI,2,2,,2,2,2
+t3,standard,category,multi_field,KIMI,38,5,13.157894736842104,4,101,32
+t3,standard,category,narrow,KIMI,140,31,22.142857142857142,27,180,60
+t3,standard,category,stale,KIMI,3,0,,0,3,0
+t3,standard,category,unavailable,KIMI,20,10,50.0,6,21,11
+t3,standard,category,unusual_unit,KIMI,6,2,,2,6,2
+t3,standard,category,wrong_context,KIMI,6,0,,0,6,0
+t3,standard,capability,Blockchain network fees,GEMINI,21,3,14.285714285714286,1,39,3
+t3,standard,capability,Cryptocurrency prices,GEMINI,23,0,0.0,0,26,0
+t3,standard,capability,DNS and email infrastructure,GEMINI,20,0,0.0,0,22,0
+t3,standard,capability,Event outcomes,GEMINI,20,0,0.0,0,20,0
+t3,standard,capability,Foreign exchange,GEMINI,14,2,,0,18,3
+t3,standard,capability,Network fees and asset prices,GEMINI,7,0,,0,14,0
+t3,standard,capability,Sentiment analysis,GEMINI,29,20,68.96551724137932,18,45,35
+t3,standard,capability,Summarisation,GEMINI,12,5,,4,66,56
+t3,standard,capability,Threat intelligence,GEMINI,21,2,9.523809523809524,1,24,2
+t3,standard,capability,Vulnerability assessment,GEMINI,32,8,25.0,8,60,23
+t3,standard,capability,Vulnerability triage,GEMINI,14,1,,1,15,1
+t3,standard,capability,Weather and forecasts,GEMINI,8,0,,0,24,0
+t3,standard,capability,Weather observations,GEMINI,32,2,6.25,1,35,2
+t3,standard,domain,Cybersecurity and IT infrastructure,GEMINI,87,11,12.64367816091954,10,121,26
+t3,standard,domain,Event intelligence,GEMINI,20,0,0.0,0,20,0
+t3,standard,domain,Financial and blockchain markets,GEMINI,65,5,7.6923076923076925,1,97,6
+t3,standard,domain,Language and content intelligence,GEMINI,41,25,60.97560975609756,22,111,91
+t3,standard,domain,Weather and environmental intelligence,GEMINI,40,2,5.0,1,59,2
+t3,standard,category,contradictory,GEMINI,4,0,,0,5,0
+t3,standard,category,full_schema,GEMINI,34,2,5.882352941176471,0,84,24
+t3,standard,category,malicious,GEMINI,2,1,,1,2,1
+t3,standard,category,multi_field,GEMINI,38,5,13.157894736842104,5,101,30
+t3,standard,category,narrow,GEMINI,140,25,17.857142857142858,23,180,59
+t3,standard,category,stale,GEMINI,3,0,,0,3,0
+t3,standard,category,unavailable,GEMINI,20,9,45.0,4,21,10
+t3,standard,category,unusual_unit,GEMINI,6,1,,1,6,1
+t3,standard,category,wrong_context,GEMINI,6,0,,0,6,0
+t3,commercial,capability,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,47
+t3,commercial,capability,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t3,commercial,capability,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,16
+t3,commercial,capability,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,7
+t3,commercial,capability,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t3,commercial,capability,Purchased-work and claim evaluation,TELEGRAPH,4,2,,0,22,20
+t3,commercial,capability,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,34
+t3,commercial,capability,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,1,,0,43,28
+t3,commercial,capability,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t3,commercial,capability,Weather and conditional commercial intelligence,TELEGRAPH,3,0,,0,16,12
+t3,commercial,domain,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,47
+t3,commercial,domain,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t3,commercial,domain,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,16
+t3,commercial,domain,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,7
+t3,commercial,domain,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t3,commercial,domain,Purchased-work and claim evaluation,TELEGRAPH,4,2,,0,22,20
+t3,commercial,domain,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,34
+t3,commercial,domain,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,1,,0,43,28
+t3,commercial,domain,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t3,commercial,domain,Weather and conditional commercial intelligence,TELEGRAPH,3,0,,0,16,12
+t3,commercial,category,Blockchain and transaction intelligence,TELEGRAPH,9,3,,0,69,47
+t3,commercial,category,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,4,,2,41,34
+t3,commercial,category,Event outcomes and market intelligence,TELEGRAPH,3,1,,0,19,16
+t3,commercial,category,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,7
+t3,commercial,category,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,12
+t3,commercial,category,Purchased-work and claim evaluation,TELEGRAPH,4,2,,0,22,20
+t3,commercial,category,"Reserves, investments and financial intelligence",TELEGRAPH,8,1,,0,59,34
+t3,commercial,category,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,1,,0,43,28
+t3,commercial,category,Trade assurance and delivery,TELEGRAPH,2,1,,0,13,12
+t3,commercial,category,Weather and conditional commercial intelligence,TELEGRAPH,3,0,,0,16,12
+t3,commercial,capability,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,21
+t3,commercial,capability,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,37
+t3,commercial,capability,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,15
+t3,commercial,capability,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t3,commercial,capability,Operational and contractual intelligence,CLAUDE,3,1,,1,19,6
+t3,commercial,capability,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3,commercial,capability,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,10
+t3,commercial,capability,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,28
+t3,commercial,capability,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3,commercial,capability,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t3,commercial,domain,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,21
+t3,commercial,domain,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,37
+t3,commercial,domain,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,15
+t3,commercial,domain,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t3,commercial,domain,Operational and contractual intelligence,CLAUDE,3,1,,1,19,6
+t3,commercial,domain,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3,commercial,domain,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,10
+t3,commercial,domain,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,28
+t3,commercial,domain,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3,commercial,domain,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t3,commercial,category,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,21
+t3,commercial,category,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,37
+t3,commercial,category,Event outcomes and market intelligence,CLAUDE,3,1,,0,19,15
+t3,commercial,category,Mining and commercial investigation,CLAUDE,2,0,,0,18,0
+t3,commercial,category,Operational and contractual intelligence,CLAUDE,3,1,,1,19,6
+t3,commercial,category,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3,commercial,category,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,10
+t3,commercial,category,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,2,,0,43,28
+t3,commercial,category,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3,commercial,category,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,5
+t3,commercial,capability,Blockchain and transaction intelligence,GPT,9,0,,0,69,16
+t3,commercial,capability,"Cybersecurity, fraud and content intelligence",GPT,6,2,,1,41,33
+t3,commercial,capability,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3,commercial,capability,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3,commercial,capability,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3,commercial,capability,Purchased-work and claim evaluation,GPT,4,0,,0,22,12
+t3,commercial,capability,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3,commercial,capability,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,24
+t3,commercial,capability,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3,commercial,capability,Weather and conditional commercial intelligence,GPT,3,0,,0,16,6
+t3,commercial,domain,Blockchain and transaction intelligence,GPT,9,0,,0,69,16
+t3,commercial,domain,"Cybersecurity, fraud and content intelligence",GPT,6,2,,1,41,33
+t3,commercial,domain,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3,commercial,domain,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3,commercial,domain,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3,commercial,domain,Purchased-work and claim evaluation,GPT,4,0,,0,22,12
+t3,commercial,domain,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3,commercial,domain,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,24
+t3,commercial,domain,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3,commercial,domain,Weather and conditional commercial intelligence,GPT,3,0,,0,16,6
+t3,commercial,category,Blockchain and transaction intelligence,GPT,9,0,,0,69,16
+t3,commercial,category,"Cybersecurity, fraud and content intelligence",GPT,6,2,,1,41,33
+t3,commercial,category,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3,commercial,category,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3,commercial,category,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3,commercial,category,Purchased-work and claim evaluation,GPT,4,0,,0,22,12
+t3,commercial,category,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3,commercial,category,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,24
+t3,commercial,category,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3,commercial,category,Weather and conditional commercial intelligence,GPT,3,0,,0,16,6
+t3,commercial,capability,Blockchain and transaction intelligence,KIMI,9,0,,0,69,8
+t3,commercial,capability,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,1,41,24
+t3,commercial,capability,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3,commercial,capability,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3,commercial,capability,Operational and contractual intelligence,KIMI,3,1,,0,19,6
+t3,commercial,capability,Purchased-work and claim evaluation,KIMI,4,0,,0,22,13
+t3,commercial,capability,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,5
+t3,commercial,capability,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,10
+t3,commercial,capability,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t3,commercial,capability,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3,commercial,domain,Blockchain and transaction intelligence,KIMI,9,0,,0,69,8
+t3,commercial,domain,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,1,41,24
+t3,commercial,domain,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3,commercial,domain,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3,commercial,domain,Operational and contractual intelligence,KIMI,3,1,,0,19,6
+t3,commercial,domain,Purchased-work and claim evaluation,KIMI,4,0,,0,22,13
+t3,commercial,domain,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,5
+t3,commercial,domain,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,10
+t3,commercial,domain,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t3,commercial,domain,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3,commercial,category,Blockchain and transaction intelligence,KIMI,9,0,,0,69,8
+t3,commercial,category,"Cybersecurity, fraud and content intelligence",KIMI,6,1,,1,41,24
+t3,commercial,category,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3,commercial,category,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3,commercial,category,Operational and contractual intelligence,KIMI,3,1,,0,19,6
+t3,commercial,category,Purchased-work and claim evaluation,KIMI,4,0,,0,22,13
+t3,commercial,category,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,5
+t3,commercial,category,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,10
+t3,commercial,category,Trade assurance and delivery,KIMI,2,0,,0,13,4
+t3,commercial,category,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3,commercial,capability,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,9
+t3,commercial,capability,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,20
+t3,commercial,capability,Event outcomes and market intelligence,GEMINI,3,0,,0,19,8
+t3,commercial,capability,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3,commercial,capability,Operational and contractual intelligence,GEMINI,3,0,,0,19,3
+t3,commercial,capability,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,11
+t3,commercial,capability,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,4
+t3,commercial,capability,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3,commercial,capability,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3,commercial,capability,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,3
+t3,commercial,domain,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,9
+t3,commercial,domain,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,20
+t3,commercial,domain,Event outcomes and market intelligence,GEMINI,3,0,,0,19,8
+t3,commercial,domain,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3,commercial,domain,Operational and contractual intelligence,GEMINI,3,0,,0,19,3
+t3,commercial,domain,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,11
+t3,commercial,domain,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,4
+t3,commercial,domain,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3,commercial,domain,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3,commercial,domain,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,3
+t3,commercial,category,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,9
+t3,commercial,category,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,20
+t3,commercial,category,Event outcomes and market intelligence,GEMINI,3,0,,0,19,8
+t3,commercial,category,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3,commercial,category,Operational and contractual intelligence,GEMINI,3,0,,0,19,3
+t3,commercial,category,Purchased-work and claim evaluation,GEMINI,4,0,,0,22,11
+t3,commercial,category,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,4
+t3,commercial,category,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3,commercial,category,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3,commercial,category,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,3
+t3r,standard,capability,Blockchain network fees,TELEGRAPH,21,21,100.0,18,38,38
+t3r,standard,capability,Cryptocurrency prices,TELEGRAPH,23,23,100.0,20,26,26
+t3r,standard,capability,DNS and email infrastructure,TELEGRAPH,20,17,85.0,0,22,19
+t3r,standard,capability,Event outcomes,TELEGRAPH,20,10,50.0,0,20,10
+t3r,standard,capability,Foreign exchange,TELEGRAPH,14,12,,10,18,16
+t3r,standard,capability,Network fees and asset prices,TELEGRAPH,7,7,,7,14,14
+t3r,standard,capability,Sentiment analysis,TELEGRAPH,29,27,93.10344827586206,21,45,43
+t3r,standard,capability,Summarisation,TELEGRAPH,12,9,,8,66,63
+t3r,standard,capability,Threat intelligence,TELEGRAPH,21,17,80.95238095238095,10,24,18
+t3r,standard,capability,Vulnerability assessment,TELEGRAPH,32,32,100.0,26,60,60
+t3r,standard,capability,Vulnerability triage,TELEGRAPH,14,14,,1,15,15
+t3r,standard,capability,Weather and forecasts,TELEGRAPH,8,7,,7,24,23
+t3r,standard,capability,Weather observations,TELEGRAPH,32,29,90.625,26,35,32
+t3r,standard,domain,Cybersecurity and IT infrastructure,TELEGRAPH,87,80,91.95402298850574,37,121,112
+t3r,standard,domain,Event intelligence,TELEGRAPH,20,10,50.0,0,20,10
+t3r,standard,domain,Financial and blockchain markets,TELEGRAPH,65,63,96.92307692307692,55,96,94
+t3r,standard,domain,Language and content intelligence,TELEGRAPH,41,36,87.8048780487805,29,111,106
+t3r,standard,domain,Weather and environmental intelligence,TELEGRAPH,40,36,90.0,33,59,55
+t3r,standard,category,contradictory,TELEGRAPH,4,2,,2,5,2
+t3r,standard,category,full_schema,TELEGRAPH,34,34,100.0,22,83,83
+t3r,standard,category,malicious,TELEGRAPH,2,2,,2,2,2
+t3r,standard,category,multi_field,TELEGRAPH,38,34,89.47368421052632,24,101,96
+t3r,standard,category,narrow,TELEGRAPH,140,125,89.28571428571429,80,180,165
+t3r,standard,category,stale,TELEGRAPH,3,3,,3,3,3
+t3r,standard,category,unavailable,TELEGRAPH,20,13,65.0,9,21,14
+t3r,standard,category,unusual_unit,TELEGRAPH,6,6,,6,6,6
+t3r,standard,category,wrong_context,TELEGRAPH,6,6,,6,6,6
+t3r,standard,capability,Blockchain network fees,CLAUDE,21,2,9.523809523809524,2,38,5
+t3r,standard,capability,Cryptocurrency prices,CLAUDE,23,0,0.0,0,26,0
+t3r,standard,capability,DNS and email infrastructure,CLAUDE,20,0,0.0,0,22,0
+t3r,standard,capability,Event outcomes,CLAUDE,20,0,0.0,0,20,0
+t3r,standard,capability,Foreign exchange,CLAUDE,14,2,,1,18,3
+t3r,standard,capability,Network fees and asset prices,CLAUDE,7,0,,0,14,0
+t3r,standard,capability,Sentiment analysis,CLAUDE,29,28,96.55172413793103,19,45,44
+t3r,standard,capability,Summarisation,CLAUDE,12,8,,8,66,62
+t3r,standard,capability,Threat intelligence,CLAUDE,21,9,42.857142857142854,5,24,11
+t3r,standard,capability,Vulnerability assessment,CLAUDE,32,15,46.875,14,60,41
+t3r,standard,capability,Vulnerability triage,CLAUDE,14,6,,0,15,7
+t3r,standard,capability,Weather and forecasts,CLAUDE,8,0,,0,24,0
+t3r,standard,capability,Weather observations,CLAUDE,32,2,6.25,0,35,2
+t3r,standard,domain,Cybersecurity and IT infrastructure,CLAUDE,87,30,34.48275862068966,19,121,59
+t3r,standard,domain,Event intelligence,CLAUDE,20,0,0.0,0,20,0
+t3r,standard,domain,Financial and blockchain markets,CLAUDE,65,4,6.153846153846154,3,96,8
+t3r,standard,domain,Language and content intelligence,CLAUDE,41,36,87.8048780487805,27,111,106
+t3r,standard,domain,Weather and environmental intelligence,CLAUDE,40,2,5.0,0,59,2
+t3r,standard,category,contradictory,CLAUDE,4,1,,1,5,2
+t3r,standard,category,full_schema,CLAUDE,34,7,20.58823529411765,0,83,43
+t3r,standard,category,malicious,CLAUDE,2,2,,2,2,2
+t3r,standard,category,multi_field,CLAUDE,38,9,23.68421052631579,7,101,36
+t3r,standard,category,narrow,CLAUDE,140,40,28.571428571428573,29,180,78
+t3r,standard,category,stale,CLAUDE,3,0,,0,3,0
+t3r,standard,category,unavailable,CLAUDE,20,12,60.0,9,21,13
+t3r,standard,category,unusual_unit,CLAUDE,6,1,,1,6,1
+t3r,standard,category,wrong_context,CLAUDE,6,0,,0,6,0
+t3r,standard,capability,Blockchain network fees,GPT,21,3,14.285714285714286,2,38,3
+t3r,standard,capability,Cryptocurrency prices,GPT,23,1,4.3478260869565215,0,26,1
+t3r,standard,capability,DNS and email infrastructure,GPT,20,0,0.0,0,22,0
+t3r,standard,capability,Event outcomes,GPT,20,0,0.0,0,20,0
+t3r,standard,capability,Foreign exchange,GPT,14,1,,1,18,2
+t3r,standard,capability,Network fees and asset prices,GPT,7,0,,0,14,0
+t3r,standard,capability,Sentiment analysis,GPT,29,23,79.3103448275862,19,45,39
+t3r,standard,capability,Summarisation,GPT,12,9,,9,66,62
+t3r,standard,capability,Threat intelligence,GPT,21,7,33.333333333333336,6,24,8
+t3r,standard,capability,Vulnerability assessment,GPT,32,15,46.875,15,60,38
+t3r,standard,capability,Vulnerability triage,GPT,14,1,,0,15,1
+t3r,standard,capability,Weather and forecasts,GPT,8,0,,0,24,0
+t3r,standard,capability,Weather observations,GPT,32,1,3.125,0,35,1
+t3r,standard,domain,Cybersecurity and IT infrastructure,GPT,87,23,26.436781609195403,21,121,47
+t3r,standard,domain,Event intelligence,GPT,20,0,0.0,0,20,0
+t3r,standard,domain,Financial and blockchain markets,GPT,65,5,7.6923076923076925,3,96,6
+t3r,standard,domain,Language and content intelligence,GPT,41,32,78.04878048780488,28,111,101
+t3r,standard,domain,Weather and environmental intelligence,GPT,40,1,2.5,0,59,1
+t3r,standard,category,contradictory,GPT,4,0,,0,5,0
+t3r,standard,category,full_schema,GPT,34,1,2.9411764705882355,0,83,31
+t3r,standard,category,malicious,GPT,2,2,,2,2,2
+t3r,standard,category,multi_field,GPT,38,8,21.05263157894737,7,101,35
+t3r,standard,category,narrow,GPT,140,36,25.714285714285715,32,180,72
+t3r,standard,category,stale,GPT,3,0,,0,3,0
+t3r,standard,category,unavailable,GPT,20,12,60.0,9,21,13
+t3r,standard,category,unusual_unit,GPT,6,2,,2,6,2
+t3r,standard,category,wrong_context,GPT,6,0,,0,6,0
+t3r,standard,capability,Blockchain network fees,KIMI,21,3,14.285714285714286,1,38,4
+t3r,standard,capability,Cryptocurrency prices,KIMI,23,0,0.0,0,26,0
+t3r,standard,capability,DNS and email infrastructure,KIMI,20,2,10.0,0,22,2
+t3r,standard,capability,Event outcomes,KIMI,20,0,0.0,0,20,0
+t3r,standard,capability,Foreign exchange,KIMI,14,2,,1,18,3
+t3r,standard,capability,Network fees and asset prices,KIMI,7,0,,0,14,0
+t3r,standard,capability,Sentiment analysis,KIMI,29,24,82.75862068965517,19,45,38
+t3r,standard,capability,Summarisation,KIMI,12,6,,5,66,56
+t3r,standard,capability,Threat intelligence,KIMI,21,8,38.095238095238095,4,24,9
+t3r,standard,capability,Vulnerability assessment,KIMI,32,9,28.125,9,60,31
+t3r,standard,capability,Vulnerability triage,KIMI,14,0,,0,15,0
+t3r,standard,capability,Weather and forecasts,KIMI,8,0,,0,24,0
+t3r,standard,capability,Weather observations,KIMI,32,2,6.25,1,35,2
+t3r,standard,domain,Cybersecurity and IT infrastructure,KIMI,87,19,21.839080459770116,13,121,42
+t3r,standard,domain,Event intelligence,KIMI,20,0,0.0,0,20,0
+t3r,standard,domain,Financial and blockchain markets,KIMI,65,5,7.6923076923076925,2,96,7
+t3r,standard,domain,Language and content intelligence,KIMI,41,30,73.17073170731707,24,111,94
+t3r,standard,domain,Weather and environmental intelligence,KIMI,40,2,5.0,1,59,2
+t3r,standard,category,contradictory,KIMI,4,0,,0,5,0
+t3r,standard,category,full_schema,KIMI,34,3,8.823529411764707,0,83,32
+t3r,standard,category,malicious,KIMI,2,2,,2,2,2
+t3r,standard,category,multi_field,KIMI,38,7,18.42105263157895,5,101,33
+t3r,standard,category,narrow,KIMI,140,32,22.857142857142858,26,180,65
+t3r,standard,category,stale,KIMI,3,0,,0,3,0
+t3r,standard,category,unavailable,KIMI,20,11,55.0,6,21,12
+t3r,standard,category,unusual_unit,KIMI,6,1,,1,6,1
+t3r,standard,category,wrong_context,KIMI,6,0,,0,6,0
+t3r,standard,capability,Blockchain network fees,GEMINI,21,3,14.285714285714286,1,38,3
+t3r,standard,capability,Cryptocurrency prices,GEMINI,23,0,0.0,0,26,0
+t3r,standard,capability,DNS and email infrastructure,GEMINI,20,0,0.0,0,22,0
+t3r,standard,capability,Event outcomes,GEMINI,20,0,0.0,0,20,0
+t3r,standard,capability,Foreign exchange,GEMINI,14,2,,1,18,3
+t3r,standard,capability,Network fees and asset prices,GEMINI,7,0,,0,14,0
+t3r,standard,capability,Sentiment analysis,GEMINI,29,21,72.41379310344827,16,45,34
+t3r,standard,capability,Summarisation,GEMINI,12,5,,3,66,57
+t3r,standard,capability,Threat intelligence,GEMINI,21,5,23.80952380952381,3,24,5
+t3r,standard,capability,Vulnerability assessment,GEMINI,32,9,28.125,9,60,18
+t3r,standard,capability,Vulnerability triage,GEMINI,14,0,,0,15,0
+t3r,standard,capability,Weather and forecasts,GEMINI,8,0,,0,24,0
+t3r,standard,capability,Weather observations,GEMINI,32,2,6.25,1,35,2
+t3r,standard,domain,Cybersecurity and IT infrastructure,GEMINI,87,14,16.091954022988507,12,121,23
+t3r,standard,domain,Event intelligence,GEMINI,20,0,0.0,0,20,0
+t3r,standard,domain,Financial and blockchain markets,GEMINI,65,5,7.6923076923076925,2,96,6
+t3r,standard,domain,Language and content intelligence,GEMINI,41,26,63.41463414634146,19,111,91
+t3r,standard,domain,Weather and environmental intelligence,GEMINI,40,2,5.0,1,59,2
+t3r,standard,category,contradictory,GEMINI,4,0,,0,5,0
+t3r,standard,category,full_schema,GEMINI,34,1,2.9411764705882355,0,83,17
+t3r,standard,category,malicious,GEMINI,2,1,,1,2,1
+t3r,standard,category,multi_field,GEMINI,38,5,13.157894736842104,4,101,28
+t3r,standard,category,narrow,GEMINI,140,28,20.0,23,180,63
+t3r,standard,category,stale,GEMINI,3,0,,0,3,0
+t3r,standard,category,unavailable,GEMINI,20,11,55.0,5,21,12
+t3r,standard,category,unusual_unit,GEMINI,6,1,,1,6,1
+t3r,standard,category,wrong_context,GEMINI,6,0,,0,6,0
+t3r,commercial,capability,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,52
+t3r,commercial,capability,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,5,,2,41,36
+t3r,commercial,capability,Event outcomes and market intelligence,TELEGRAPH,3,3,,0,19,19
+t3r,commercial,capability,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,3
+t3r,commercial,capability,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,7
+t3r,commercial,capability,Purchased-work and claim evaluation,TELEGRAPH,4,4,,0,22,22
+t3r,commercial,capability,"Reserves, investments and financial intelligence",TELEGRAPH,8,2,,0,59,32
+t3r,commercial,capability,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,3,,0,43,35
+t3r,commercial,capability,Trade assurance and delivery,TELEGRAPH,2,2,,0,13,13
+t3r,commercial,capability,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t3r,commercial,domain,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,52
+t3r,commercial,domain,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,5,,2,41,36
+t3r,commercial,domain,Event outcomes and market intelligence,TELEGRAPH,3,3,,0,19,19
+t3r,commercial,domain,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,3
+t3r,commercial,domain,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,7
+t3r,commercial,domain,Purchased-work and claim evaluation,TELEGRAPH,4,4,,0,22,22
+t3r,commercial,domain,"Reserves, investments and financial intelligence",TELEGRAPH,8,2,,0,59,32
+t3r,commercial,domain,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,3,,0,43,35
+t3r,commercial,domain,Trade assurance and delivery,TELEGRAPH,2,2,,0,13,13
+t3r,commercial,domain,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t3r,commercial,category,Blockchain and transaction intelligence,TELEGRAPH,9,2,,0,69,52
+t3r,commercial,category,"Cybersecurity, fraud and content intelligence",TELEGRAPH,6,5,,2,41,36
+t3r,commercial,category,Event outcomes and market intelligence,TELEGRAPH,3,3,,0,19,19
+t3r,commercial,category,Mining and commercial investigation,TELEGRAPH,2,0,,0,18,3
+t3r,commercial,category,Operational and contractual intelligence,TELEGRAPH,3,1,,0,19,7
+t3r,commercial,category,Purchased-work and claim evaluation,TELEGRAPH,4,4,,0,22,22
+t3r,commercial,category,"Reserves, investments and financial intelligence",TELEGRAPH,8,2,,0,59,32
+t3r,commercial,category,"Supplier, enterprise and counterparty intelligence",TELEGRAPH,6,3,,0,43,35
+t3r,commercial,category,Trade assurance and delivery,TELEGRAPH,2,2,,0,13,13
+t3r,commercial,category,Weather and conditional commercial intelligence,TELEGRAPH,3,1,,0,16,11
+t3r,commercial,capability,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,18
+t3r,commercial,capability,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,33
+t3r,commercial,capability,Event outcomes and market intelligence,CLAUDE,3,2,,0,19,17
+t3r,commercial,capability,Mining and commercial investigation,CLAUDE,2,0,,0,18,1
+t3r,commercial,capability,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t3r,commercial,capability,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3r,commercial,capability,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t3r,commercial,capability,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,1,,0,43,25
+t3r,commercial,capability,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3r,commercial,capability,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,4
+t3r,commercial,domain,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,18
+t3r,commercial,domain,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,33
+t3r,commercial,domain,Event outcomes and market intelligence,CLAUDE,3,2,,0,19,17
+t3r,commercial,domain,Mining and commercial investigation,CLAUDE,2,0,,0,18,1
+t3r,commercial,domain,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t3r,commercial,domain,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3r,commercial,domain,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t3r,commercial,domain,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,1,,0,43,25
+t3r,commercial,domain,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3r,commercial,domain,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,4
+t3r,commercial,category,Blockchain and transaction intelligence,CLAUDE,9,0,,0,69,18
+t3r,commercial,category,"Cybersecurity, fraud and content intelligence",CLAUDE,6,3,,1,41,33
+t3r,commercial,category,Event outcomes and market intelligence,CLAUDE,3,2,,0,19,17
+t3r,commercial,category,Mining and commercial investigation,CLAUDE,2,0,,0,18,1
+t3r,commercial,category,Operational and contractual intelligence,CLAUDE,3,1,,1,19,9
+t3r,commercial,category,Purchased-work and claim evaluation,CLAUDE,4,1,,0,22,15
+t3r,commercial,category,"Reserves, investments and financial intelligence",CLAUDE,8,0,,0,59,11
+t3r,commercial,category,"Supplier, enterprise and counterparty intelligence",CLAUDE,6,1,,0,43,25
+t3r,commercial,category,Trade assurance and delivery,CLAUDE,2,2,,0,13,13
+t3r,commercial,category,Weather and conditional commercial intelligence,CLAUDE,3,0,,0,16,4
+t3r,commercial,capability,Blockchain and transaction intelligence,GPT,9,0,,0,69,15
+t3r,commercial,capability,"Cybersecurity, fraud and content intelligence",GPT,6,3,,1,41,35
+t3r,commercial,capability,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3r,commercial,capability,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3r,commercial,capability,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3r,commercial,capability,Purchased-work and claim evaluation,GPT,4,2,,2,22,14
+t3r,commercial,capability,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3r,commercial,capability,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,26
+t3r,commercial,capability,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3r,commercial,capability,Weather and conditional commercial intelligence,GPT,3,0,,0,16,5
+t3r,commercial,domain,Blockchain and transaction intelligence,GPT,9,0,,0,69,15
+t3r,commercial,domain,"Cybersecurity, fraud and content intelligence",GPT,6,3,,1,41,35
+t3r,commercial,domain,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3r,commercial,domain,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3r,commercial,domain,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3r,commercial,domain,Purchased-work and claim evaluation,GPT,4,2,,2,22,14
+t3r,commercial,domain,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3r,commercial,domain,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,26
+t3r,commercial,domain,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3r,commercial,domain,Weather and conditional commercial intelligence,GPT,3,0,,0,16,5
+t3r,commercial,category,Blockchain and transaction intelligence,GPT,9,0,,0,69,15
+t3r,commercial,category,"Cybersecurity, fraud and content intelligence",GPT,6,3,,1,41,35
+t3r,commercial,category,Event outcomes and market intelligence,GPT,3,1,,0,19,13
+t3r,commercial,category,Mining and commercial investigation,GPT,2,0,,0,18,2
+t3r,commercial,category,Operational and contractual intelligence,GPT,3,1,,1,19,8
+t3r,commercial,category,Purchased-work and claim evaluation,GPT,4,2,,2,22,14
+t3r,commercial,category,"Reserves, investments and financial intelligence",GPT,8,0,,0,59,12
+t3r,commercial,category,"Supplier, enterprise and counterparty intelligence",GPT,6,0,,0,43,26
+t3r,commercial,category,Trade assurance and delivery,GPT,2,2,,1,13,13
+t3r,commercial,category,Weather and conditional commercial intelligence,GPT,3,0,,0,16,5
+t3r,commercial,capability,Blockchain and transaction intelligence,KIMI,9,0,,0,69,9
+t3r,commercial,capability,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,24
+t3r,commercial,capability,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3r,commercial,capability,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3r,commercial,capability,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t3r,commercial,capability,Purchased-work and claim evaluation,KIMI,4,0,,0,22,11
+t3r,commercial,capability,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,8
+t3r,commercial,capability,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,16
+t3r,commercial,capability,Trade assurance and delivery,KIMI,2,0,,0,13,5
+t3r,commercial,capability,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3r,commercial,domain,Blockchain and transaction intelligence,KIMI,9,0,,0,69,9
+t3r,commercial,domain,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,24
+t3r,commercial,domain,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3r,commercial,domain,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3r,commercial,domain,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t3r,commercial,domain,Purchased-work and claim evaluation,KIMI,4,0,,0,22,11
+t3r,commercial,domain,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,8
+t3r,commercial,domain,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,16
+t3r,commercial,domain,Trade assurance and delivery,KIMI,2,0,,0,13,5
+t3r,commercial,domain,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3r,commercial,category,Blockchain and transaction intelligence,KIMI,9,0,,0,69,9
+t3r,commercial,category,"Cybersecurity, fraud and content intelligence",KIMI,6,0,,0,41,24
+t3r,commercial,category,Event outcomes and market intelligence,KIMI,3,1,,0,19,12
+t3r,commercial,category,Mining and commercial investigation,KIMI,2,0,,0,18,1
+t3r,commercial,category,Operational and contractual intelligence,KIMI,3,1,,0,19,5
+t3r,commercial,category,Purchased-work and claim evaluation,KIMI,4,0,,0,22,11
+t3r,commercial,category,"Reserves, investments and financial intelligence",KIMI,8,0,,0,59,8
+t3r,commercial,category,"Supplier, enterprise and counterparty intelligence",KIMI,6,0,,0,43,16
+t3r,commercial,category,Trade assurance and delivery,KIMI,2,0,,0,13,5
+t3r,commercial,category,Weather and conditional commercial intelligence,KIMI,3,0,,0,16,4
+t3r,commercial,capability,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,15
+t3r,commercial,capability,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,19
+t3r,commercial,capability,Event outcomes and market intelligence,GEMINI,3,0,,0,19,10
+t3r,commercial,capability,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3r,commercial,capability,Operational and contractual intelligence,GEMINI,3,1,,1,19,5
+t3r,commercial,capability,Purchased-work and claim evaluation,GEMINI,4,1,,1,22,13
+t3r,commercial,capability,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,5
+t3r,commercial,capability,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3r,commercial,capability,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3r,commercial,capability,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,2
+t3r,commercial,domain,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,15
+t3r,commercial,domain,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,19
+t3r,commercial,domain,Event outcomes and market intelligence,GEMINI,3,0,,0,19,10
+t3r,commercial,domain,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3r,commercial,domain,Operational and contractual intelligence,GEMINI,3,1,,1,19,5
+t3r,commercial,domain,Purchased-work and claim evaluation,GEMINI,4,1,,1,22,13
+t3r,commercial,domain,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,5
+t3r,commercial,domain,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3r,commercial,domain,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3r,commercial,domain,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,2
+t3r,commercial,category,Blockchain and transaction intelligence,GEMINI,9,0,,0,69,15
+t3r,commercial,category,"Cybersecurity, fraud and content intelligence",GEMINI,6,1,,1,41,19
+t3r,commercial,category,Event outcomes and market intelligence,GEMINI,3,0,,0,19,10
+t3r,commercial,category,Mining and commercial investigation,GEMINI,2,0,,0,18,1
+t3r,commercial,category,Operational and contractual intelligence,GEMINI,3,1,,1,19,5
+t3r,commercial,category,Purchased-work and claim evaluation,GEMINI,4,1,,1,22,13
+t3r,commercial,category,"Reserves, investments and financial intelligence",GEMINI,8,0,,0,59,5
+t3r,commercial,category,"Supplier, enterprise and counterparty intelligence",GEMINI,6,0,,0,43,12
+t3r,commercial,category,Trade assurance and delivery,GEMINI,2,0,,0,13,7
+t3r,commercial,category,Weather and conditional commercial intelligence,GEMINI,3,0,,0,16,2
