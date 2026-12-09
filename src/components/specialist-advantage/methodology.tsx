@@ -57,6 +57,9 @@ export function Methodology({ data }: { data: Results }) {
               The benchmark covers <B>253 standard intelligence requests</B> and <B>46 commercial workflows</B> derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
             </p>
             <p className="m-0">
+              The commercial workflows were created by translating the intelligence requirements of actual hackathon applications into individual prompts, and testing whether Telegraph could deliver that intelligence <B>without running the original applications</B>.
+            </p>
+            <p className="m-0">
               The standalone executions (Test 3, Test 2 standalone and Test 1) compare Telegraph with standalone language models. Test 2 with custom tools enabled gives the competing models custom tools. Telegraph used its integrated specialist providers, with <B>Claude Sonnet 5.5</B> as its recorded orchestration model.
             </p>
           </div>

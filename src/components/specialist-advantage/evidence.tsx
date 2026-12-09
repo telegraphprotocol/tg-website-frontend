@@ -77,7 +77,7 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
     <Section id="downloads">
       <SectionHeading eyebrow="Evidence access">Reports, data and method files</SectionHeading>
       <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-        The technical appendix covers <strong className="font-semibold text-[var(--tg-fg)]">every model comparison and category table</strong>. The datasets and reproduction script let you <strong className="font-semibold text-[var(--tg-fg)]">recalculate the reported statistics</strong> from 5,382 assessed answers. Independent review of the individual assessments also needs the original requests, answers, assessment requirements and reference evidence, which are not all in the current repository.
+        The technical appendix covers <strong className="font-semibold text-[var(--tg-fg)]">every model comparison and category table</strong>. The datasets and reproduction script let you <strong className="font-semibold text-[var(--tg-fg)]">recalculate the reported statistics</strong> from 5,382 assessed answers. The original requests, delivered answers, assessments and assessment requirements are available in the repository and the benchmark evidence explorer. Reference coverage remains incomplete for some requests (see the research limitations).
       </p>
       <p className="m-0 mt-5">
         <a

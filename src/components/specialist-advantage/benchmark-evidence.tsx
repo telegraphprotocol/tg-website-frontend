@@ -214,7 +214,10 @@ export function BenchmarkEvidence() {
     getJson<CaseIndex[]>(`${BASE}/cases.json`)
       .then((rows) => {
         setIndex(rows)
-        const wanted = new URL(window.location.href).searchParams.get("case")
+        const params = new URL(window.location.href).searchParams
+        const wanted = params.get("case")
+        const wantedTest = params.get("test")
+        if (wantedTest && wantedTest in TESTS) setTest(wantedTest)
         const first = rows.find((r) => r.case_id === wanted) ?? rows[0]
         if (first) void open(first.case_id)
       })
