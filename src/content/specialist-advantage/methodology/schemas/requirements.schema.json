@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubric_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "decision_required": {
+      "type": "boolean"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "success_predicate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "constraints": {
+            "type": "string"
+          },
+          "evidence_required": {
+            "type": "string"
+          },
+          "observation_window": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "string"
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "description",
+          "origin",
+          "success_predicate",
+          "constraints",
+          "evidence_required",
+          "observation_window",
+          "tolerance",
+          "reference_ids",
+          "applicability"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "excluded_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "description",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "case_id",
+    "rubric_version",
+    "decision_required",
+    "requirements",
+    "excluded_requirements",
+    "discrepancies",
+    "reference_limitations"
+  ],
+  "additionalProperties": false
+}

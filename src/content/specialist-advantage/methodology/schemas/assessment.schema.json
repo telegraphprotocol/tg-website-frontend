@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "answer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements_integrity_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rubric_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "requirement_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "delivery_status": {
+            "enum": [
+              "DELIVERED",
+              "PARTIALLY_DELIVERED",
+              "NOT_DELIVERED",
+              "JUSTIFIED_UNAVAILABLE"
+            ]
+          },
+          "usable_fulfilment_status": {
+            "enum": [
+              "FULFILLED",
+              "PARTIAL",
+              "MISSING",
+              "INCORRECT",
+              "UNSUPPORTED",
+              "JUSTIFIED_UNAVAILABLE",
+              "INCONCLUSIVE"
+            ]
+          },
+          "factual_verification_status": {
+            "enum": [
+              "INDEPENDENTLY_VERIFIED",
+              "DEMONSTRABLY_INCORRECT",
+              "UNVERIFIED_NOT_CONTRADICTED",
+              "CONTRADICTED_UNRESOLVED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "answer_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified_subclaims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "requirement_id",
+          "delivery_status",
+          "usable_fulfilment_status",
+          "factual_verification_status",
+          "answer_evidence",
+          "reference_ids",
+          "justification",
+          "verified_subclaims",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "case_verdict": {
+      "enum": [
+        "COMPLETE_USABLE",
+        "PARTIAL",
+        "INCORRECT",
+        "JUSTIFIED_UNAVAILABLE",
+        "INCONCLUSIVE",
+        "FULLY_FULFILLED_ON_FACE",
+        "PARTIALLY_FULFILLED",
+        "JUSTIFIED_DEGRADED_OUTCOME"
+      ]
+    },
+    "potential_success": {
+      "type": "boolean"
+    },
+    "commercial_decision": {
+      "type": "object",
+      "properties": {
+        "conditional_policy_verdict": {
+          "enum": [
+            "CORRECT",
+            "INCORRECT",
+            "INCONCLUSIVE",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "real_world_verification": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "CONTRADICTED",
+            "CONDITIONAL_ONLY_OR_STIPULATED_POLICY",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "delivered_decision": {
+          "type": "string"
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "conditional_policy_verdict",
+        "real_world_verification",
+        "delivered_decision",
+        "justification"
+      ],
+      "additionalProperties": false
+    },
+    "commercial_usability": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "material_omissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "material_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remaining_consumer_work": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remaining_evaluator_work": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "case_id",
+    "answer_id",
+    "requirements_integrity_sha256",
+    "rubric_version",
+    "requirement_verdicts",
+    "case_verdict",
+    "potential_success",
+    "commercial_decision",
+    "commercial_usability",
+    "material_errors",
+    "material_omissions",
+    "material_contradictions",
+    "unresolved_uncertainties",
+    "remaining_consumer_work",
+    "remaining_evaluator_work",
+    "justification"
+  ],
+  "additionalProperties": false
+}

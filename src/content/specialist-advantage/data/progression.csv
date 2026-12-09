@@ -1,0 +1,16 @@
+before,after,suite,cohort,n,before_success,after_success,gains,losses,both,neither
+t1,t2,standard,all,253,216,227,25,14,202,12
+t1,t2,standard,identical,106,84,91,16,9,75,6
+t1,t2,standard,relocked,147,132,136,9,5,127,6
+t1,t2,commercial,all,46,16,17,7,6,10,23
+t1,t2,commercial,identical,46,16,17,7,6,10,23
+t2,t3,standard,all,253,227,221,13,19,208,13
+t2,t3,standard,identical,108,91,87,9,13,78,8
+t2,t3,standard,relocked,145,136,134,4,6,130,5
+t2,t3,commercial,all,46,17,14,4,7,10,25
+t2,t3,commercial,identical,46,17,14,4,7,10,25
+t3,t3r,standard,all,253,221,225,14,10,211,18
+t3,t3r,standard,identical,108,87,86,7,8,79,14
+t3,t3r,standard,relocked,145,134,139,7,2,132,4
+t3,t3r,commercial,all,46,14,23,10,1,13,22
+t3,t3r,commercial,identical,46,14,23,10,1,13,22

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "benchmark_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "suite": {
+            "enum": [
+              "standard",
+              "commercial"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request": {},
+          "acceptance": {},
+          "policy": {},
+          "reference_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "content": {},
+                "observation_window": {
+                  "type": "string"
+                },
+                "limitations": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "content",
+                "observation_window",
+                "limitations"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "provenance_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "case_id",
+          "suite",
+          "category",
+          "request",
+          "acceptance",
+          "policy",
+          "reference_evidence",
+          "provenance_flags"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "system_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_record": {},
+          "consumer_visible": {},
+          "observation_window": {
+            "type": "string"
+          },
+          "recorded_latency_ms": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "recorded_cost": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "cost_basis": {
+            "type": "string"
+          },
+          "boundary_notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "system_id",
+          "original_record",
+          "consumer_visible",
+          "observation_window",
+          "recorded_latency_ms",
+          "recorded_cost",
+          "cost_basis",
+          "boundary_notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "benchmark_id",
+    "cases",
+    "answers"
+  ],
+  "additionalProperties": false
+}

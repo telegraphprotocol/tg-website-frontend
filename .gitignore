@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# unpublished benchmark review package (source for src/content/specialist-advantage)
+/Specialist Advantage Preview/
+/Specialist_Advantage_Talha_Preview/
+/Specialist_Advantage_Editorial_Talha_Preview/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
