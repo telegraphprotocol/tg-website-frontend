@@ -35,7 +35,7 @@ export default async function SpecialistAdvantagePage() {
   const [data, sizes] = await Promise.all([loadResults(), loadFileSizes()])
   const get = (test: string, suite: string) => data.metrics.find((m) => m.test === test && m.suite === suite && m.system === "TELEGRAPH")!
   const headline = [
-    { m: get("t2", "standard"), text: "Standard requests fulfilled — tool-enabled comparison" },
+    { m: get("t2", "standard"), text: "Standard requests fulfilled — custom tools enabled" },
     { m: get("t3r", "standard"), text: "Standard requests fulfilled — latest standalone comparison" },
     { m: get("t3r", "commercial"), text: "Commercial workflows fulfilled — latest run" },
   ]
@@ -60,7 +60,7 @@ export default async function SpecialistAdvantagePage() {
               ))}
             </dl>
             <p className="m-0 mt-6 max-w-[860px] text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]">
-              Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 used web tools.
+              Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 had custom tools enabled.
             </p>
             <p className="m-0 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
               <a className="underline underline-offset-2" href="/specialist-advantage/files/The_Specialist_Advantage.pdf">

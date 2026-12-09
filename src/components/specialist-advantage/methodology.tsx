@@ -47,7 +47,7 @@ export function Methodology({ data }: { data: Results }) {
               The benchmark covers 253 standard intelligence requests and 46 commercial workflows derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
             </p>
             <p className="m-0">
-              Tests 1, 3 and the rerun compare Telegraph with standalone language models. Test 2 provides competing models with documented web retrieval tools. Telegraph used its integrated specialist providers, with Claude Sonnet 5.5 as its recorded orchestration model.
+              Tests 1, 3 and the rerun compare Telegraph with standalone language models. Test 2 has custom tools enabled for the competing models. Telegraph used its integrated specialist providers, with Claude Sonnet 5.5 as its recorded orchestration model.
             </p>
           </div>
         </Block>

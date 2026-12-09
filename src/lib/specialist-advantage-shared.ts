@@ -6,7 +6,7 @@ export const SYSTEM_ORDER = ["TELEGRAPH", "CLAUDE", "GPT", "KIMI", "GEMINI"] as 
 // Execution mode per test, as stated in the supplied explorer
 export const MODES: Record<string, string> = {
   t1: "Standalone",
-  t2: "Web tools",
+  t2: "Custom tools enabled",
   t3: "Standalone",
   t3r: "Standalone",
 }

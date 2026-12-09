@@ -563,7 +563,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
       <Section id="compare">
         <SectionHeading
           eyebrow="Performance across all tests"
-          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2, with web tools available to the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
+          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2, with custom tools enabled for the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
         >
           Fulfilment, verification, latency
         </SectionHeading>
@@ -574,7 +574,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
           <h3 className="m-0 mb-5 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">All four executions · {SUITES.find((s) => s.id === suite)?.label}</h3>
           <ExecutionsChart data={data} suite={suite} metric={metric} metricLabel={METRICS.find((m) => m.id === metric)?.label ?? ""} />
         </Panel>
-        <Note>Test 2 gave the comparison models web tools; Tests 1, 3 and the rerun were standalone. The lines join executions for readability; each point is a separate run.</Note>
+        <Note>Test 2 had custom tools enabled for the comparison models; Tests 1, 3 and the rerun were standalone. The lines join executions for readability; each point is a separate run.</Note>
         <h3 className="m-0 mt-12 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
           Selected execution · {data.tests[test]} · {MODES[test]}
         </h3>
@@ -623,7 +623,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
         <SectionHeading eyebrow="Improvement over successive revisions">Telegraph across successive executions</SectionHeading>
         <ProgressionPanel progression={progression} tests={data.tests} suite={suite} />
         <Note>
-          All 46 commercial assessment requirements were unchanged between the last two runs; 145 standard assessment requirements changed. The latest revision has not been tested against web-tool-enabled comparators. Use the assessment-requirement groups for like-for-like comparison.
+          All 46 commercial assessment requirements were unchanged between the last two runs; 145 standard assessment requirements changed. The latest revision has not been tested against comparators with custom tools enabled. Use the assessment-requirement groups for like-for-like comparison.
         </Note>
       </Section>
 
