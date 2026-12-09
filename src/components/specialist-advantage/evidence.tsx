@@ -53,7 +53,12 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
     <Section id="downloads">
       <SectionHeading eyebrow="Evidence access">Reports, data and method files</SectionHeading>
       <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-        The companion technical appendix contains every model comparison, category table, matched outcome and delivery measurement. The numerical dataset and calculation script allow readers to reproduce reported statistics. A full independent review of factual assessments also requires the original prompts, answers, reference material and grading records; those materials are not all included here.
+        The companion technical appendix contains every model comparison, category table, matched outcome and delivery measurement. The accompanying datasets and reproduction script allow readers to recalculate the reported benchmark statistics from 5,382 assessed answers. Independent review of the individual assessments also requires the original requests, delivered answers, assessment requirements and reference evidence. These materials are not all included in the current repository.
+      </p>
+      <p className="m-0 mt-4 text-[13px]">
+        <a className="underline underline-offset-2" href="https://github.com/telegraphprotocol/specialist-advantage" target="_blank" rel="noopener noreferrer">
+          Benchmark repository
+        </a>
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -115,7 +120,7 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
       </div>
 
       <p className="m-0 mt-8 text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]">
-        The findings concern the tested beta revisions and selected workload. Independent substantive review of the consolidated assessments is outstanding. Historical benchmark results; not live network telemetry.
+        Independent substantive review of the combined assessments is outstanding. Numerical reproducibility alone is not full independent assessment.
       </p>
     </Section>
   )

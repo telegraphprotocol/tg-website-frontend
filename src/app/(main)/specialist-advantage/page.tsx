@@ -9,7 +9,7 @@ import { loadFileSizes, loadResults } from "@/lib/specialist-advantage"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com"
 const description =
-  "Telegraph is an open intelligence marketplace where specialist intelligence is independently evaluated, ranked and acquired on demand. A small engineering team tested this approach across 299 requests, including 46 commercial workflows."
+  "Telegraph is an open intelligence marketplace where specialist intelligence is independently evaluated, ranked and acquired on demand. Telegraph was built by a small engineering team on the premise that intelligence can scale through open participation, independent evaluation, competition and composition. We tested this approach against established language models across 299 intelligence requests, including 46 commercial workflows."
 
 export const metadata: Metadata = {
   title: "The Specialist Advantage",
@@ -35,9 +35,9 @@ export default async function SpecialistAdvantagePage() {
   const [data, sizes] = await Promise.all([loadResults(), loadFileSizes()])
   const get = (test: string, suite: string) => data.metrics.find((m) => m.test === test && m.suite === suite && m.system === "TELEGRAPH")!
   const headline = [
-    { m: get("t2", "standard"), text: "Standard requests fulfilled with web-tool-enabled comparators" },
-    { m: get("t3r", "standard"), text: "Standard requests fulfilled in the latest standalone comparison" },
-    { m: get("t3r", "commercial"), text: "Commercial workflows judged fulfilled in the latest run" },
+    { m: get("t2", "standard"), text: "Standard requests fulfilled — tool-enabled comparison" },
+    { m: get("t3r", "standard"), text: "Standard requests fulfilled — latest standalone comparison" },
+    { m: get("t3r", "commercial"), text: "Commercial workflows fulfilled — latest run" },
   ]
 
   return (
@@ -48,7 +48,7 @@ export default async function SpecialistAdvantagePage() {
             <Eyebrow>Telegraph / Research</Eyebrow>
             <h1 className="m-0 mt-5 text-[clamp(32px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.01em]">The Specialist Advantage</h1>
             <p className="m-0 mt-6 max-w-[780px] text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]">{description}</p>
-            <p className="m-0 mt-3 text-[12px] text-[var(--tg-fg-faint)]">Benchmark results · 9 December 2026 · Historical measurements</p>
+            <p className="m-0 mt-3 text-[12px] text-[var(--tg-fg-faint)]">Benchmark results · 3–9 December 2026</p>
             <dl className="m-0 mt-10 grid gap-4 md:grid-cols-3">
               {headline.map(({ m, text }) => (
                 <div key={text} className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-5">
@@ -60,7 +60,7 @@ export default async function SpecialistAdvantagePage() {
               ))}
             </dl>
             <p className="m-0 mt-6 max-w-[860px] text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]">
-              Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 used web tools. These are API-level comparisons on selected requests.
+              Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 used web tools.
             </p>
             <p className="m-0 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
               <a className="underline underline-offset-2" href="/specialist-advantage/files/The_Specialist_Advantage.pdf">
@@ -78,13 +78,11 @@ export default async function SpecialistAdvantagePage() {
 
         <Overview />
 
-        <Explorer data={data} />
-
-        <Economics />
-
-        <Methodology data={data} />
+        <Explorer data={data} improvement={<Economics />} />
 
         <Meaning />
+
+        <Methodology data={data} />
 
         <Evidence sizes={sizes} />
       </main>

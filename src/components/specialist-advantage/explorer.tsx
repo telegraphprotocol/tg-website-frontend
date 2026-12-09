@@ -27,7 +27,7 @@ const SUITES = [
 
 const METRICS = [
   { id: "success", label: "Fulfilment" },
-  { id: "verified_success", label: "Verified success (stricter criterion)" },
+  { id: "verified_success", label: "Verified fulfilment" },
   { id: "complete_delivery", label: "Complete delivery" },
   { id: "median_s", label: "Median latency (seconds)" },
   { id: "p95_s", label: "95th percentile latency (seconds)" },
@@ -35,11 +35,16 @@ const METRICS = [
 
 const DIMENSIONS = [
   { id: "domain", label: "Domain" },
-  { id: "capability", label: "Original capability family" },
-  { id: "category", label: "Original grading category" },
+  { id: "capability", label: "Intelligence capability" },
+  { id: "category", label: "Request complexity" },
 ]
 
-const verdict = (v: string) => v.replaceAll("_", " ").toLowerCase()
+// Public wording for the grader's verdict identifiers (the identifiers stay in the methodology and raw data)
+const VERDICT_LABELS: Record<string, string> = {
+  FULLY_FULFILLED_ON_FACE: "fulfilled",
+  COMPLETE_USABLE: "fulfilled",
+}
+const verdict = (v: string) => VERDICT_LABELS[v] ?? v.replaceAll("_", " ").toLowerCase()
 
 // Every option is visible at once, so nothing is hidden behind a menu
 function Segmented({
@@ -93,7 +98,7 @@ const attainmentGroups: MatrixGroup[] = [
       items: [
         { label: "Fulfilment", value: (r) => `${r.success}/${r.n}` },
         { label: "Complete delivery", value: (r) => `${r.complete_delivery}/${r.n}` },
-        { label: "Verified success (stricter criterion)", value: (r) => `${r.verified_success}/${r.n}` },
+        { label: "Verified fulfilment", value: (r) => `${r.verified_success}/${r.n}` },
       ],
     },
     {
@@ -194,8 +199,8 @@ function SystemMatrix({
 
 const COHORTS: Record<string, string> = {
   all: "All cases",
-  identical: "Unchanged grading requirements",
-  relocked: "Revised grading requirements",
+  identical: "Unchanged assessment requirements",
+  relocked: "Revised assessment requirements",
 }
 
 function ProgressionPanel({
@@ -220,7 +225,7 @@ function ProgressionPanel({
 
   return (
     <>
-      <div role="group" aria-label="Grading requirements" className="mt-8 inline-flex flex-wrap gap-1.5">
+      <div role="group" aria-label="Assessment requirements" className="mt-8 inline-flex flex-wrap gap-1.5">
         {available.map((c) => (
           <button
             key={c}
@@ -328,7 +333,7 @@ function ProgressionPanel({
 const OUTCOMES = [
   { key: "telegraph_only", label: "Telegraph only", fill: "var(--tg-fg)" },
   { key: "both_success", label: "Both", fill: "var(--tg-fg-faint)" },
-  { key: "comparator_only", label: "Comparator only", fill: "var(--tg-line-strong)" },
+  { key: "comparator_only", label: "Competing system only", fill: "var(--tg-line-strong)" },
   { key: "neither_success", label: "Neither", fill: "var(--tg-line-soft)" },
 ] as const
 
@@ -421,7 +426,7 @@ function HeadToHead({ pairs, name }: { pairs: Results["pairs"]; name: (s: string
         </div>
       </div>
       <p className="m-0 mt-3 text-[11px] text-[var(--tg-fg-faint)]">
-        Δ pp is the percentage-point difference in fulfilment: Telegraph minus the comparator. Dot: difference. Line: 95% interval. The axis is shared across rows.
+        Δ pp is the percentage-point difference in fulfilment: Telegraph minus the competing system. Dot: difference. Line: 95% interval. The axis is shared across rows.
       </p>
     </div>
   )
@@ -514,7 +519,7 @@ function Panel({ children }: { children: ReactNode }) {
 
 type CaseData = { columns: string[]; rows: (string | number | null)[][] }
 
-export function Explorer({ data }: { data: Results }) {
+export function Explorer({ data, improvement }: { data: Results; improvement?: ReactNode }) {
   const [test, setTest] = useState("t1")
   const [suite, setSuite] = useState("standard")
   const [metric, setMetric] = useState<(typeof METRICS)[number]["id"]>("success")
@@ -533,7 +538,7 @@ export function Explorer({ data }: { data: Results }) {
   const chart = rows.map((r) => ({ key: r.system, system: name(r.system), value: r[metric], n: r.n }))
   const modeNote =
     metric === "verified_success"
-      ? "Successful, at least one independently verified factual requirement, all applicable factual requirements verified."
+      ? "Fulfilment measures whether the answer delivers the required intelligence to a usable standard. Verified fulfilment additionally requires all applicable factual requirements to be verified, with at least one factual requirement verified."
       : metric === "success"
         ? suite === "standard"
           ? "Complete, usable answers."
@@ -556,7 +561,12 @@ export function Explorer({ data }: { data: Results }) {
       </div>
 
       <Section id="compare">
-        <SectionHeading eyebrow="Compare the systems">Fulfilment, verification, latency</SectionHeading>
+        <SectionHeading
+          eyebrow="Performance across all tests"
+          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2, with web tools available to the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
+        >
+          Fulfilment, verification, latency
+        </SectionHeading>
         <div className="mt-8">
           <Segmented label="Measure" value={metric} onChange={(v) => setMetric(v as typeof metric)} options={[...METRICS]} />
         </div>
@@ -576,7 +586,7 @@ export function Explorer({ data }: { data: Results }) {
           />
         </Panel>
         <Note>
-          {data.tests[test]} — {MODES[test]}. {modeNote} Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 used web tools. These are API-level comparisons on selected requests.
+          {data.tests[test]} — {MODES[test]}. {modeNote}
         </Note>
         <Panel>
           <SystemMatrix rows={rows} name={name} groups={attainmentGroups} caption="Fulfilment, factual verification and requirement counts" />
@@ -594,15 +604,33 @@ export function Explorer({ data }: { data: Results }) {
             ))}
           </dl>
           <Note>
-            Cost bases differ between systems (Telegraph: test USDC charged to the payer, excluding node inference; comparators: estimated usage at recorded prices). They cannot establish a total-cost advantage. Missing charge records are not assumed to be zero.
+            Telegraph’s recorded charges are test USDC charged to the payer, excluding node inference and infrastructure. The other models’ recorded costs estimate model usage and applicable tool fees. These figures represent different cost components. Missing charge records are not assumed to be zero.
           </Note>
         </Panel>
       </Section>
 
       <Overall data={data} />
 
+      <Section id="head-to-head">
+        <SectionHeading eyebrow="Head-to-head results">Telegraph against each competing system</SectionHeading>
+        <Panel>
+          <HeadToHead pairs={data.pairs.filter((p) => p.test === test && p.suite === suite)} name={name} />
+        </Panel>
+        <Note>“Neither” means neither system fully fulfilled the request.</Note>
+      </Section>
+
+      <Section id="progression">
+        <SectionHeading eyebrow="Improvement over successive revisions">Telegraph across successive executions</SectionHeading>
+        <ProgressionPanel progression={progression} tests={data.tests} suite={suite} />
+        <Note>
+          All 46 commercial assessment requirements were unchanged between the last two runs; 145 standard assessment requirements changed. The latest revision has not been tested against web-tool-enabled comparators. Use the assessment-requirement groups for like-for-like comparison.
+        </Note>
+      </Section>
+
+      {improvement}
+
       <Section id="industry">
-        <SectionHeading eyebrow="Industry and capability results">Results by {DIMENSIONS.find((d) => d.id === dim)?.label.toLowerCase()}</SectionHeading>
+        <SectionHeading eyebrow="Commercial outcomes and industries">Results by {DIMENSIONS.find((d) => d.id === dim)?.label.toLowerCase()}</SectionHeading>
         <div className="mt-8 flex flex-wrap items-end gap-4">
           <Segmented label="Breakdown" value={dim} onChange={setDim} options={DIMENSIONS} />
         </div>
@@ -614,30 +642,12 @@ export function Explorer({ data }: { data: Results }) {
             name={name}
           />
         </Panel>
-        <Note>Small groups are shown as counts. Categories are mutually exclusive within each dimension. A dash means not run. Each bar shows the count as a share of N.</Note>
+        <Note>Results are reported by category, with the corresponding number of requests (N). A dash means the model was not run. Each bar shows the count as a share of N.</Note>
       </Section>
 
       <Missions key={test} missions={data.missions} test={test} name={name} testLabel={data.tests[test]} />
 
       <CaseExplorer test={test} testLabel={data.tests[test]} suite={suite} name={name} />
-
-      <Section id="head-to-head">
-        <SectionHeading eyebrow="Matched head-to-head results">Telegraph against each comparator</SectionHeading>
-        <Panel>
-          <HeadToHead pairs={data.pairs.filter((p) => p.test === test && p.suite === suite)} name={name} />
-        </Panel>
-        <Note>
-          Matched fulfilment counts include incomplete and unresolved cases in “neither”. The intervals describe these paired cases, not all possible intelligence requests.
-        </Note>
-      </Section>
-
-      <Section id="progression">
-        <SectionHeading eyebrow="Progression">Telegraph across successive executions</SectionHeading>
-        <ProgressionPanel progression={progression} tests={data.tests} suite={suite} />
-        <Note>
-          All 46 commercial grading requirements were unchanged between the last two runs; 145 standard grading requirements changed. The latest revision has not been tested against web-tool-enabled comparators. Use the grading-requirement groups for like-for-like comparison.
-        </Note>
-      </Section>
     </div>
   )
 }
@@ -712,7 +722,7 @@ function Missions({
         <VerdictLegend suite="commercial" />
         <Pager label="Commercial missions pages" page={page} pages={pages} total={missions.length} perPage={MISSIONS_PER_PAGE} onPage={setPage} />
       </Panel>
-      <Note>Verdicts are as recorded by the grader. Fulfilment on its face is separate from independent factual verification.</Note>
+      <Note>Verdicts are as recorded by the grader. Commercial fulfilment is separate from independent factual verification.</Note>
     </Section>
   )
 }
@@ -750,13 +760,18 @@ const VERDICTS_BY_SUITE: Record<string, string[]> = {
   standard: ["COMPLETE_USABLE", "PARTIAL", "JUSTIFIED_UNAVAILABLE", "INCORRECT", "INCONCLUSIVE"],
 }
 
+const LEGEND_DEFINITIONS: Record<string, string> = {
+  "commercial:FULLY_FULFILLED_ON_FACE": "fulfilled — according to the defined commercial assessment criteria",
+  "standard:COMPLETE_USABLE": "fulfilled — complete, usable answer",
+}
+
 function VerdictLegend({ suite }: { suite: string }) {
   return (
     <ul className="m-0 mt-5 flex list-none flex-wrap gap-x-5 gap-y-2 border-t border-[var(--tg-line-soft)] p-0 pt-4 text-[11px] text-[var(--tg-fg-dim)]">
       {(VERDICTS_BY_SUITE[suite] ?? []).map((v) => (
         <li key={v} className="flex items-center gap-2">
           <VerdictShape value={v} />
-          {verdict(v)}
+          {LEGEND_DEFINITIONS[`${suite}:${v}`] ?? verdict(v)}
         </li>
       ))}
     </ul>
@@ -909,8 +924,8 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
           }}
           options={[
             { id: "all", label: "All cases" },
-            { id: "win", label: "Telegraph fulfilled; at least one comparator did not" },
-            { id: "loss", label: "Comparator fulfilled, Telegraph did not" },
+            { id: "win", label: "Telegraph fulfilled; a competing system did not" },
+            { id: "loss", label: "Fulfilled only by a competing system" },
             { id: "none", label: "No system fulfilled" },
           ]}
         />
@@ -997,7 +1012,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
                 <caption className="sr-only">Recorded verdicts and requirement counts for {selected[0]}</caption>
                 <thead>
                   <tr className="text-left text-[var(--tg-fg-faint)]">
-                    {["System", "Verdict", "Usable requirements", "Met verified-success criterion", "Latency"].map((h) => (
+                    {["System", "Verdict", "Usable requirements", "Verified fulfilment", "Latency"].map((h) => (
                       <th key={h} scope="col" className="border-b border-[var(--tg-line-strong)] px-2 py-2 font-normal">
                         {h}
                       </th>

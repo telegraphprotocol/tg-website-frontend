@@ -19,7 +19,7 @@ export function Overall({ data }: { data: Results }) {
     <Section id="overall">
       <SectionHeading eyebrow="Overall comparative performance">Combined fulfilment per execution</SectionHeading>
       <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-        The combined count adds complete, usable standard answers to commercial workflows judged fulfilled. The two suites use distinct grading criteria; the sum describes performance on this workload, not general intelligence.
+        The combined count adds complete, usable standard answers to commercial workflows judged fulfilled. The combined result uses the respective fulfilment criteria for each suite.
       </p>
       <div className="mt-8 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-5 md:p-6">
         <table className="w-full table-fixed border-collapse text-[12px]">
