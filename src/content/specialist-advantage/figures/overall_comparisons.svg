@@ -347,8 +347,8 @@ z
        <use xlink:href="#DejaVuSans-20" transform="translate(196.916016 0)"/>
        <use xlink:href="#DejaVuSans-32" transform="translate(228.703125 0)"/>
       </g>
-      <!-- Web tools -->
-      <g transform="translate(209.542227 156.7348) scale(0.08 -0.08)">
+      <!-- Web tools (glyph outlines kept in defs; replaced by the live text below) -->
+      <g display="none" transform="translate(209.542227 156.7348) scale(0.08 -0.08)">
        <defs>
         <path id="DejaVuSans-57" d="M 213 4666 
 L 850 4666 
@@ -403,6 +403,7 @@ z
        <use xlink:href="#DejaVuSans-6c" transform="translate(411.361328 0)"/>
        <use xlink:href="#DejaVuSans-73" transform="translate(439.144531 0)"/>
       </g>
+      <text x="228.5" y="156.7348" text-anchor="middle" style="font-size: 8px; font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; fill: #405963">Custom tools enabled</text>
      </g>
     </g>
     <g id="xtick_3">
