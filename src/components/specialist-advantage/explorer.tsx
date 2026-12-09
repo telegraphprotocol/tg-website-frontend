@@ -71,7 +71,7 @@ export function Segmented({
               type="button"
               aria-pressed={on}
               onClick={() => onChange(o.id)}
-              className={`rounded-sm border px-3 py-1.5 text-left text-[12px] leading-[1.3] transition-colors ${
+              className={`min-h-[44px] rounded-sm border px-3 py-1.5 text-left text-[12px] leading-[1.3] transition-colors md:min-h-0 ${
                 on
                   ? "border-[var(--tg-fg)] bg-[var(--tg-fg)] text-[var(--tg-bg)]"
                   : "border-[var(--tg-line)] text-[var(--tg-fg)] hover:bg-[var(--tg-surface-hi)]"
@@ -213,7 +213,10 @@ function ProgressionPanel({
   suite: string
 }) {
   const [picked, setPicked] = useState("all")
-  const available = Object.keys(COHORTS).filter((c) => progression.some((p) => p.cohort === c))
+  // A cohort that covers exactly the same cases as "All cases" (e.g. commercial) would change nothing, so it is not offered
+  const sameAsAll = (c: string) =>
+    c !== "all" && progression.filter((p) => p.cohort === c).every((p) => progression.find((a) => a.cohort === "all" && a.before === p.before && a.after === p.after)?.n === p.n)
+  const available = Object.keys(COHORTS).filter((c) => progression.some((p) => p.cohort === c) && !sameAsAll(c))
   const cohort = available.includes(picked) ? picked : "all"
   const rows = progression.filter((p) => p.cohort === cohort)
   const data = rows.map((p) => ({
@@ -225,23 +228,25 @@ function ProgressionPanel({
 
   return (
     <>
-      <div role="group" aria-label="Assessment requirements" className="mt-8 inline-flex flex-wrap gap-1.5">
-        {available.map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={c === cohort}
-            onClick={() => setPicked(c)}
-            className={`rounded-sm border px-3 py-1.5 text-[12px] transition-colors ${
-              c === cohort
-                ? "border-[var(--tg-fg)] bg-[var(--tg-fg)] text-[var(--tg-bg)]"
-                : "border-[var(--tg-line)] text-[var(--tg-fg)] hover:bg-[var(--tg-surface-hi)]"
-            }`}
-          >
-            {COHORTS[c]}
-          </button>
-        ))}
-      </div>
+      {available.length > 1 ? (
+        <div role="group" aria-label="Assessment requirements" className="mt-8 inline-flex flex-wrap gap-1.5">
+          {available.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={c === cohort}
+              onClick={() => setPicked(c)}
+              className={`min-h-[44px] rounded-sm border px-3 py-1.5 text-[12px] transition-colors md:min-h-0 ${
+                c === cohort
+                  ? "border-[var(--tg-fg)] bg-[var(--tg-fg)] text-[var(--tg-bg)]"
+                  : "border-[var(--tg-line)] text-[var(--tg-fg)] hover:bg-[var(--tg-surface-hi)]"
+              }`}
+            >
+              {COHORTS[c]}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <Panel>
         <div
@@ -263,10 +268,10 @@ function ProgressionPanel({
                 itemStyle={{ color: "var(--tg-fg)" }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="gains" name="Gains" stackId="s" fill="var(--tg-fg)" radius={[3, 3, 0, 0]} animationDuration={600}>
+              <Bar dataKey="gains" name="Gains" stackId="s" fill="var(--tg-fg)" radius={[3, 3, 0, 0]} isAnimationActive={false}>
                 <LabelList dataKey="gains" position="top" fill="var(--tg-fg)" fontSize={12} />
               </Bar>
-              <Bar dataKey="losses" name="Losses" stackId="s" fill="var(--tg-fg-faint)" radius={[0, 0, 3, 3]} animationDuration={600}>
+              <Bar dataKey="losses" name="Losses" stackId="s" fill="var(--tg-fg-faint)" radius={[0, 0, 3, 3]} isAnimationActive={false}>
                 <LabelList dataKey="losses" position="bottom" fill="var(--tg-fg)" fontSize={12} formatter={(v: unknown) => Math.abs(Number(v))} />
               </Bar>
             </BarChart>
@@ -323,7 +328,7 @@ function ProgressionPanel({
           </tbody>
         </table>
         <p className="m-0 mt-4 text-[11px] text-[var(--tg-fg-faint)]">
-          Counts are Telegraph requests judged fulfilled. Net is the change in fulfilled requests. Gains were not fulfilled before and are fulfilled after; losses are the reverse. Top bar: before; lower bar: after.
+          Counts are Telegraph requests judged fulfilled. Net is the change; gains were unfulfilled before and fulfilled after, losses the reverse. Top bar: before; lower bar: after.
         </p>
       </Panel>
     </>
@@ -387,7 +392,7 @@ function HeadToHead({ pairs, name }: { pairs: Results["pairs"]; name: (s: string
 
               <div>
                 <p className="m-0 text-[13px] tabular-nums text-[var(--tg-fg)]">
-                  {signed(p.difference_pp)} pp{" "}
+                  {signed(p.difference_pp)} percentage points{" "}
                   <span className="text-[11px] text-[var(--tg-fg-dim)]">
                     (95% interval {p.bootstrap_low_pp.toFixed(1)} to {p.bootstrap_high_pp.toFixed(1)})
                   </span>
@@ -426,7 +431,7 @@ function HeadToHead({ pairs, name }: { pairs: Results["pairs"]; name: (s: string
         </div>
       </div>
       <p className="m-0 mt-3 text-[11px] text-[var(--tg-fg-faint)]">
-        Δ pp is the percentage-point difference in fulfilment: Telegraph minus the competing system. Dot: difference. Line: 95% interval. The axis is shared across rows.
+        The difference in fulfilment is shown in percentage points: Telegraph minus the competing system. Dot: difference. Line: 95% interval. The axis is shared across rows.
       </p>
     </div>
   )
@@ -514,13 +519,14 @@ function Note({ children }: { children: ReactNode }) {
 }
 
 function Panel({ children }: { children: ReactNode }) {
-  return <div className="mt-8 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-5 md:p-6">{children}</div>
+  // Wide tables scroll inside their card on narrow screens instead of widening the page
+  return <div className="mt-8 overflow-x-auto rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-5 md:p-6 [&_table]:min-w-[760px]">{children}</div>
 }
 
 type CaseData = { columns: string[]; rows: (string | number | null)[][] }
 
 export function Explorer({ data, improvement }: { data: Results; improvement?: ReactNode }) {
-  const [test, setTest] = useState("t1")
+  const [test, setTest] = useState("t3")
   const [suite, setSuite] = useState("standard")
   const [metric, setMetric] = useState<(typeof METRICS)[number]["id"]>("success")
   const [dim, setDim] = useState("domain")
@@ -545,28 +551,33 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
           : "All material deliverables judged usable from the answer, with no established material error."
         : "Recorded measure from the same assigned workload."
 
-  const cats = data.categories.filter((c) => c.test === test && c.suite === suite && c.dimension === dim)
+  // Breakdowns that list exactly the same categories (all three do for commercial) would change nothing, so only one is offered
+  const dimSignature = (d: string) =>
+    [...new Set(data.categories.filter((c) => c.test === test && c.suite === suite && c.dimension === d).map((c) => c.category))].sort().join("|")
+  const dims = DIMENSIONS.filter((d, i, all) => all.findIndex((x) => dimSignature(x.id) === dimSignature(d.id)) === i)
+  const activeDim = dims.some((d) => d.id === dim) ? dim : dims[0].id
+  const cats = data.categories.filter((c) => c.test === test && c.suite === suite && c.dimension === activeDim)
   const groups = [...new Set(cats.map((c) => c.category))]
 
   const progression = data.progression.filter((p) => p.suite === suite)
 
   return (
     <div>
-      <div className="z-40 border-b border-[var(--tg-line)] bg-[var(--tg-bg)] px-4 py-3 md:sticky md:top-14 md:px-8">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-end gap-x-10 gap-y-3">
-          <Segmented label="Execution" value={test} onChange={setTest} options={testOptions} />
-          <Segmented label="Suite" value={suite} onChange={setSuite} options={SUITES} />
-          <p className="m-0 max-w-[240px] text-[11px] leading-[1.5] text-[var(--tg-fg-faint)]">Your choice applies to the charts and tables below.</p>
-        </div>
-      </div>
-
       <Section id="compare">
         <SectionHeading
           eyebrow="Performance across all tests"
-          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2, with custom tools enabled for the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
+          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2 with custom tools enabled for the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
         >
           Fulfilment, verification, latency
         </SectionHeading>
+        <Panel>
+          <h3 className="m-0 mb-4 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">Choose a run to explore</h3>
+          <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+            <Segmented label="Benchmarks" value={test} onChange={setTest} options={testOptions} />
+            <Segmented label="Suite" value={suite} onChange={setSuite} options={SUITES} />
+          </div>
+          <p className="m-0 mt-4 text-[12px] leading-[1.5] text-[var(--tg-fg-faint)]">Your choice applies to every chart and table below.</p>
+        </Panel>
         <div className="mt-8">
           <Segmented label="Measure" value={metric} onChange={(v) => setMetric(v as typeof metric)} options={[...METRICS]} />
         </div>
@@ -574,7 +585,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
           <h3 className="m-0 mb-5 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">All four executions · {SUITES.find((s) => s.id === suite)?.label}</h3>
           <ExecutionsChart data={data} suite={suite} metric={metric} metricLabel={METRICS.find((m) => m.id === metric)?.label ?? ""} />
         </Panel>
-        <Note>Test 2 had custom tools enabled for the comparison models; Tests 1, 3 and the rerun were standalone. The lines join executions for readability; each point is a separate run.</Note>
+        <Note>Test 2 with custom tools enabled gave the comparison models external tools; the other three executions were standalone. The lines join executions for readability; each point is a separate run.</Note>
         <h3 className="m-0 mt-12 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
           Selected execution · {data.tests[test]} · {MODES[test]}
         </h3>
@@ -623,20 +634,22 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
         <SectionHeading eyebrow="Improvement over successive revisions">Telegraph across successive executions</SectionHeading>
         <ProgressionPanel progression={progression} tests={data.tests} suite={suite} />
         <Note>
-          All 46 commercial assessment requirements were unchanged between the last two runs; 145 standard assessment requirements changed. The latest revision has not been tested against comparators with custom tools enabled. Use the assessment-requirement groups for like-for-like comparison.
+          Between the last two runs, all 46 commercial assessment requirements were unchanged and 145 standard ones changed. The latest revision has not been tested against comparators with custom tools, so use the assessment-requirement groups for like-for-like comparison.
         </Note>
       </Section>
 
       {improvement}
 
       <Section id="industry">
-        <SectionHeading eyebrow="Commercial outcomes and industries">Results by {DIMENSIONS.find((d) => d.id === dim)?.label.toLowerCase()}</SectionHeading>
-        <div className="mt-8 flex flex-wrap items-end gap-4">
-          <Segmented label="Breakdown" value={dim} onChange={setDim} options={DIMENSIONS} />
-        </div>
+        <SectionHeading eyebrow="Commercial outcomes and industries">Results by {DIMENSIONS.find((d) => d.id === activeDim)?.label.toLowerCase()}</SectionHeading>
+        {dims.length > 1 ? (
+          <div className="mt-8 flex flex-wrap items-end gap-4">
+            <Segmented label="Breakdown" value={activeDim} onChange={setDim} options={dims} />
+          </div>
+        ) : null}
         <Panel>
           <CategoryMatrix
-            caption={`${data.tests[test]} ${suite} results by ${dim}`}
+            caption={`${data.tests[test]} ${suite} results by ${activeDim}`}
             groups={groups}
             cats={cats}
             name={name}
@@ -672,7 +685,7 @@ function Missions({
   return (
     <Section id="missions">
       <SectionHeading eyebrow="Commercial workflows">
-        All {missions.length} commercial missions · {testLabel}
+        All {missions.length} commercial missions
       </SectionHeading>
       <Panel>
         <table className="w-full table-fixed border-collapse text-[12px]">
@@ -794,7 +807,7 @@ function Pager({
   onPage: (p: number) => void
 }) {
   const btn =
-    "min-w-[32px] rounded-sm border px-2.5 py-1.5 text-[12px] tabular-nums transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+    "min-h-[44px] min-w-[44px] rounded-sm border px-2.5 py-1.5 text-[12px] tabular-nums md:min-h-0 md:min-w-[32px] transition-colors disabled:cursor-not-allowed disabled:opacity-40"
   const idle = "border-[var(--tg-line)] text-[var(--tg-fg)] enabled:hover:bg-[var(--tg-surface-hi)]"
   const start = page * perPage
   // Long lists show the first page, last page and a window around the current one
@@ -872,19 +885,22 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
     const col = Object.fromEntries(data.columns.map((c, i) => [c, i]))
     const by = new Map<string, Record<string, string | number | null>[]>()
     for (const row of data.rows) {
-      if (row[col.test] !== test || row[col.suite] !== suite) continue
+      if (row[col.test] !== test) continue
       const rec = Object.fromEntries(data.columns.map((c, i) => [c, row[i]]))
       const id = String(rec.case_id)
       by.set(id, [...(by.get(id) ?? []), rec])
     }
     return [...by.entries()]
-  }, [data, test, suite])
+  }, [data, test])
 
   const shown = cases.filter(([id, rs]) => {
     const tg = rs.find((r) => r.system === "TELEGRAPH")
     const others = rs.filter((r) => r.system !== "TELEGRAPH")
     const text = `${id} ${tg?.capability ?? ""} ${tg?.domain ?? rs[0].domain}`.toLowerCase()
-    if (!text.includes(q.toLowerCase())) return false
+    // A search looks across both suites; without one, only the selected suite is listed
+    const needle = q.trim().toLowerCase()
+    if (!needle && rs[0].suite !== suite) return false
+    if (!text.includes(needle)) return false
     if (filter === "win") return !!tg?.success && others.some((r) => !r.success)
     if (filter === "loss") return !tg?.success && others.some((r) => r.success)
     if (filter === "none") return rs.every((r) => !r.success)
@@ -899,12 +915,12 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
 
   return (
     <Section id="requests">
-      <SectionHeading eyebrow="Explore every request" lede={`${testLabel} · ${suite === "standard" ? "Standard" : "Commercial"} suite. Change the execution or suite in the bar above.`}>
+      <SectionHeading eyebrow="Explore every request" lede={`${testLabel} · ${suite === "standard" ? "Standard" : "Commercial"} suite. Change the benchmark or suite in the card above.`}>
         Case-level verdicts
       </SectionHeading>
       <div className="mt-8 flex flex-wrap items-end gap-4">
-        <label className="flex flex-col gap-1.5 text-[12px] text-[var(--tg-fg-dim)]">
-          Search case ID, capability or domain
+        <label className="flex w-full flex-col gap-1.5 text-[12px] text-[var(--tg-fg-dim)] sm:w-auto">
+          Search case ID, capability or domain (both suites)
           <input
             value={q}
             onChange={(e) => {
@@ -912,7 +928,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
               setPage(0)
             }}
             placeholder="e.g. KY02 or trade"
-            className="w-[260px] rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] px-3 py-2 text-[13px] text-[var(--tg-fg)] outline-none placeholder:text-[var(--tg-fg-faint)] focus-visible:border-[var(--tg-line-strong)]"
+            className="min-h-[44px] w-full rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] px-3 py-2 text-[16px] text-[var(--tg-fg)] sm:w-[260px] md:min-h-0 md:text-[13px] outline-none placeholder:text-[var(--tg-fg-faint)] focus-visible:border-[var(--tg-line-strong)]"
           />
         </label>
         <Segmented
@@ -940,7 +956,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
             <table className="w-full table-fixed border-collapse text-[12px]">
               <caption className="sr-only">{`Case verdicts, ${shown.length} cases, page ${current + 1} of ${pages}`}</caption>
               <colgroup>
-                <col className="w-[11%] min-w-[84px]" />
+                <col className="w-[120px] md:w-[11%] md:min-w-[84px]" />
                 <col className="w-[17%] min-w-[110px]" />
                 {SYSTEM_ORDER.map((s) => (
                   <col key={s} />
@@ -972,7 +988,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
                         type="button"
                         aria-pressed={id === open}
                         onClick={() => setOpen(id === open ? null : id)}
-                        className="break-all text-left underline underline-offset-2 hover:text-[var(--tg-fg-dim)]"
+                        className="inline-flex min-h-[44px] items-center whitespace-nowrap text-left underline underline-offset-2 hover:text-[var(--tg-fg-dim)] md:min-h-0"
                       >
                         {id}
                       </button>

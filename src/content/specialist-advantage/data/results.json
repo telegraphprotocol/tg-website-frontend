@@ -1,9 +1,9 @@
 {
   "tests": {
-    "t1": "Test 1",
-    "t2": "Test 2",
     "t3": "Test 3",
-    "t3r": "Test 3 rerun"
+    "t3r": "Test 2",
+    "t2": "Test 2",
+    "t1": "Test 1"
   },
   "models": {
     "TELEGRAPH": "Telegraph",
