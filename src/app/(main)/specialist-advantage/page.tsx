@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Evidence } from "@/components/specialist-advantage/evidence"
+import { EVIDENCE_PATH, Evidence, ExploreEvidence } from "@/components/specialist-advantage/evidence"
 import { Explorer } from "@/components/specialist-advantage/explorer"
 import { Methodology } from "@/components/specialist-advantage/methodology"
 import { Economics, Meaning, Overview } from "@/components/specialist-advantage/narrative"
@@ -62,7 +62,13 @@ export default async function SpecialistAdvantagePage() {
             <p className="m-0 mt-6 max-w-[860px] text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]">
               Fulfilment and factual verification are separate measures. Tests 1, 3 and the rerun used standalone comparison models; Test 2 had custom tools enabled.
             </p>
-            <p className="m-0 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+            <p className="m-0 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
+              <a
+                className="inline-flex h-10 items-center rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85"
+                href={EVIDENCE_PATH}
+              >
+                Explore benchmark prompts and responses
+              </a>
               <a className="underline underline-offset-2" href="/specialist-advantage/files/The_Specialist_Advantage.pdf">
                 Report (PDF)
               </a>
@@ -79,6 +85,8 @@ export default async function SpecialistAdvantagePage() {
         <Overview />
 
         <Explorer data={data} improvement={<Economics />} />
+
+        <ExploreEvidence />
 
         <Meaning />
 

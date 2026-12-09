@@ -47,7 +47,7 @@ const VERDICT_LABELS: Record<string, string> = {
 const verdict = (v: string) => VERDICT_LABELS[v] ?? v.replaceAll("_", " ").toLowerCase()
 
 // Every option is visible at once, so nothing is hidden behind a menu
-function Segmented({
+export function Segmented({
   label,
   value,
   onChange,
@@ -840,7 +840,7 @@ function VerdictShape({ value }: { value: string }) {
   )
 }
 
-function VerdictMark({ value }: { value?: string }) {
+export function VerdictMark({ value }: { value?: string }) {
   const v = value || "NOT_RUN"
   return (
     <span className="flex items-start gap-2 leading-[1.4] text-[var(--tg-fg)]">
@@ -1003,9 +1003,14 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
               <h3 className="m-0 text-[14px] font-medium text-[var(--tg-fg)]">
                 {selected[0]} <span className="font-normal text-[var(--tg-fg-dim)]">· {selected[1][0].domain}</span>
               </h3>
-              <button type="button" onClick={() => setOpen(null)} className="text-[12px] text-[var(--tg-fg-dim)] underline underline-offset-2 hover:text-[var(--tg-fg)]">
-                Close
-              </button>
+              <span className="flex items-center gap-4 text-[12px]">
+                <a className="text-[var(--tg-fg)] underline underline-offset-2" href={`/specialist-advantage/benchmark-evidence?case=${encodeURIComponent(selected[0])}`}>
+                  Open the prompt and full responses
+                </a>
+                <button type="button" onClick={() => setOpen(null)} className="text-[var(--tg-fg-dim)] underline underline-offset-2 hover:text-[var(--tg-fg)]">
+                  Close
+                </button>
+              </span>
             </div>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-[12px]">
