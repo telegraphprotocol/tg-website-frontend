@@ -1020,7 +1020,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
                 {selected[0]} <span className="font-normal text-[var(--tg-fg-dim)]">· {selected[1][0].domain}</span>
               </h3>
               <span className="flex items-center gap-4 text-[12px]">
-                <a className="text-[var(--tg-fg)] underline underline-offset-2" href={`/specialist-advantage/benchmark-evidence?case=${encodeURIComponent(selected[0])}`}>
+                <a className="text-[var(--tg-fg)] underline underline-offset-2" href={`/specialist-advantage/benchmark-evidence?case=${encodeURIComponent(selected[0])}&test=${test}`}>
                   Open the prompt and full responses
                 </a>
                 <button type="button" onClick={() => setOpen(null)} className="text-[var(--tg-fg-dim)] underline underline-offset-2 hover:text-[var(--tg-fg)]">
@@ -1071,7 +1071,7 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
           <p className="m-0 text-[12px] text-[var(--tg-fg-dim)]">Select a case ID to see the exact recorded verdicts and requirement counts.</p>
         )}
       </div>
-      <Note>The case table shows all recorded verdicts and requirement counts. Original prompts, full answers and reference records are not all included in this numerical explorer.</Note>
+      <Note>The case table shows all recorded verdicts and requirement counts. Open a case to see its original prompt, the full delivered answers and the assessments in the benchmark evidence explorer.</Note>
     </Section>
   )
 }
