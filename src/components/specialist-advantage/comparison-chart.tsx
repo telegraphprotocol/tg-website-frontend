@@ -104,7 +104,7 @@ export function ComparisonChart({
             barSize={26}
             radius={[0, 3, 3, 0]}
             background={{ fill: "var(--tg-surface-hi)", radius: 3 }}
-            animationDuration={600}
+            isAnimationActive={false}
           >
             {rows.map((r) => (
               <Cell key={r.key} fill={r.key === "TELEGRAPH" ? "var(--tg-fg)" : "var(--tg-line-strong)"} />

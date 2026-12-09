@@ -25,7 +25,7 @@ function FileRow({ name, label, bytes }: { name: string; label: string; bytes: n
     <li>
       <a
         href={href(name)}
-        className="group flex items-center gap-3 rounded-sm px-2 py-2.5 text-[13px] text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)]"
+        className="group flex min-h-[44px] items-center gap-3 rounded-sm px-2 py-2.5 text-[13px] text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)]"
       >
         <Badge>{ext(name)}</Badge>
         <span className="min-w-0 flex-1 leading-[1.4]">{label}</span>
@@ -38,7 +38,7 @@ function FileRow({ name, label, bytes }: { name: string; label: string; bytes: n
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-4 md:p-5">
+    <div className="min-w-0 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-4 md:p-5">
       <h3 className="m-0 mb-2 px-2 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">{title}</h3>
       <ul className="m-0 list-none p-0">{children}</ul>
     </div>
@@ -77,11 +77,16 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
     <Section id="downloads">
       <SectionHeading eyebrow="Evidence access">Reports, data and method files</SectionHeading>
       <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-        The companion technical appendix contains every model comparison, category table, matched outcome and delivery measurement. The accompanying datasets and reproduction script allow readers to recalculate the reported benchmark statistics from 5,382 assessed answers. Independent review of the individual assessments also requires the original requests, delivered answers, assessment requirements and reference evidence. These materials are not all included in the current repository.
+        The technical appendix covers <strong className="font-semibold text-[var(--tg-fg)]">every model comparison and category table</strong>. The datasets and reproduction script let you <strong className="font-semibold text-[var(--tg-fg)]">recalculate the reported statistics</strong> from 5,382 assessed answers. Independent review of the individual assessments also needs the original requests, answers, assessment requirements and reference evidence, which are not all in the current repository.
       </p>
-      <p className="m-0 mt-4 text-[13px]">
-        <a className="underline underline-offset-2" href="https://github.com/telegraphprotocol/specialist-advantage" target="_blank" rel="noopener noreferrer">
-          Benchmark repository
+      <p className="m-0 mt-5">
+        <a
+          className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-line-strong)] px-5 text-[13px] font-medium text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)]"
+          href="https://github.com/telegraphprotocol/specialist-advantage"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Benchmark repository ↗
         </a>
       </p>
 
@@ -90,7 +95,7 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
           <a
             key={p.name}
             href={href(p.name)}
-            className="group flex flex-col justify-between gap-6 rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] p-5 no-underline transition-colors hover:bg-[var(--tg-surface-hi)] md:p-6"
+            className="group flex flex-col justify-between gap-6 rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] p-5 no-underline transition-colors hover:border-[var(--tg-fg)] hover:bg-[var(--tg-surface-hi)] md:p-6"
           >
             <span>
               <span className="block text-[16px] leading-[1.3] text-[var(--tg-fg)]">{p.title}</span>
@@ -125,14 +130,14 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
         </Group>
         <Group title="Figures">
           {FIGURES.map((fig) => (
-            <li key={fig} className="flex items-center gap-3 px-2 py-2.5 text-[13px] text-[var(--tg-fg)]">
-              <span className="min-w-0 flex-1 capitalize leading-[1.4]">{fig.replaceAll("_", " ")}</span>
+            <li key={fig} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-2 py-2.5 text-[13px] text-[var(--tg-fg)] sm:flex-nowrap">
+              <span className="w-full min-w-0 capitalize leading-[1.4] sm:w-auto sm:flex-1">{fig.replaceAll("_", " ")}</span>
               {(["svg", "png"] as const).map((e) => (
                 <a
                   key={e}
                   href={href(`${fig}.${e}`)}
                   aria-label={`${fig.replaceAll("_", " ")} (${e.toUpperCase()}, ${size(sizes[`${fig}.${e}`])})`}
-                  className="inline-flex h-6 w-[96px] shrink-0 items-center justify-between rounded-sm border border-[var(--tg-line-strong)] px-2 text-[10px] font-medium tracking-[0.08em] text-[var(--tg-fg-dim)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)] hover:text-[var(--tg-fg)]"
+                  className="inline-flex h-11 w-[96px] shrink-0 items-center justify-between md:h-6 rounded-sm border border-[var(--tg-line-strong)] px-2 text-[10px] font-medium tracking-[0.08em] text-[var(--tg-fg-dim)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)] hover:text-[var(--tg-fg)]"
                 >
                   {e.toUpperCase()}
                   <span className="font-normal tabular-nums text-[var(--tg-fg-faint)]">{size(sizes[`${fig}.${e}`])}</span>
@@ -143,8 +148,8 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
         </Group>
       </div>
 
-      <p className="m-0 mt-8 text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]">
-        Independent substantive review of the combined assessments is outstanding. Numerical reproducibility alone is not full independent assessment.
+      <p className="m-0 mt-8 rounded-sm border border-l-2 border-[var(--tg-line)] border-l-[var(--tg-fg)] bg-[var(--tg-surface)] px-5 py-4 text-[12px] leading-[1.7] text-[var(--tg-fg-dim)]">
+        <strong className="font-semibold text-[var(--tg-fg)]">Independent substantive review of the combined assessments is outstanding.</strong> Numerical reproducibility alone is not full independent assessment.
       </p>
     </Section>
   )

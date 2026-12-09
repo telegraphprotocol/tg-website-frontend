@@ -41,10 +41,11 @@ export function ExecutionsChart({
   const isTime = metric === "median_s" || metric === "p95_s"
   const cell = (t: string, s: string) => data.metrics.find((m) => m.test === t && m.suite === suite && m.system === s)
   const n = cell("t3r", "TELEGRAPH")?.n ?? 1
-  const modeOf = Object.fromEntries(tests.map((t) => [data.tests[t], MODES[t]]))
+  // Rows are keyed by test id, because two executions share the label "Test 2"
+  const modeOf = MODES
 
   const rows: Row[] = tests.map((t) => {
-    const r: Row = { test: data.tests[t] }
+    const r: Row = { test: t }
     for (const s of SYSTEM_ORDER) r[s] = cell(t, s)?.[metric] ?? null
     return r
   })
@@ -61,10 +62,14 @@ export function ExecutionsChart({
     return (
       <g>
         <text x={x} y={y + 14} textAnchor="middle" fontSize={12} fill="var(--tg-fg)">
-          {payload?.value}
+          {data.tests[payload?.value ?? ""]}
         </text>
-        <text x={x} y={y + 29} textAnchor="middle" fontSize={11} fill="var(--tg-fg-faint)">
+        {/* Shorter wording and a smaller size on narrow screens, so neighbouring labels don't collide */}
+        <text x={x} y={y + 29} textAnchor="middle" fontSize={11} fill="var(--tg-fg-faint)" className="hidden sm:block">
           {modeOf[payload?.value ?? ""]}
+        </text>
+        <text x={x} y={y + 29} textAnchor="middle" fontSize={10} fill="var(--tg-fg-faint)" className="sm:hidden">
+          {modeOf[payload?.value ?? ""]?.startsWith("Custom") ? "Tools on" : modeOf[payload?.value ?? ""]}
         </text>
       </g>
     )
@@ -74,7 +79,7 @@ export function ExecutionsChart({
     <div className={PALETTE}>
       <div role="img" aria-label={`${metricLabel} across all four executions, ${suite} suite. The values are in the table below.`} className="h-[340px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={rows} margin={{ left: 0, right: 24, top: 24, bottom: 8 }}>
+          <LineChart data={rows} margin={{ left: 0, right: 44, top: 24, bottom: 8 }}>
             <CartesianGrid vertical={false} stroke="var(--tg-line-soft)" />
             <XAxis dataKey="test" tick={Tick} height={44} stroke="var(--tg-line)" tickLine={false} />
             <YAxis
@@ -90,11 +95,11 @@ export function ExecutionsChart({
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null
                 const row = payload[0].payload as Row
-                const t = tests.find((k) => data.tests[k] === label)
+                const t = String(label)
                 return (
                   <div className="rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] px-3 py-2 text-[12px] text-[var(--tg-fg)] shadow-lg">
                     <div className="mb-1.5 font-medium">
-                      {label} <span className="font-normal text-[var(--tg-fg-faint)]">· {modeOf[String(label)]}</span>
+                      {data.tests[t]} <span className="font-normal text-[var(--tg-fg-faint)]">· {modeOf[t]}</span>
                     </div>
                     {present.map((s) => (
                       <div key={s} className="flex items-center justify-between gap-6 py-0.5">
@@ -123,7 +128,7 @@ export function ExecutionsChart({
                 connectNulls={false}
                 dot={{ r: 4, strokeWidth: 2, stroke: "var(--tg-surface)", fill: SERIES[s].color }}
                 activeDot={{ r: 6, strokeWidth: 2, stroke: "var(--tg-surface)", fill: SERIES[s].color }}
-                animationDuration={600}
+                isAnimationActive={false}
               >
                 {s === "TELEGRAPH" ? (
                   <LabelList dataKey={s} position="top" offset={10} fill="var(--tg-fg)" fontSize={12} formatter={(v: unknown) => (isTime ? `${oneDecimal(Number(v))} s` : String(v))} />

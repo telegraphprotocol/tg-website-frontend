@@ -15,7 +15,7 @@ const NAMES: Record<string, string> = {
   KIMI: "Kimi K2.5",
   GEMINI: "Gemini 2.5 Flash",
 }
-const TESTS: Record<string, string> = { t1: "Test 1", t2: "Test 2", t3: "Test 3", t3r: "Test 3 rerun" }
+const TESTS: Record<string, string> = { t3: "Test 3", t3r: "Test 2", t2: "Test 2", t1: "Test 1" }
 
 type CaseIndex = { case_id: string; suite: "standard" | "commercial"; category: string; request: string }
 type Metrics = Record<string, string | number | null | undefined>
@@ -183,7 +183,7 @@ export function BenchmarkEvidence() {
   const [error, setError] = useState<string | null>(null)
   const [q, setQ] = useState("")
   const [suite, setSuite] = useState("all")
-  const [test, setTest] = useState("t1")
+  const [test, setTest] = useState("t3")
   const [active, setActive] = useState<CaseDetail | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -273,7 +273,7 @@ export function BenchmarkEvidence() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search request, domain or case ID"
-          className="mt-1.5 w-full rounded-sm border border-[var(--tg-line)] bg-[var(--tg-bg)] px-3 py-2 text-[13px] text-[var(--tg-fg)] outline-none placeholder:text-[var(--tg-fg-faint)] focus-visible:border-[var(--tg-line-strong)]"
+          className="mt-1.5 min-h-[44px] w-full rounded-sm border border-[var(--tg-line)] bg-[var(--tg-bg)] px-3 py-2 text-[16px] text-[var(--tg-fg)] md:min-h-0 md:text-[13px] outline-none placeholder:text-[var(--tg-fg-faint)] focus-visible:border-[var(--tg-line-strong)]"
         />
         <div className="mt-4">
           <Segmented
@@ -290,7 +290,7 @@ export function BenchmarkEvidence() {
         <p className="m-0 mt-4 text-[12px] text-[var(--tg-fg-faint)]" aria-live="polite">
           {index ? `${rows.length} of ${index.length} requests` : "Loading…"}
         </p>
-        <div className="mt-2 grid max-h-[240px] grid-cols-[minmax(0,1fr)] gap-1.5 overflow-auto lg:max-h-none lg:min-h-0 lg:flex-1">{list}</div>
+        <div className="mt-2 grid max-h-[240px] grid-cols-[minmax(0,1fr)] content-start gap-1.5 overflow-auto lg:max-h-none lg:min-h-0 lg:flex-1">{list}</div>
         </div>
       </aside>
 

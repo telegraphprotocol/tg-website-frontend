@@ -14,11 +14,21 @@ const FACTS = [
 ]
 
 // Wording follows the consolidated editorial corrections (research limitations, section 6D)
-const LIMITATIONS = [
-  "The benchmark reuses the same 299 original requests across four executions. Observation dates, tool availability and some assessment requirements differ between executions.",
-  "All 46 commercial assessment requirements remained unchanged between the latest two runs. Of the 253 standard requests, 145 had revised assessment requirements. The remaining 108 provide a matched comparison under identical requirements.",
-  "Reference coverage is incomplete for some requests. Standard reference labels remain proposed, with 43 flagged for review and 108 lacking contemporaneous captures per run. Twelve actual submitted Telegraph request files are missing from Test 2 provenance.",
-  "The experiments measure end-to-end system performance. Separate experiments would be required to measure the individual contributions of provider selection, ranking and orchestration.",
+const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold text-[var(--tg-fg)]">{children}</strong>
+
+const LIMITATIONS: ReactNode[] = [
+  <>
+    The benchmark reuses the <B>same 299 original requests</B> across four executions. Observation dates, tool availability and some assessment requirements differ between executions.
+  </>,
+  <>
+    All 46 commercial assessment requirements remained unchanged between the latest two runs. Of the 253 standard requests, <B>145 had revised assessment requirements</B>. The remaining 108 provide a matched comparison under identical requirements.
+  </>,
+  <>
+    <B>Reference coverage is incomplete</B> for some requests. Standard reference labels remain proposed, with 43 flagged for review and 108 lacking contemporaneous captures per run. Twelve actual submitted Telegraph request files are missing from Test 2 provenance.
+  </>,
+  <>
+    The experiments measure <B>end-to-end system performance</B>. Separate experiments would be required to measure the individual contributions of provider selection, ranking and orchestration.
+  </>,
 ]
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -44,10 +54,10 @@ export function Methodology({ data }: { data: Results }) {
         <Block title="Benchmark scope">
           <div className={prose}>
             <p className="m-0">
-              The benchmark covers 253 standard intelligence requests and 46 commercial workflows derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
+              The benchmark covers <B>253 standard intelligence requests</B> and <B>46 commercial workflows</B> derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
             </p>
             <p className="m-0">
-              Tests 1, 3 and the rerun compare Telegraph with standalone language models. Test 2 has custom tools enabled for the competing models. Telegraph used its integrated specialist providers, with Claude Sonnet 5.5 as its recorded orchestration model.
+              The standalone executions (Test 3, Test 2 standalone and Test 1) compare Telegraph with standalone language models. Test 2 with custom tools enabled gives the competing models custom tools. Telegraph used its integrated specialist providers, with <B>Claude Sonnet 5.5</B> as its recorded orchestration model.
             </p>
           </div>
         </Block>
@@ -93,16 +103,16 @@ export function Methodology({ data }: { data: Results }) {
           <div className={`mt-5 border-t border-[var(--tg-line-soft)] pt-4 ${prose}`}>
             <p className="m-0">Standalone runs used the model inference APIs without external tools.</p>
             <p className="m-0">
-              Test 2 supplied Brave Search and HTTP fetching for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
+              Test 2 with custom tools enabled supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
             </p>
-            <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Tests 3 and 3 rerun.</p>
+            <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Test 3 and Test 2 standalone.</p>
           </div>
         </Block>
 
         <Block title="Assessment">
           <dl className="m-0 grid grid-cols-2 gap-4 md:grid-cols-4">
             {FACTS.map((f) => (
-              <div key={f.label} className="border-l border-[var(--tg-line-strong)] pl-4">
+              <div key={f.label} className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface-hi)] p-4">
                 <dd className="m-0 text-[22px] leading-[1.2] text-[var(--tg-fg)]">{f.value}</dd>
                 <dt className="mt-1 text-[12px] text-[var(--tg-fg-dim)]">{f.label}</dt>
               </div>
@@ -110,29 +120,33 @@ export function Methodology({ data }: { data: Results }) {
           </dl>
           <div className={`mt-5 border-t border-[var(--tg-line-soft)] pt-4 ${prose}`}>
             <p className="m-0 text-[var(--tg-fg)]">
-              Fulfilment measures whether the answer delivers the required intelligence to a usable standard. Verified fulfilment additionally requires all applicable factual requirements to be verified, with at least one factual requirement verified.
+              <B>Fulfilment</B> measures whether the answer delivers the required intelligence to a usable standard. <B>Verified fulfilment</B> additionally requires all applicable factual requirements to be verified, with at least one factual requirement verified.
             </p>
             <p className="m-0">
               Standard fulfilment is the <code className="rounded-sm bg-[var(--tg-surface-hi)] px-1.5 py-0.5 text-[12px] text-[var(--tg-fg)]">COMPLETE_USABLE</code> verdict. Commercial workflow fulfilment is{" "}
-              <code className="rounded-sm bg-[var(--tg-surface-hi)] px-1.5 py-0.5 text-[12px] text-[var(--tg-fg)]">FULLY_FULFILLED_ON_FACE</code>: all material deliverables judged usable from the answer, with no established material error. Fulfilled workflows were not all independently verified: in the latest run, 154 Telegraph standard answers and two commercial answers met the verified-fulfilment criterion.
+              <code className="rounded-sm bg-[var(--tg-surface-hi)] px-1.5 py-0.5 text-[12px] text-[var(--tg-fg)]">FULLY_FULFILLED_ON_FACE</code>: all material deliverables judged usable from the answer, with no established material error.
             </p>
             <p className="m-0">
-              The four executions use the same original requests. Claude Opus 5.5 assessed answers under rubric v1.0 using requirements established before grading, blinded answer identifiers, sealed grade records and subsequent unblinding. These classifications are produced by the grader. The rubric was originally scoped to Test 2 and applied to the combined series.
+              <B>Fulfilled workflows were not all independently verified:</B> in the latest run, 154 Telegraph standard answers and two commercial answers met the verified-fulfilment criterion.
             </p>
             <p className="m-0">
-              Numerical reconciliation matched 5,382 answer records to the historical execution archives and checked 13,176 seal entries. The intervals in the head-to-head results describe these paired cases, not all possible intelligence requests.
+              The four executions use the same original requests. <B>Claude Opus 5.5</B> assessed answers under <B>rubric v1.0</B> using requirements established before grading, blinded answer identifiers, sealed grade records and subsequent unblinding. These classifications are produced by the grader. The rubric was originally scoped to Test 2 and applied to the combined series.
+            </p>
+            <p className="m-0">
+              Numerical reconciliation matched <B>5,382 answer records</B> to the historical execution archives and checked <B>13,176 seal entries</B>. The intervals in the head-to-head results describe these paired cases, not all possible intelligence requests.
             </p>
           </div>
         </Block>
 
         <Block title="Research limitations">
-          <div className={prose}>
-            {LIMITATIONS.map((p) => (
-              <p key={p} className="m-0">
-                {p}
-              </p>
+          <ol className="m-0 flex list-none flex-col gap-4 p-0 text-[13px] leading-[1.8] text-[var(--tg-fg-dim)]">
+            {LIMITATIONS.map((p, i) => (
+              <li key={i} className="flex gap-4">
+                <span className="mt-[0.2em] shrink-0 text-[11px] tracking-[0.2em] text-[var(--tg-fg-faint)]">{String(i + 1).padStart(2, "0")}</span>
+                <span>{p}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </Block>
 
         <Block title="Reproduce the results">
@@ -148,7 +162,7 @@ export function Methodology({ data }: { data: Results }) {
               ["assessment.schema.json", "Assessment schema"],
             ].map(([f, label]) => (
               <li key={f}>
-                <a className="underline underline-offset-2" href={file(f)}>
+                <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href={file(f)}>
                   {label}
                 </a>
               </li>
