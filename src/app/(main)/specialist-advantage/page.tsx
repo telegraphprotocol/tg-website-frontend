@@ -241,25 +241,22 @@ export default function SpecialistAdvantageSynopsisPage() {
             <div className="mt-8 flex max-w-[860px] flex-col gap-5 text-[15px] leading-[1.8] text-[var(--tg-fg-dim)] md:mt-[clamp(14px,3vh,32px)] md:max-w-[min(940px,100%)] md:gap-[clamp(8px,1.8vh,20px)] md:text-[clamp(13px,min(1.15vw,1.95vh),17px)] md:leading-[1.7] lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-x-[clamp(32px,4vw,64px)] lg:text-[clamp(12px,min(1.1vw,1.75vh),17px)] lg:leading-[1.65]">
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
               <p className="m-0">
-                <B>Telegraph is an open intelligence marketplace where people and businesses can produce, sell and purchase specialist intelligence.</B> Providers are ranked on independently measured performance, compete on quality and reach customers worldwide. Consumers request the
-                intelligence they need through one integration, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
+                Telegraph is an <B>open intelligence marketplace</B> where people and businesses can produce, sell and purchase specialist intelligence. Providers are ranked on independently measured performance, compete on quality and reach customers worldwide. Consumers request the
+                intelligence they need through <B>one integration</B>, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
               </p>
               <p className="m-0">
-                <B>
-                  By selecting and combining the best-performing available specialists, Telegraph has built a Large Intelligence System (LIS) that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access fulfilled 82.9% of requests, compared with 27.4% for Claude Sonnet 5.5 running without
-                  external tools.
-                </B>{" "}
-                LIS outperformed all four standalone frontier models on overall intelligence fulfilment.
+                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS) that can grow in breadth, quality and complexity</B>. In our latest benchmark, LIS with marketplace access fulfilled <B>82.9% of requests</B>, compared with <B>27.4%</B> for Claude Sonnet 5.5 running without
+                external tools. LIS outperformed all four standalone frontier models on overall intelligence fulfilment.
               </p>
               </div>
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
               <p className="m-0">
-                LIS scales beyond any single model or engineering team. Providers develop and operate their own technology, evaluators improve how quality is measured, and Telegraph improves its deliberately lean core. All three can advance independently and
+                <B>LIS scales beyond any single model or engineering team.</B> Providers develop and operate their own technology, evaluators improve how quality is measured, and Telegraph improves its deliberately lean core. All three can advance independently and
                 simultaneously, allowing faster expansion with lower internal development requirements. Even advances in frontier AI can advance LIS, alongside progress across entire industries, without repeating the research, training and
                 computing investment behind them.
               </p>
               <p className="m-0">
-                As the marketplace grows, LIS becomes more capable. A more capable LIS can create greater consumer value and paid demand, encouraging further participation and development. People, businesses and countries can participate using their own technology and expertise, opening a path towards greater AI sovereignty. Future research will explore how LIS can further improve by learning from its past results and evaluations.
+                As the marketplace grows, LIS becomes more capable. A more capable LIS can create <B>greater consumer value and paid demand</B>, encouraging further participation and development. People, businesses and countries can participate using their own technology and expertise, opening a path towards greater AI sovereignty. Future research will explore how LIS can further improve by learning from its past results and evaluations.
               </p>
               </div>
             </div>
