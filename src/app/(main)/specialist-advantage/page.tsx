@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
-import { ArrowDownLine, Box, Eyebrow, Section, SectionHeading } from "@/components/landing/redesign/shared"
+import { ArrowDownLine, ArrowRightLine, Box, Eyebrow, Section, SectionHeading } from "@/components/landing/redesign/shared"
 import { ThemeScope } from "@/components/landing/redesign/theme-scope"
 import { OpenOnHash } from "./open-on-hash"
 
@@ -46,12 +46,12 @@ const toolBars = [
 ]
 
 const comparison = [
-  ["Quality", "Improve the model through research, training and testing.", "Automatically select and combine the best-performing available intelligence."],
-  ["Speed of development", "Overcome research barriers, experiment and train.", "Benefit from independently developed capabilities once integrated and evaluated."],
+  ["Quality", "Improve the model through research, training and testing.", "Improve how intelligence is selected, combined and verified, while benefiting from better-performing providers and evaluators."],
+  ["Speed of development", "Overcome research barriers, experiment and train.", "Improve intelligence delivery through software and orchestration updates without retraining underlying models, while incorporating independently developed capabilities."],
   ["Development cost", "Fund research, specialist teams and model development.", "Independent providers and evaluators undertake their own development."],
   ["Computing resources", "Build and operate infrastructure to train and run the model.", "Providers operate their own infrastructure; Telegraph maintains a lean core."],
   ["Expansion", "Develop new capabilities within the model.", "Independent participants introduce intelligence and evaluation across entire industries."],
-  ["Parallel development", "Research and engineering teams improve the model.", "Providers, evaluators and Telegraph improve independently and simultaneously."],
+  ["Parallel development", "Research and engineering teams improve the model.", "Providers, evaluators and Telegraph's orchestration system improve independently and simultaneously."],
 ]
 
 const runs = [
@@ -145,17 +145,18 @@ function DataTable({ label: aria, head, rows, minWidth }: { label: string; head:
   )
 }
 
-// Two-way connector between the cards: horizontal on desktop, vertical when the cards stack
-function DoubleArrow() {
-  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" } as const
+// Single arrow pointing at the Telegraph card, in the same quiet style as the connector below it:
+// horizontal on desktop, vertical when the cards stack
+function ArrowToTelegraph({ side }: { side: "left" | "right" }) {
+  const flip = side === "right" ? "rotate-180" : ""
   return (
-    <div aria-hidden className="flex items-center justify-center text-[var(--tg-fg-dim)]">
-      <svg viewBox="0 0 48 12" className="hidden h-3 w-12 md:block" {...stroke}>
-        <path d="M2 6h44M7 1 2 6l5 5M41 1l5 5-5 5" />
-      </svg>
-      <svg viewBox="0 0 12 28" className="h-7 w-3 md:hidden" {...stroke}>
-        <path d="M6 2v24M1 7l5-5 5 5M1 21l5 5 5-5" />
-      </svg>
+    <div aria-hidden className="flex items-center justify-center">
+      <div className="hidden w-8 md:block lg:w-10">
+        <ArrowRightLine className={flip} />
+      </div>
+      <div className="md:hidden">
+        <ArrowDownLine className={`h-6! ${flip}`} />
+      </div>
     </div>
   )
 }
@@ -433,13 +434,13 @@ export default function SpecialistAdvantageSynopsisPage() {
               <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Providers</h3>
               <p className={`${body} mt-2`}>Develop better intelligence and introduce new capabilities using their own technology, investment and infrastructure.</p>
             </Box>
-            <DoubleArrow />
+            <ArrowToTelegraph side="left" />
             <Box className="border-[var(--tg-line-strong)] bg-[var(--tg-surface-hi)]">
               <span className={`${label} block`}>Lean core</span>
               <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Telegraph</h3>
               <p className={`${body} mt-2`}>Improves how it finds, combines, checks and delivers that intelligence.</p>
             </Box>
-            <DoubleArrow />
+            <ArrowToTelegraph side="right" />
             <Box>
               <span className={`${label} block`}>Independent development</span>
               <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Evaluators</h3>
