@@ -506,12 +506,12 @@ export default function SpecialistAdvantageSynopsisPage() {
                     Custom tools enabled
                   </>,
                   <>
-                    Test 3
+                    Test 2 rerun
                     <Br />
                     Standalone
                   </>,
                   <>
-                    Test 3 rerun
+                    Test 3
                     <Br />
                     Standalone
                   </>,
@@ -525,7 +525,7 @@ export default function SpecialistAdvantageSynopsisPage() {
 
               <h3 className={`${label} mt-4`}>Standard and commercial results across all runs</h3>
               <p className={small}>Each cell shows standard / commercial requests fulfilled, out of 253 and 46 respectively.</p>
-              <DataTable label="Standard and commercial fulfilment by run" minWidth="min-w-[620px]" head={["System", "Test 1", "Test 2", "Test 3", "Rerun"]} rows={split} />
+              <DataTable label="Standard and commercial fulfilment by run" minWidth="min-w-[620px]" head={["System", "Test 1", "Test 2", "Test 2 rerun", "Test 3"]} rows={split} />
 
               <h3 className={`${label} mt-4`}>Latest standalone results: quality, charges and time</h3>
               <DataTable
@@ -563,8 +563,8 @@ export default function SpecialistAdvantageSynopsisPage() {
               />
               <p className={small}>*Telegraph: test-USDC payer charges only. Comparators: estimated USD gateway token charges plus applicable tool fees. These are different cost components.</p>
               <p className={small}>
-                Claude Opus 5.5 assessed the recorded answers using rubric v1.0. All 5,382 outcomes, including eight non-200 executions, are retained. Among the 108 standard cases whose assessment requirements did not change between the last two runs, 87 were fulfilled in Test 3 and
-                86 in the rerun. Some contemporaneous reference bodies and 12 actual Test 2 Telegraph request files are missing. Standard reference labels remain proposed: 43 cases are flagged for review and 108 lack contemporaneous reference captures per run. Verified success
+                Claude Opus 5.5 assessed the recorded answers using rubric v1.0. All 5,382 outcomes, including eight non-200 executions, are retained. Among the 108 standard cases whose assessment requirements did not change between the last two runs, 87 were fulfilled in Test 2 rerun
+                and 86 in Test 3. Some contemporaneous reference bodies and 12 actual Test 2 Telegraph request files are missing. Standard reference labels remain proposed: 43 cases are flagged for review and 108 lack contemporaneous reference captures per run. Verified success
                 requires full fulfilment, verification of all applicable facts and at least one verified fact. The scripts reproduce the recorded statistics; independent factual reassessment is a separate task.
               </p>
             </div>

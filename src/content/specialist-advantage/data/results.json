@@ -1,7 +1,7 @@
 {
   "tests": {
-    "t3": "Test 3",
-    "t3r": "Test 3 rerun",
+    "t3r": "Test 3",
+    "t3": "Test 2 rerun",
     "t2": "Test 2",
     "t1": "Test 1"
   },
