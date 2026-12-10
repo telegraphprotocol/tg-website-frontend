@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/landing/redesign/shared";
 import { Reveal } from "@/components/landing/fx/reveal";
 import { ThesisDiagram } from "./thesis-diagram";
 import { Toc } from "./toc";
+import { ShareLink } from "./share-link";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com";
@@ -15,6 +16,7 @@ const PUBLISHED = "2026-10-07";
 const PUBLISHED_LABEL = "October 7, 2026";
 const AUTHOR_URL = "https://x.com/1xahmedali";
 const URL = `${baseUrl}/why`;
+const X_POST_URL = "https://x.com/1xahmedali/status/2107702654864625759";
 
 const description =
   "There will soon be billions of AI models, tools and services. The hard part will not be accessing them. It will be knowing which one is actually best for what you need.";
@@ -230,8 +232,46 @@ export default function WhyPage() {
             <div className="mt-6 border-y border-[var(--tg-line)] py-4">
               <Byline />
             </div>
+            <div className="mt-3 flex items-center gap-2 text-[13px] text-[var(--tg-fg-dim)]">
+              <a
+                href={X_POST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:text-[var(--tg-fg)] hover:underline"
+              >
+                Originally published on X
+              </a>
+              <span className="text-[var(--tg-fg-faint)]">·</span>
+              <ShareLink url={URL} title={TITLE} />
+            </div>
           </Reveal>
         </header>
+
+        <aside className="mt-8 border-l-2 border-[var(--tg-line-strong)] pl-5">
+          <h2 className="m-0 text-[13px] font-medium uppercase tracking-[0.2em] text-[var(--tg-fg)]">
+            December 2026 update
+          </h2>
+          <p className="m-0 mt-2 text-pretty text-[15px] leading-[1.7] text-[var(--tg-fg-dim)]">
+            The ideas behind this article have since developed into what we call
+            a Large Intelligence System (LIS).
+          </p>
+          <p className="m-0 mt-2 text-[15px] leading-[1.7] text-[var(--tg-fg-dim)]">
+            Explore{" "}
+            <Link
+              href="/specialist-advantage"
+              className="text-[var(--tg-fg)] underline underline-offset-4"
+            >
+              The Specialist Advantage
+            </Link>{" "}
+            and our{" "}
+            <Link
+              href="/specialist-advantage/full-research"
+              className="text-[var(--tg-fg)] underline underline-offset-4"
+            >
+              comparative research
+            </Link>
+          </p>
+        </aside>
 
         <div className="mt-10 flex flex-col gap-5">
           {BODY.map((b, i) => {
