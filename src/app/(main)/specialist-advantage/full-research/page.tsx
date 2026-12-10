@@ -36,9 +36,9 @@ export default async function SpecialistAdvantagePage() {
   const [data, sizes] = await Promise.all([loadResults(), loadFileSizes()])
   const get = (test: string, suite: string) => data.metrics.find((m) => m.test === test && m.suite === suite && m.system === "TELEGRAPH")!
   const headline = [
-    { m: get("t2", "standard"), text: "of standard requests fulfilled", note: "Test 2, with custom tools enabled for the other models" },
-    { m: get("t3r", "standard"), text: "of standard requests fulfilled", note: "Latest standalone run" },
-    { m: get("t3r", "commercial"), text: "of commercial workflows fulfilled", note: "Latest standalone run" },
+    { m: get("t2", "standard"), text: "of standard requests fulfilled", note: "Tool-enabled comparison (Test 2)" },
+    { m: get("t3r", "standard"), text: "of standard requests fulfilled", note: "Standalone comparison (Test 3)" },
+    { m: get("t3r", "commercial"), text: "of commercial workflows fulfilled", note: "Standalone comparison (Test 3)" },
   ]
 
   return (
