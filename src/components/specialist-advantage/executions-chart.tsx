@@ -71,7 +71,7 @@ export function ExecutionsChart({
           {modeOf[payload?.value ?? ""]}
         </text>
         <text x={x} y={y + 29} textAnchor="middle" fontSize={10} fill="var(--tg-fg-faint)" className="sm:hidden">
-          {modeOf[payload?.value ?? ""]?.startsWith("Custom") ? "Tools on" : modeOf[payload?.value ?? ""]}
+          {modeOf[payload?.value ?? ""]?.startsWith("Tool") ? "Tools on" : modeOf[payload?.value ?? ""]}
         </text>
       </g>
     )

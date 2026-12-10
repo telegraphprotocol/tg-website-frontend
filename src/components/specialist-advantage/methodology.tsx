@@ -60,7 +60,7 @@ export function Methodology({ data }: { data: Results }) {
               The commercial workflows were created by translating the intelligence requirements of real applications built on Telegraph into individual prompts, and testing whether Telegraph could deliver that intelligence <B>without running the original applications</B>.
             </p>
             <p className="m-0">
-              The standalone executions (Test 3, Test 2 rerun and Test 1) compare Telegraph with standalone language models. Test 2 with custom tools enabled gives the competing models custom tools. Telegraph used its integrated specialist providers; both latest Telegraph runs used <B>Claude Sonnet 5.5</B> to coordinate the work.
+              The standalone comparisons (Test 3, Test 2 rerun and Test 1) compare Telegraph with language models run through their inference APIs. The tool-enabled comparison (Test 2) gives the competing models custom tools. Telegraph used its integrated specialist providers; both latest Telegraph runs used <B>Claude Sonnet 5.5</B> to coordinate the work.
             </p>
           </div>
         </Block>
@@ -104,9 +104,9 @@ export function Methodology({ data }: { data: Results }) {
             </tbody>
           </table>
           <div className={`mt-5 border-t border-[var(--tg-line-soft)] pt-4 ${prose}`}>
-            <p className="m-0">Standalone runs used the model inference APIs without external tools.</p>
+            <p className="m-0">Standalone comparisons used the model inference APIs without external tools.</p>
             <p className="m-0">
-              Test 2 with custom tools enabled supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
+              The tool-enabled comparison (Test 2) supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
             </p>
             <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Test 2 rerun and Test 3; it was not tested in Test 1 or Test 2.</p>
           </div>

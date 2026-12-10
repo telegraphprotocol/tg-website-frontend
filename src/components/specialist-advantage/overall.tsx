@@ -87,7 +87,7 @@ export function Overall({ data }: { data: Results }) {
       </div>
       {tgLatest && claudeLatest ? (
         <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-          In the latest standalone run, Telegraph fulfilled {pct(tgLatest.success, tgLatest.n)} of requests and Claude fulfilled {pct(claudeLatest.success, claudeLatest.n)}: approximately three times as many requests.
+          In the latest standalone comparison, Telegraph fulfilled {pct(tgLatest.success, tgLatest.n)} of requests and Claude fulfilled {pct(claudeLatest.success, claudeLatest.n)}: approximately three times as many requests.
         </p>
       ) : null}
     </Section>

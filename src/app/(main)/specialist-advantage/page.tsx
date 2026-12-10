@@ -37,6 +37,14 @@ const bars = [
   { name: "Gemini 2.5 Flash", count: "50/299", pct: "16.7%", width: "16.72240803%" },
 ]
 
+// Test 2, the tool-enabled comparison (5 December): combined fulfilment out of 299 requests
+const toolBars = [
+  { name: "Telegraph (LIS)", count: "244/299", pct: "81.6%", width: "81.60535117%", highlight: true },
+  { name: "Claude Sonnet 5.5", count: "241/299", pct: "80.6%", width: "80.60200669%" },
+  { name: "Kimi K2.5", count: "176/299", pct: "58.9%", width: "58.86287625%" },
+  { name: "Gemini 2.5 Flash", count: "128/299", pct: "42.8%", width: "42.80936455%" },
+]
+
 const comparison = [
   ["Quality", "Improve the model through research, training and testing.", "Automatically select and combine the best-performing available intelligence."],
   ["Speed of development", "Overcome research barriers, experiment and train.", "Benefit from independently developed capabilities once integrated and evaluated."],
@@ -133,6 +141,73 @@ function DataTable({ label: aria, head, rows, minWidth }: { label: string; head:
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+// Two-way connector between the cards: horizontal on desktop, vertical when the cards stack
+function DoubleArrow() {
+  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" } as const
+  return (
+    <div aria-hidden className="flex items-center justify-center text-[var(--tg-fg-dim)]">
+      <svg viewBox="0 0 48 12" className="hidden h-3 w-12 md:block" {...stroke}>
+        <path d="M2 6h44M7 1 2 6l5 5M41 1l5 5-5 5" />
+      </svg>
+      <svg viewBox="0 0 12 28" className="h-7 w-3 md:hidden" {...stroke}>
+        <path d="M6 2v24M1 7l5-5 5 5M1 21l5 5 5-5" />
+      </svg>
+    </div>
+  )
+}
+
+type Bar = { name: string; count: string; pct: string; width: string; highlight?: boolean }
+
+function ComparisonPanel({
+  title,
+  note,
+  bars: rows,
+  standard,
+  commercial,
+  footnote,
+}: {
+  title: string
+  note: string
+  bars: Bar[]
+  standard: [string, string]
+  commercial: [string, string]
+  footnote?: string
+}) {
+  return (
+    <div className="min-w-0">
+      <h3 className={label}>{title}</h3>
+      <p className={`${small} mt-2`}>{note}</p>
+      <div aria-label={`${title}: percentage and count of fulfilled requests by system`} className="mt-4 flex flex-col gap-3" role="group">
+        {rows.map((b) => (
+          <div key={b.name} className={b.highlight ? "rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface-strong)] px-3 py-3" : "px-3"}>
+            <div className={`flex items-baseline justify-between gap-2 text-[13px] ${b.highlight ? "font-semibold text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}`}>
+              <span>{b.name}</span>
+              <span className="whitespace-nowrap tabular-nums">
+                <span className="mr-2 text-[12px] font-normal text-[var(--tg-fg-dim)]">{b.count}</span>
+                <strong className={`${b.highlight ? "text-[20px]" : "text-[15px] font-medium text-[var(--tg-fg)]"}`}>{b.pct}</strong>
+              </span>
+            </div>
+            <div aria-hidden="true" className="mt-2 h-[6px] rounded-full bg-[var(--tg-line)]">
+              <div className={`h-full rounded-full ${b.highlight ? "bg-[var(--tg-fg)]" : "bg-[var(--tg-fg-faint)]"}`} style={{ width: b.width }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--tg-line-soft)] pt-4">
+        <div>
+          <strong className="block text-[28px] font-normal leading-[1.1]">{standard[0]}</strong>
+          <p className={`${small} mt-1`}>{standard[1]}</p>
+        </div>
+        <div>
+          <strong className="block text-[28px] font-normal leading-[1.1]">{commercial[0]}</strong>
+          <p className={`${small} mt-1`}>{commercial[1]}</p>
+        </div>
+      </div>
+      {footnote ? <p className={`${small} mt-3`}>{footnote}</p> : null}
     </div>
   )
 }
@@ -349,24 +424,26 @@ export default function SpecialistAdvantageSynopsisPage() {
 
         <Expandable id="small-team" n="05" title="How a small team built a large system">
           <div className="mt-8 flex max-w-[900px] flex-col gap-3">
-            <p className={body}>Telegraph was deliberately designed to minimise the engineering, computing and operational resources needed to develop and run its core system.</p>
+            <p className={body}>Telegraph was designed to scale intelligence efficiently through independent participation, competition and evaluation, without having to develop and operate every underlying capability itself.</p>
             <p className={body}>Three independent sources contribute to the development of LIS:</p>
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-3">
             <Box>
               <span className={`${label} block`}>Independent development</span>
               <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Providers</h3>
               <p className={`${body} mt-2`}>Develop better intelligence and introduce new capabilities using their own technology, investment and infrastructure.</p>
             </Box>
-            <Box>
-              <span className={`${label} block`}>Independent development</span>
-              <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Evaluators</h3>
-              <p className={`${body} mt-2`}>Develop better ways to measure intelligence quality and identify the strongest providers for each task.</p>
-            </Box>
+            <DoubleArrow />
             <Box className="border-[var(--tg-line-strong)] bg-[var(--tg-surface-hi)]">
               <span className={`${label} block`}>Lean core</span>
               <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Telegraph</h3>
               <p className={`${body} mt-2`}>Improves how it finds, combines, checks and delivers that intelligence.</p>
+            </Box>
+            <DoubleArrow />
+            <Box>
+              <span className={`${label} block`}>Independent development</span>
+              <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Evaluators</h3>
+              <p className={`${body} mt-2`}>Develop better ways to measure intelligence quality and identify the strongest providers for each task.</p>
             </Box>
           </div>
           <div className="hidden md:block">
@@ -379,6 +456,7 @@ export default function SpecialistAdvantageSynopsisPage() {
           <div className="mt-8 flex max-w-[900px] flex-col gap-4">
             <p className={body}>Telegraph does not need to fund the research, develop the technology or operate the infrastructure behind every capability it acquires. Independent participants can also develop the methods used to evaluate those capabilities.</p>
             <p className={body}>As more people participate, the development contributing to LIS can extend far beyond the resources of Telegraph&apos;s own engineering team. This creates the potential for much faster expansion and lower internal development costs.</p>
+            <p className={body}>The efficiency of our architecture is a fundamental and permanent advantage, irrespective of the size of our team or the resources available to us.</p>
           </div>
         </Expandable>
 
@@ -420,42 +498,33 @@ export default function SpecialistAdvantageSynopsisPage() {
             without running the applications? The tests covered fields with relevant specialist intelligence available.
           </p>
 
-          <div className="mt-10 grid gap-10 md:grid-cols-[1.04fr_.96fr] md:gap-12">
-            <div className="min-w-0">
-              <h3 className={label}>Latest standalone comparison</h3>
-              <p className={`${small} mt-2`}>Requests fulfilled · 9 December · LIS had marketplace access; comparator models had no external tools.</p>
-              <div aria-label="Percentage and count of fulfilled requests by system" className="mt-4 flex flex-col gap-3" role="group">
-                {bars.map((b) => (
-                  <div key={b.name} className={b.highlight ? "rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface-strong)] px-3 py-3" : "px-3"}>
-                    <div className={`flex items-baseline justify-between gap-2 text-[13px] ${b.highlight ? "font-semibold text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}`}>
-                      <span>{b.name}</span>
-                      <span className="whitespace-nowrap tabular-nums">
-                        <span className="mr-2 text-[12px] font-normal text-[var(--tg-fg-dim)]">{b.count}</span>
-                        <strong className={`${b.highlight ? "text-[20px]" : "text-[15px] font-medium text-[var(--tg-fg)]"}`}>{b.pct}</strong>
-                      </span>
-                    </div>
-                    <div aria-hidden="true" className="mt-2 h-[6px] rounded-full bg-[var(--tg-line)]">
-                      <div className={`h-full rounded-full ${b.highlight ? "bg-[var(--tg-fg)]" : "bg-[var(--tg-fg-faint)]"}`} style={{ width: b.width }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--tg-line-soft)] pt-4">
-                <div>
-                  <strong className="block text-[28px] font-normal leading-[1.1]">88.9%</strong>
-                  <p className={`${small} mt-1`}>Standard · 225/253</p>
-                </div>
-                <div>
-                  <strong className="block text-[28px] font-normal leading-[1.1]">50%</strong>
-                  <p className={`${small} mt-1`}>Commercial · 23/46</p>
-                </div>
-              </div>
-            </div>
+          <p className={`${small} mt-6 max-w-[960px]`}>
+            Both comparisons measure Telegraph&apos;s LIS, which kept its marketplace access throughout, against established language models. In the standalone comparison the models ran without external tools. In the tool-enabled comparison Claude and Kimi had custom search and
+            retrieval tools, and Gemini used native search and URL context.
+          </p>
 
-            <div className="min-w-0">
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
+            <ComparisonPanel
+              title="Standalone comparison"
+              note="Test 3 · Requests fulfilled · 9 December"
+              bars={bars}
+              standard={["88.9%", "Standard · 225/253"]}
+              commercial={["50%", "Commercial · 23/46"]}
+            />
+            <ComparisonPanel
+              title="Tool-enabled comparison"
+              note="Test 2 · Requests fulfilled · 5 December"
+              bars={toolBars}
+              standard={["89.7%", "Standard · 227/253"]}
+              commercial={["37.0%", "Commercial · 17/46"]}
+              footnote="Claude Sonnet 5.5 led the commercial workflows in this comparison: 63.0% · 29/46. GPT 6.1 Terra was not tested."
+            />
+          </div>
+
+          <div className="mt-12 min-w-0">
               <h3 className={label}>Commercial results one day apart</h3>
-              <p className={`${small} mt-2`}>8–9 December · Same coordinating model and commercial criteria</p>
-              <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)]">
+              <p className={`${small} mt-2`}>8–9 December · Standalone comparison · Same coordinating model and commercial criteria</p>
+              <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-4">
                 {[
                   ["+64.3%", "Workflows fulfilled", "14 → 23 of 46", true],
                   ["−25.1%", "Recorded payer charges", "3.39 → 2.54 test USDC", true],
@@ -470,10 +539,9 @@ export default function SpecialistAdvantageSynopsisPage() {
                 ))}
               </div>
               <p className={`${small} mt-3`}>Recorded test payments exclude Telegraph’s own AI and infrastructure costs. The dates show when the tests ran, not how long development took.</p>
-            </div>
           </div>
 
-          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard tests in all four runs. In Test 2, when other models had additional tools, Claude fulfilled more commercial workflows (29/46 against Telegraph’s 17/46).</p>
+          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard tests in all four runs. In the tool-enabled comparison (Test 2), Claude fulfilled more commercial workflows (29/46 against Telegraph’s 17/46).</p>
           <p className={`${small} mt-3 max-w-[960px]`}>
             Fulfilment measures whether the requested intelligence was delivered; factual accuracy was assessed separately. Under the stricter factual criteria, Telegraph recorded 154/253 standard and 2/46 commercial successes in the latest run; GPT recorded 5/46 verified commercial
             successes. Some reference material is missing, and the criteria for 145 standard requests changed between the last two runs.
@@ -503,7 +571,7 @@ export default function SpecialistAdvantageSynopsisPage() {
                   <>
                     Test 2
                     <Br />
-                    Custom tools enabled
+                    Tool-enabled
                   </>,
                   <>
                     Test 2 rerun
@@ -519,17 +587,17 @@ export default function SpecialistAdvantageSynopsisPage() {
                 rows={runs}
               />
               <p className={small}>
-                Combined fulfilment uses the respective standard and commercial assessment criteria for all 299 assigned requests. — means not tested. The selected workload spans five standard intelligence domains and ten commercial domains with relevant specialist supply. Test 2
-                provided Claude and Kimi custom search and retrieval tools; Gemini used native search and URL context. Both latest Telegraph runs used Claude Sonnet 5.5 to coordinate the work. Total comparative operating and development costs were not measured.
+                Combined fulfilment uses the respective standard and commercial assessment criteria for all 299 assigned requests. — means not tested. The selected workload spans five standard intelligence domains and ten commercial domains with relevant specialist supply. Test 2,
+                the tool-enabled comparison, provided Claude and Kimi custom search and retrieval tools; Gemini used native search and URL context. Both latest Telegraph runs used Claude Sonnet 5.5 to coordinate the work. Total comparative operating and development costs were not measured.
               </p>
 
               <h3 className={`${label} mt-4`}>Standard and commercial results across all runs</h3>
               <p className={small}>Each cell shows standard / commercial requests fulfilled, out of 253 and 46 respectively.</p>
               <DataTable label="Standard and commercial fulfilment by run" minWidth="min-w-[620px]" head={["System", "Test 1", "Test 2", "Test 2 rerun", "Test 3"]} rows={split} />
 
-              <h3 className={`${label} mt-4`}>Latest standalone results: quality, charges and time</h3>
+              <h3 className={`${label} mt-4`}>Latest standalone comparison: quality, charges and time</h3>
               <DataTable
-                label="Latest standalone detailed results"
+                label="Latest standalone comparison, detailed results"
                 minWidth="min-w-[620px]"
                 head={[
                   "System",
