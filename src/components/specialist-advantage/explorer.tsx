@@ -526,7 +526,7 @@ function Panel({ children }: { children: ReactNode }) {
 type CaseData = { columns: string[]; rows: (string | number | null)[][] }
 
 export function Explorer({ data, improvement }: { data: Results; improvement?: ReactNode }) {
-  const [test, setTest] = useState("t3")
+  const [test, setTest] = useState("t3r")
   const [suite, setSuite] = useState("standard")
   const [metric, setMetric] = useState<(typeof METRICS)[number]["id"]>("success")
   const [dim, setDim] = useState("domain")

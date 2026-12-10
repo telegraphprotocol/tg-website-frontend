@@ -15,7 +15,7 @@ const NAMES: Record<string, string> = {
   KIMI: "Kimi K2.5",
   GEMINI: "Gemini 2.5 Flash",
 }
-const TESTS: Record<string, string> = { t3: "Test 3", t3r: "Test 2", t2: "Test 2", t1: "Test 1" }
+const TESTS: Record<string, string> = { t3r: "Test 3", t3: "Test 2 rerun", t2: "Test 2", t1: "Test 1" }
 
 type CaseIndex = { case_id: string; suite: "standard" | "commercial"; category: string; request: string }
 type Metrics = Record<string, string | number | null | undefined>
@@ -183,7 +183,7 @@ export function BenchmarkEvidence() {
   const [error, setError] = useState<string | null>(null)
   const [q, setQ] = useState("")
   const [suite, setSuite] = useState("all")
-  const [test, setTest] = useState("t3")
+  const [test, setTest] = useState("t3r")
   const [active, setActive] = useState<CaseDetail | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
