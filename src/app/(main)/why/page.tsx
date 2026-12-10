@@ -252,7 +252,7 @@ export default function WhyPage() {
             December 2026 update
           </h2>
           <p className="m-0 mt-2 text-pretty text-[15px] leading-[1.7] text-[var(--tg-fg-dim)]">
-            The ideas behind this article have since developed into what we call
+            The ideas behind this article form the foundation of what we now call
             a Large Intelligence System (LIS).
           </p>
           <p className="m-0 mt-2 text-[15px] leading-[1.7] text-[var(--tg-fg-dim)]">

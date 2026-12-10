@@ -394,7 +394,7 @@ export default function SpecialistAdvantageSynopsisPage() {
             </Box>
           </div>
           <p className={`${body} mt-6 text-[var(--tg-fg)]`}>Every new capability adds to what LIS can do and what becomes possible when it is combined with the intelligence already available.</p>
-          <p className={`${lead} mt-4`}>As the marketplace grows, LIS can become more capable, creating greater consumer value, paid demand and economic opportunities that encourage further participation and development.</p>
+          <p className={`${lead} mt-4`}>As the marketplace grows, LIS can become more capable, creating greater consumer value and paid demand. This encourages further participation and technological development, laying the foundations for an economically sustainable cycle of continuously improving intelligence.</p>
         </Expandable>
 
         <Expandable id="comparison" n="04" title="Two ways to build intelligence: LLM and LIS">
