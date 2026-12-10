@@ -18,7 +18,7 @@ import { ComparisonChart, SystemMark } from "./comparison-chart"
 import { ExecutionsChart } from "./executions-chart"
 import { Overall } from "./overall"
 import type { Mission, Results } from "@/lib/specialist-advantage"
-import { MODES, SYSTEM_ORDER, oneDecimal } from "@/lib/specialist-advantage-shared"
+import { MODES, SYSTEM_ORDER, oneDecimal, pct } from "@/lib/specialist-advantage-shared"
 
 const SUITES = [
   { id: "standard", label: "Standard (253)" },
@@ -96,9 +96,9 @@ const attainmentGroups: MatrixGroup[] = [
     {
       title: "Cases",
       items: [
-        { label: "Fulfilment", value: (r) => `${r.success}/${r.n}` },
-        { label: "Complete delivery", value: (r) => `${r.complete_delivery}/${r.n}` },
-        { label: "Verified fulfilment", value: (r) => `${r.verified_success}/${r.n}` },
+        { label: "Fulfilment", value: (r) => `${pct(r.success, r.n)} (${r.success})` },
+        { label: "Complete delivery", value: (r) => `${pct(r.complete_delivery, r.n)} (${r.complete_delivery})` },
+        { label: "Verified fulfilment", value: (r) => `${pct(r.verified_success, r.n)} (${r.verified_success})` },
       ],
     },
     {
@@ -128,7 +128,7 @@ const costGroups: MatrixGroup[] = [
   {
     title: "Recorded charges",
     items: [
-      { label: "Charge records", value: (r) => `${r.cost_records}/${r.n}` },
+      { label: "Charge records", value: (r) => `${pct(r.cost_records, r.n)} (${r.cost_records})` },
       { label: "Unit", value: unit },
       { label: "Recorded total", value: (r) => r.recorded_cost_total.toFixed(2) },
       { label: "Per fulfilled outcome", value: (r) => (r.recorded_cost_per_success === null ? "—" : r.recorded_cost_per_success.toFixed(4)) },
@@ -566,7 +566,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
       <Section id="compare">
         <SectionHeading
           eyebrow="Performance across all tests"
-          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2 with custom tools enabled for the other systems, Telegraph fulfilled 227 of 253 standard requests and Claude Sonnet 5.5 fulfilled 212. Claude led commercial workflows, 29 to 17."
+          lede="Telegraph led standard intelligence fulfilment in all four executions. In Test 2 with custom tools enabled for the other systems, Telegraph fulfilled 89.7% of standard requests and Claude Sonnet 5.5 fulfilled 83.8%. Claude led commercial workflows, 63.0% to 37.0%."
         >
           Fulfilment, verification, latency
         </SectionHeading>
@@ -1054,8 +1054,8 @@ function CaseExplorer({ test, testLabel, suite, name }: { test: string; testLabe
                         <td className="px-2 py-2.5">
                           <VerdictMark value={String(r.verdict)} />
                         </td>
-                        <td className="px-2 py-2.5 tabular-nums text-[var(--tg-fg)]">
-                          {r.usable_requirements}/{r.requirements}
+                        <td className="px-2 py-2.5 tabular-nums text-[var(--tg-fg)]" title={`${r.usable_requirements} of ${r.requirements} requirements usable`}>
+                          {Number(r.requirements) ? pct(Number(r.usable_requirements), Number(r.requirements)) : "—"}
                         </td>
                         <td className="px-2 py-2.5 text-[var(--tg-fg)]">{r.verified_success ? "yes" : "no"}</td>
                         <td className="px-2 py-2.5 tabular-nums text-[var(--tg-fg)]">

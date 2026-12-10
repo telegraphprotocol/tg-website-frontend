@@ -3,7 +3,7 @@
 import type { ReactElement } from "react"
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { SiClaude, SiGooglegemini, SiOpenai } from "react-icons/si"
-import { oneDecimal } from "@/lib/specialist-advantage-shared"
+import { oneDecimal, pct } from "@/lib/specialist-advantage-shared"
 
 export type ChartRow = { key: string; system: string; value: number; n: number }
 
@@ -93,7 +93,7 @@ export function ComparisonChart({
                 <div className="rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] px-3 py-2 text-[12px] text-[var(--tg-fg)] shadow-lg">
                   <div className="font-medium">{r.system}</div>
                   <div className="text-[var(--tg-fg-dim)]">
-                    {isTime ? `${oneDecimal(r.value)} s` : `${r.value}/${r.n} · ${((r.value / r.n) * 100).toFixed(1)}%`}
+                    {isTime ? `${oneDecimal(r.value)} s` : `${pct(r.value, r.n)} (${r.value} of ${r.n})`}
                   </div>
                 </div>
               )
@@ -116,7 +116,7 @@ export function ComparisonChart({
               fontSize={12}
               formatter={(v: unknown) => {
                 const row = rows.find((r) => r.value === v)
-                return isTime ? `${oneDecimal(Number(v))} s` : `${v}/${row?.n} · ${((Number(v) / (row?.n ?? 1)) * 100).toFixed(0)}%`
+                return isTime ? `${oneDecimal(Number(v))} s` : pct(Number(v), row?.n ?? 1)
               }}
             />
           </Bar>

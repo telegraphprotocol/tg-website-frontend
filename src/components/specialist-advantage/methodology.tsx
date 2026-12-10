@@ -57,10 +57,10 @@ export function Methodology({ data }: { data: Results }) {
               The benchmark covers <B>253 standard intelligence requests</B> and <B>46 commercial workflows</B> derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
             </p>
             <p className="m-0">
-              The commercial workflows were created by translating the intelligence requirements of actual hackathon applications into individual prompts, and testing whether Telegraph could deliver that intelligence <B>without running the original applications</B>.
+              The commercial workflows were created by translating the intelligence requirements of real applications built on Telegraph into individual prompts, and testing whether Telegraph could deliver that intelligence <B>without running the original applications</B>.
             </p>
             <p className="m-0">
-              The standalone executions (Test 3, Test 2 standalone and Test 1) compare Telegraph with standalone language models. Test 2 with custom tools enabled gives the competing models custom tools. Telegraph used its integrated specialist providers, with <B>Claude Sonnet 5.5</B> as its recorded orchestration model.
+              The standalone executions (Test 3, Test 3 rerun and Test 1) compare Telegraph with standalone language models. Test 2 with custom tools enabled gives the competing models custom tools. Telegraph used its integrated specialist providers; both latest Telegraph runs used <B>Claude Sonnet 5.5</B> to coordinate the work.
             </p>
           </div>
         </Block>
@@ -108,7 +108,7 @@ export function Methodology({ data }: { data: Results }) {
             <p className="m-0">
               Test 2 with custom tools enabled supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
             </p>
-            <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Test 3 and Test 2 standalone.</p>
+            <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Test 3 and Test 3 rerun; it was not tested in Test 1 or Test 2.</p>
           </div>
         </Block>
 
@@ -136,7 +136,7 @@ export function Methodology({ data }: { data: Results }) {
               The four executions use the same original requests. <B>Claude Opus 5.5</B> assessed answers under <B>rubric v1.0</B> using requirements established before grading, blinded answer identifiers, sealed grade records and subsequent unblinding. These classifications are produced by the grader. The rubric was originally scoped to Test 2 and applied to the combined series.
             </p>
             <p className="m-0">
-              Numerical reconciliation matched <B>5,382 answer records</B> to the historical execution archives and checked <B>13,176 seal entries</B>. The intervals in the head-to-head results describe these paired cases, not all possible intelligence requests.
+              Numerical reconciliation matched <B>5,382 response records</B> to the historical execution archives and checked <B>13,176 seal entries</B>. The intervals in the head-to-head results describe these paired cases, not all possible intelligence requests.
             </p>
           </div>
         </Block>
