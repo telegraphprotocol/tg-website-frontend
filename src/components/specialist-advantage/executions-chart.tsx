@@ -40,20 +40,22 @@ export function ExecutionsChart({
   const tests = Object.keys(data.tests)
   const isTime = metric === "median_s" || metric === "p95_s"
   const cell = (t: string, s: string) => data.metrics.find((m) => m.test === t && m.suite === suite && m.system === s)
-  const n = cell("t3r", "TELEGRAPH")?.n ?? 1
   // Rows are keyed by test id, because two executions share the label "Test 2"
   const modeOf = MODES
 
+  // Case counts are plotted and shown as a percentage of that suite's requests
   const rows: Row[] = tests.map((t) => {
     const r: Row = { test: t }
-    for (const s of SYSTEM_ORDER) r[s] = cell(t, s)?.[metric] ?? null
+    for (const s of SYSTEM_ORDER) {
+      const m = cell(t, s)
+      r[s] = m ? (isTime ? m[metric] : (100 * Number(m[metric])) / m.n) : null
+    }
     return r
   })
   const present = SYSTEM_ORDER.filter((s) => rows.some((r) => r[s] !== null))
-  const fmt = (v: number | null, t?: string, s?: string) => {
+  const fmt = (v: number | null) => {
     if (v === null) return "—"
-    if (isTime) return `${oneDecimal(v)} s`
-    return `${v}/${t && s ? (cell(t, s)?.n ?? n) : n}`
+    return isTime ? `${oneDecimal(v)} s` : `${oneDecimal(v)}%`
   }
 
   const Tick = ({ x: rx = 0, y: ry = 0, payload }: { x?: number | string; y?: number | string; payload?: { value: string } }): ReactElement => {
@@ -83,11 +85,11 @@ export function ExecutionsChart({
             <CartesianGrid vertical={false} stroke="var(--tg-line-soft)" />
             <XAxis dataKey="test" tick={Tick} height={44} stroke="var(--tg-line)" tickLine={false} />
             <YAxis
-              domain={[0, isTime ? "auto" : n]}
+              domain={[0, isTime ? "auto" : 100]}
               tick={{ fill: "var(--tg-fg-faint)", fontSize: 11 }}
               stroke="var(--tg-line)"
               tickLine={false}
-              tickFormatter={(v: number) => (isTime ? `${v} s` : String(v))}
+              tickFormatter={(v: number) => (isTime ? `${v} s` : `${v}%`)}
               width={44}
             />
             <Tooltip
@@ -109,7 +111,7 @@ export function ExecutionsChart({
                           </svg>
                           {data.models[s]}
                         </span>
-                        <span className="tabular-nums">{fmt(row[s] as number | null, t, s)}</span>
+                        <span className="tabular-nums">{fmt(row[s] as number | null)}</span>
                       </div>
                     ))}
                   </div>
@@ -131,7 +133,7 @@ export function ExecutionsChart({
                 isAnimationActive={false}
               >
                 {s === "TELEGRAPH" ? (
-                  <LabelList dataKey={s} position="top" offset={10} fill="var(--tg-fg)" fontSize={12} formatter={(v: unknown) => (isTime ? `${oneDecimal(Number(v))} s` : String(v))} />
+                  <LabelList dataKey={s} position="top" offset={10} fill="var(--tg-fg)" fontSize={12} formatter={(v: unknown) => fmt(Number(v))} />
                 ) : null}
               </Line>
             ))}
@@ -183,7 +185,7 @@ export function ExecutionsChart({
               </th>
               {tests.map((t) => (
                 <td key={t} className={`px-2 py-2.5 tabular-nums text-[var(--tg-fg)] ${s === "TELEGRAPH" ? "font-medium" : ""}`}>
-                  {fmt(cell(t, s)?.[metric] ?? null, t, s)}
+                  {fmt((rows.find((r) => r.test === t)?.[s] as number | null | undefined) ?? null)}
                 </td>
               ))}
             </tr>

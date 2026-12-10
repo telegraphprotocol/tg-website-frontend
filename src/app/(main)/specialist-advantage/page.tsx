@@ -1,15 +1,10 @@
 import type { Metadata } from "next"
-import { EVIDENCE_PATH, Evidence, ExploreEvidence } from "@/components/specialist-advantage/evidence"
-import { Explorer } from "@/components/specialist-advantage/explorer"
-import { Methodology } from "@/components/specialist-advantage/methodology"
-import { Economics, Meaning, Overview } from "@/components/specialist-advantage/narrative"
-import { Eyebrow } from "@/components/landing/redesign/shared"
+import type { ReactNode } from "react"
+import { ArrowDownLine, Box, Eyebrow, Section, SectionHeading } from "@/components/landing/redesign/shared"
 import { ThemeScope } from "@/components/landing/redesign/theme-scope"
-import { loadFileSizes, loadResults } from "@/lib/specialist-advantage"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com"
-const description =
-  "Telegraph is an open marketplace where you get specialist intelligence on demand, independently evaluated and ranked. Built by a small engineering team, it was tested against established language models across 299 intelligence requests, including 46 commercial workflows."
+const description = "Introducing Telegraph’s Large Intelligence System (LIS), built through an open intelligence marketplace, and the results of its comparative research."
 
 export const metadata: Metadata = {
   title: "The Specialist Advantage",
@@ -28,83 +23,498 @@ export const metadata: Metadata = {
     images: [`${baseUrl}/telegraph-social-card.jpg`],
   },
   alternates: { canonical: `${baseUrl}/specialist-advantage` },
-  robots: { index: false, follow: false },
 }
 
-export default async function SpecialistAdvantagePage() {
-  const [data, sizes] = await Promise.all([loadResults(), loadFileSizes()])
-  const get = (test: string, suite: string) => data.metrics.find((m) => m.test === test && m.suite === suite && m.system === "TELEGRAPH")!
-  const headline = [
-    { m: get("t2", "standard"), text: "Standard requests · custom tools" },
-    { m: get("t3r", "standard"), text: "Standard requests · standalone" },
-    { m: get("t3r", "commercial"), text: "Commercial workflows · latest run" },
-  ]
+const FULL_RESEARCH = "/specialist-advantage/full-research"
+const EVIDENCE_REPO = "https://github.com/telegraphprotocol/specialist-advantage"
 
+const bars = [
+  { name: "Telegraph (LIS)", count: "248/299", pct: "82.9%", width: "82.94314381%", highlight: true },
+  { name: "Claude Sonnet 5.5", count: "82/299", pct: "27.4%", width: "27.42474916%" },
+  { name: "GPT 6.1 Terra", count: "70/299", pct: "23.4%", width: "23.41137124%" },
+  { name: "Kimi K2.5", count: "58/299", pct: "19.4%", width: "19.39799331%" },
+  { name: "Gemini 2.5 Flash", count: "50/299", pct: "16.7%", width: "16.72240803%" },
+]
+
+const comparison = [
+  ["Quality", "Improve the model through research, training and testing.", "Automatically select and combine the best-performing available intelligence."],
+  ["Speed of development", "Overcome research barriers, experiment and train.", "Benefit from independently developed capabilities once integrated and evaluated."],
+  ["Development cost", "Fund research, specialist teams and model development.", "Independent providers and evaluators undertake their own development."],
+  ["Computing resources", "Build and operate infrastructure to train and run the model.", "Providers operate their own infrastructure; Telegraph maintains a lean core."],
+  ["Expansion", "Develop new capabilities within the model.", "Independent participants introduce intelligence and evaluation across entire industries."],
+  ["Parallel development", "Research and engineering teams improve the model.", "Providers, evaluators and Telegraph improve independently and simultaneously."],
+]
+
+const runs = [
+  ["Telegraph", "77.6%", "81.6%", "78.6%", "82.9%"],
+  ["Claude Sonnet 5.5", "28.4%", "80.6%", "27.8%", "27.4%"],
+  ["GPT 6.1 Terra", "—", "—", "23.1%", "23.4%"],
+  ["Kimi K2.5", "21.1%", "58.9%", "19.1%", "19.4%"],
+  ["Gemini 2.5 Flash", "14.7%", "42.8%", "14.7%", "16.7%"],
+]
+
+const split = [
+  ["Telegraph (LIS)", "216/253 / 16/46", "227/253 / 17/46", "221/253 / 14/46", "225/253 / 23/46"],
+  ["Claude Sonnet 5.5", "75/253 / 10/46", "212/253 / 29/46", "73/253 / 10/46", "72/253 / 10/46"],
+  ["GPT 6.1 Terra", "—", "—", "63/253 / 6/46", "61/253 / 9/46"],
+  ["Kimi K2.5", "59/253 / 4/46", "172/253 / 4/46", "54/253 / 3/46", "56/253 / 2/46"],
+  ["Gemini 2.5 Flash", "44/253 / 0/46", "127/253 / 1/46", "43/253 / 1/46", "47/253 / 3/46"],
+]
+
+const latest = [
+  ["Telegraph", "225/253", "23/46", "123.9s", "2.540", "154 / 2"],
+  ["Claude Sonnet 5.5", "72/253", "10/46", "25.4s", "1.707", "49 / 2"],
+  ["GPT 6.1 Terra", "61/253", "9/46", "12.4s", "0.415", "52 / 5"],
+  ["Kimi K2.5", "56/253", "2/46", "12.5s", "0.202", "40 / 0"],
+  ["Gemini 2.5 Flash", "47/253", "3/46", "17.0s", "0.338", "34 / 3"],
+]
+
+const body = "m-0 text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]"
+const small = "m-0 text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]"
+const label = "m-0 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]"
+const tight = "py-12! md:py-16!"
+
+function Br() {
+  return <br />
+}
+
+function DataTable({ label: aria, head, rows, minWidth }: { label: string; head: ReactNode[]; rows: string[][]; minWidth: string }) {
+  return (
+    <div aria-label={aria} className="mt-4 overflow-x-auto" role="region" tabIndex={0}>
+      <table className={`w-full border-collapse text-[12px] tabular-nums ${minWidth}`}>
+        <thead>
+          <tr>
+            {head.map((h, i) => (
+              <th key={i} scope="col" className={`border-b border-[var(--tg-line)] px-2 py-3 align-bottom text-[11px] font-normal text-[var(--tg-fg-faint)] ${i === 0 ? "text-left" : "text-right"}`}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, ...cells], i) => (
+            <tr key={name} className={i === 0 ? "bg-[var(--tg-surface-strong)] font-semibold text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}>
+              <th scope="row" className={`border-b border-[var(--tg-line-soft)] px-2 py-3 text-left font-medium ${i === 0 ? "" : "text-[var(--tg-fg)]"}`}>
+                {name}
+              </th>
+              {cells.map((c, j) => (
+                <td key={j} className="border-b border-[var(--tg-line-soft)] px-2 py-3 text-right">
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const iconClass = "h-7 w-7 fill-none stroke-[var(--tg-fg)] stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+
+export default function SpecialistAdvantageSynopsisPage() {
   return (
     <ThemeScope>
-      <main className="text-[var(--tg-fg)]">
-        <header className="flex flex-col md:min-h-[100svh] border-b border-[var(--tg-line)] px-4 pb-16 pt-28 md:px-8 md:pb-20 md:pt-32">
-          <div className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-14">
-            <div>
-            <Eyebrow>Telegraph / Specialist Advantage</Eyebrow>
+      <main id="main" className="text-[var(--tg-fg)]">
+        <header className="border-b border-[var(--tg-line)] px-4 pb-14 pt-28 md:px-8 md:pb-20 md:pt-32">
+          <div className="mx-auto max-w-[1180px]">
+            <Eyebrow>Telegraph research · December 2026</Eyebrow>
             <h1 className="m-0 mt-5 text-[clamp(32px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.01em]">The Specialist Advantage</h1>
-            <dl className="m-0 mt-10 grid gap-4 md:grid-cols-3">
-              {headline.map(({ m, text }) => (
-                <div key={text} className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] p-5">
-                  <dd className="m-0 text-[34px] leading-[1.1] md:text-[44px]">
-                    {m.success}/{m.n}
-                  </dd>
-                  <dd className="m-0 mt-1 text-[13px] text-[var(--tg-fg-dim)]">{Math.round((m.success / m.n) * 100)}%</dd>
-                  <dt className="mt-3 text-[12px] leading-[1.6] text-[var(--tg-fg-dim)]">{text}</dt>
-                </div>
-              ))}
-            </dl>
-            <p className="m-0 mt-8 max-w-[900px] text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]">
-              Telegraph is an open marketplace where you get <strong className="font-semibold text-[var(--tg-fg)]">specialist intelligence on demand</strong>,{" "}
-              <strong className="font-semibold text-[var(--tg-fg)]">independently evaluated and ranked</strong>. Built by <strong className="font-semibold text-[var(--tg-fg)]">a small engineering team</strong>, it was tested against established
-              language models across 299 intelligence requests, including 46 commercial workflows.
-            </p>
-            <p className="m-0 mt-3 text-[12px] text-[var(--tg-fg-faint)]">Benchmark results · 3–9 December 2026</p>
+            <p className="m-0 mt-4 max-w-[900px] text-[clamp(15px,1.6vw,18px)] leading-[1.6] text-[var(--tg-fg-dim)]">Scaling specialist intelligence through an open marketplace</p>
+            <div className="mt-8 flex max-w-[900px] flex-col gap-4">
+              <p className={body}>Much of the intelligence needed to solve complex problems already exists. It is being developed by AI laboratories, researchers, software companies and specialists across the world.</p>
+              <p className={body}>
+                A small engineering team built Telegraph to bring this intelligence together into a system that could continuously grow and improve. Between 3 and 9 December 2026, we tested that system against established language models across 299 intelligence requests, assessing 5,382
+                responses.
+              </p>
             </div>
-            <div>
-            <p className="m-0 max-w-[860px] text-[13px] leading-[1.7] text-[var(--tg-fg)]">
-              Fulfilment and factual accuracy are measured separately.{" "}
-              <a className="underline underline-offset-2" href="/specialist-advantage/files/Technical_Appendix.pdf">
-                How we tested
+            <p className="m-0 mt-8">
+              <a className="inline-flex min-h-[44px] items-center text-[13px] underline underline-offset-2 md:min-h-0" href="#benchmarks">
+                View benchmark results ↓
               </a>
             </p>
-            <p className="m-0 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
-              <a
-                className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85"
-                href={EVIDENCE_PATH}
-              >
-                Explore benchmark prompts and responses
-              </a>
-              <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="/specialist-advantage/files/The_Specialist_Advantage.pdf">
-                Report (PDF)
-              </a>
-              <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="/specialist-advantage/files/Technical_Appendix.pdf">
-                Technical appendix
-              </a>
-              <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="#downloads">
-                All downloads
-              </a>
-            </p>
-            </div>
           </div>
         </header>
 
-        <Overview />
+        <Section id="market" className={tight}>
+          <SectionHeading wide>An open market for intelligence</SectionHeading>
+          <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
+            <div className="flex flex-col gap-4">
+              <p className={body}>Telegraph is an open marketplace where individuals, businesses and institutions can produce, sell and purchase specialist intelligence. Providers can contribute using their own AI models, software, data, APIs and computing services.</p>
+              <p className={body}>Participation is also open to people who can develop ways to measure the quality of that intelligence. These independent participants, called evaluators, develop tests to establish how well providers perform different tasks.</p>
+              <p className={body}>Providers are ranked on their performance and earn money when their intelligence is purchased. Better performance can bring more customers, giving providers a reason to improve and introduce new capabilities.</p>
+              <p className={body}>
+                Through one integration, consumers can request the intelligence they need without having to discover or integrate individual providers. As the marketplace expands, they gain access to new and better intelligence through the same connection, while providers can reach and
+                earn from customers who have never integrated with them directly. Consumers pay only for the intelligence they use.
+              </p>
+            </div>
+            <Box className="self-start" >
+              <div aria-label="Providers sell intelligence to consumers; independent evaluators measure quality and determine rankings" role="group">
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+                  <div className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface-strong)] px-2 py-3">
+                    <b className="block text-[14px] font-medium text-[var(--tg-fg)]">Providers</b>
+                    <span className="mt-1 block text-[12px] leading-[1.5] text-[var(--tg-fg-dim)]">Supply and sell intelligence</span>
+                  </div>
+                  <div aria-hidden="true" className="text-[18px] text-[var(--tg-fg-dim)]">
+                    ⇄
+                  </div>
+                  <div className="rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface-strong)] px-2 py-3">
+                    <b className="block text-[14px] font-medium text-[var(--tg-fg)]">Consumers</b>
+                    <span className="mt-1 block text-[12px] leading-[1.5] text-[var(--tg-fg-dim)]">Purchase and use intelligence</span>
+                  </div>
+                </div>
+                <div className="mt-3 rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface-hi)] px-3 py-4 text-center">
+                  <b className="block text-[14px] font-medium text-[var(--tg-fg)]">Independent evaluation and ranking</b>
+                  <p className="m-0 mt-1 text-[12px] leading-[1.6] text-[var(--tg-fg-dim)]">Measure performance. Help customers find the best-performing intelligence.</p>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-b border-[var(--tg-line-soft)] pb-4 text-center text-[12px] text-[var(--tg-fg)]">
+                  <span>Better performance</span>
+                  <span aria-hidden="true">→</span>
+                  <span>More paid demand</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Incentive to improve</span>
+                </div>
+                <p className="m-0 mt-4 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]">As the marketplace grows, both the intelligence available and the ability to identify the best intelligence can improve independently.</p>
+              </div>
+            </Box>
+          </div>
+        </Section>
 
-        <Explorer data={data} improvement={<Economics />} />
+        <Section id="lis" className={tight}>
+          <SectionHeading wide>Introducing the Large Intelligence System (LIS)</SectionHeading>
+          <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
+            <div className="flex flex-col gap-4">
+              <p className="m-0 text-[16px] leading-[1.7] text-[var(--tg-fg)]">No single provider needs to be the best at everything.</p>
+              <p className={body}>A business investigating a potential supplier, for example, might need company records, financial information, fraud detection and trade intelligence. Different specialists may perform best in each of these areas.</p>
+              <p className={body}>
+                Through a single request, Telegraph identifies what is needed, selects specialists based on their measured performance, gathers their findings in parallel where possible and brings them together. It checks whether the customer has received what they asked for, seeks
+                additional intelligence where necessary and identifies any remaining gaps.
+              </p>
+            </div>
+            <Box className="self-start border-l-2 border-l-[var(--tg-fg)]">
+              <span className={`${label} block`}>Large Intelligence System</span>
+              <p className="m-0 mt-4 text-[14px] leading-[1.8] text-[var(--tg-fg)]">
+                By bringing the strengths of different specialists together through an open marketplace, Telegraph has built what we call a <strong className="font-semibold">Large Intelligence System (LIS).</strong>
+              </p>
+              <p className={`${body} mt-3`}>Its scale comes from the range and quality of intelligence available to it, and what it can accomplish by bringing different capabilities together.</p>
+            </Box>
+          </div>
+          <h3 className={`${label} mt-10`}>LIS can grow in three ways</h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <Box>
+              <svg aria-hidden="true" className={iconClass} viewBox="0 0 32 32">
+                <path d="M12 5H5v7m15-7h7v7M5 20v7h7m15-7v7h-7" />
+                <path d="m5 5 8 8m14-8-8 8M5 27l8-8m14 8-8-8" />
+              </svg>
+              <h3 className="m-0 mt-4 text-[16px] font-medium text-[var(--tg-fg)]">Breadth</h3>
+              <p className={`${body} mt-2`}>Independent providers introduce intelligence from entirely new fields.</p>
+            </Box>
+            <Box>
+              <svg aria-hidden="true" className={iconClass} viewBox="0 0 32 32">
+                <path d="m4 23 8-8 6 5L28 8m-8 0h8v8" />
+              </svg>
+              <h3 className="m-0 mt-4 text-[16px] font-medium text-[var(--tg-fg)]">Quality</h3>
+              <p className={`${body} mt-2`}>Providers compete to deliver better intelligence, while evaluators improve how its quality is measured.</p>
+            </Box>
+            <Box>
+              <svg aria-hidden="true" className={iconClass} viewBox="0 0 32 32">
+                <rect x="4" y="4" width="9" height="9" rx="1" />
+                <rect x="19" y="4" width="9" height="9" rx="1" />
+                <rect x="11" y="20" width="10" height="8" rx="1" />
+                <path d="M8.5 13v4h15v-4M16 17v3" />
+              </svg>
+              <h3 className="m-0 mt-4 text-[16px] font-medium text-[var(--tg-fg)]">Complexity</h3>
+              <p className={`${body} mt-2`}>Combining specialist capabilities allows LIS to address increasingly complex problems.</p>
+            </Box>
+          </div>
+          <p className={`${body} mt-6 text-[var(--tg-fg)]`}>Every new capability adds to what LIS can do and what becomes possible when it is combined with the intelligence already available.</p>
+        </Section>
 
-        <ExploreEvidence />
+        <Section id="comparison" className={tight}>
+          <SectionHeading wide>Two ways to build intelligence</SectionHeading>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-12">
+            <p className={body}>Developing new capabilities within frontier models can require research breakthroughs, years of experimentation, large-scale training and substantial computing investment.</p>
+            <p className={body}>LIS can benefit from capabilities others have already developed, without repeating the research, investment or training behind them.</p>
+          </div>
+          <div aria-label="Comparison of developing frontier language models and LIS" className="mt-8 overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)]" role="table">
+            <div className="hidden grid-cols-[180px_1fr_1fr] border-b border-[var(--tg-line)] md:grid" role="row">
+              <div className="p-4" role="columnheader">
+                <span className="sr-only">Dimension</span>
+              </div>
+              <div className="border-l border-[var(--tg-line)] p-4" role="columnheader">
+                <strong className="block text-[24px] font-medium leading-[1.1] text-[var(--tg-fg)]">LLM</strong>
+                <span className="mt-1 block text-[12px] text-[var(--tg-fg-faint)]">Large Language Model</span>
+              </div>
+              <div className="border-l border-[var(--tg-line)] bg-[var(--tg-surface-strong)] p-4" role="columnheader">
+                <strong className="block text-[24px] font-medium leading-[1.1] text-[var(--tg-fg)]">LIS</strong>
+                <span className="mt-1 block text-[12px] text-[var(--tg-fg-faint)]">Large Intelligence System</span>
+              </div>
+            </div>
+            {comparison.map(([dim, llm, lis]) => (
+              <div key={dim} className="grid border-b border-[var(--tg-line-soft)] last:border-b-0 md:grid-cols-[180px_1fr_1fr]" role="row">
+                <div className="px-4 pb-1 pt-4 text-[12px] font-medium text-[var(--tg-fg-dim)] md:py-4" role="rowheader">
+                  {dim}
+                </div>
+                <div className="px-4 py-2 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)] md:border-l md:border-[var(--tg-line)] md:py-4" role="cell">
+                  <span className="mb-1 block text-[11px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)] md:hidden">LLM</span>
+                  {llm}
+                </div>
+                <div className="bg-[var(--tg-surface-strong)] px-4 py-3 text-[13px] leading-[1.7] text-[var(--tg-fg)] md:border-l md:border-[var(--tg-line)] md:py-4" role="cell">
+                  <span className="mb-1 block text-[11px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)] md:hidden">LIS</span>
+                  {lis}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={`${small} mt-3`}>Comparison of the development of frontier language models themselves with LIS.</p>
+        </Section>
 
-        <Meaning />
+        <Section id="small-team" className={tight}>
+          <SectionHeading wide>How a small team built a large system</SectionHeading>
+          <div className="mt-8 flex max-w-[900px] flex-col gap-3">
+            <p className={body}>Telegraph was deliberately designed to minimise the engineering, computing and operational resources needed to develop and run its core system.</p>
+            <p className={body}>Three independent sources contribute to the development of LIS:</p>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <Box>
+              <span className={`${label} block`}>Independent development</span>
+              <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Providers</h3>
+              <p className={`${body} mt-2`}>Develop better intelligence and introduce new capabilities using their own technology, investment and infrastructure.</p>
+            </Box>
+            <Box>
+              <span className={`${label} block`}>Independent development</span>
+              <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Evaluators</h3>
+              <p className={`${body} mt-2`}>Develop better ways to measure intelligence quality and identify the strongest providers for each task.</p>
+            </Box>
+            <Box className="border-[var(--tg-line-strong)] bg-[var(--tg-surface-hi)]">
+              <span className={`${label} block`}>Lean core</span>
+              <h3 className="m-0 mt-3 text-[16px] font-medium text-[var(--tg-fg)]">Telegraph</h3>
+              <p className={`${body} mt-2`}>Improves how it finds, combines, checks and delivers that intelligence.</p>
+            </Box>
+          </div>
+          <div className="hidden md:block">
+            <ArrowDownLine className="mt-3" />
+          </div>
+          <Box className="mt-4 text-center md:mt-0">
+            <strong className="block text-[16px] font-medium text-[var(--tg-fg)]">All three can improve at the same time.</strong>
+            <span className="mt-2 block text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]">LIS can deliver better intelligence even when the AI model coordinating the work remains unchanged.</span>
+          </Box>
+          <div className="mt-8 flex max-w-[900px] flex-col gap-4">
+            <p className={body}>Telegraph does not need to fund the research, develop the technology or operate the infrastructure behind every capability it acquires. Independent participants can also develop the methods used to evaluate those capabilities.</p>
+            <p className={body}>As more people participate, the development contributing to LIS can extend far beyond the resources of Telegraph&apos;s own engineering team. This creates the potential for much faster expansion and lower internal development costs.</p>
+          </div>
+        </Section>
 
-        <Methodology data={data} />
+        <Section id="progress" className={tight}>
+          <SectionHeading wide>Progress across entire industries</SectionHeading>
+          <div className="mt-8 grid gap-8 md:grid-cols-[1.2fr_.8fr] md:gap-12">
+            <div className="flex flex-col gap-4">
+              <p className={body}>When a frontier AI laboratory develops a better model, that model can also make LIS more capable once it is connected to the marketplace and evaluated.</p>
+              <p className={body}>The same applies to advances in financial intelligence, cybersecurity, scientific research, enterprise software and other industries.</p>
+              <p className={body}>
+                Advances in language models, specialist intelligence and independent evaluation can all contribute to LIS simultaneously. Its ability to deliver better intelligence grows through their collective progress, without depending on the advancement of any single model.
+              </p>
+              <p className="m-0 text-[16px] leading-[1.7] text-[var(--tg-fg)]">Telegraph does not need to make every technological breakthrough itself to benefit from it.</p>
+            </div>
+            <div className="flex flex-col gap-4 md:border-l md:border-[var(--tg-line)] md:pl-8">
+              <p className={body}>People, businesses and countries can also produce, sell and purchase intelligence using their own models, infrastructure and expertise. This opens a path towards greater AI sovereignty and gives locally developed AI access to a wider market.</p>
+              <p className={body}>Our future research will explore how LIS can learn from its past results and evaluations to become better at using the intelligence available to it.</p>
+            </div>
+          </div>
+        </Section>
 
-        <Evidence sizes={sizes} />
+        <Section id="benchmarks" className={`${tight} scroll-mt-20`}>
+          <SectionHeading wide eyebrow="The research · 3–9 December 2026">Putting LIS to the test</SectionHeading>
+          <dl className="m-0 mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              ["299", "Unique requests"],
+              ["5,382", "Responses assessed"],
+              ["4", "Benchmark runs"],
+            ].map(([n, t]) => (
+              <Box key={t} className="p-5">
+                <dd className="m-0 text-[34px] leading-[1.1] tabular-nums md:text-[44px]">{n}</dd>
+                <dt className="mt-2 text-[12px] text-[var(--tg-fg-dim)]">{t}</dt>
+              </Box>
+            ))}
+          </dl>
+          <p className={`${body} mt-6 max-w-[960px]`}>
+            We tested the intelligence delivered by Telegraph’s LIS across 253 standard requests and 46 complex commercial workflows. The commercial requests came from real applications built on Telegraph: could LIS deliver the intelligence those applications needed in a single request,
+            without running the applications? The tests covered fields with relevant specialist intelligence available.
+          </p>
+
+          <div className="mt-10 grid gap-10 md:grid-cols-[1.04fr_.96fr] md:gap-12">
+            <div className="min-w-0">
+              <h3 className={label}>Latest standalone comparison</h3>
+              <p className={`${small} mt-2`}>Requests fulfilled · 9 December · LIS had marketplace access; comparator models had no external tools.</p>
+              <div aria-label="Percentage and count of fulfilled requests by system" className="mt-4 flex flex-col gap-3" role="group">
+                {bars.map((b) => (
+                  <div key={b.name} className={b.highlight ? "rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface-strong)] px-3 py-3" : "px-3"}>
+                    <div className={`flex items-baseline justify-between gap-2 text-[13px] ${b.highlight ? "font-semibold text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}`}>
+                      <span>{b.name}</span>
+                      <span className="whitespace-nowrap tabular-nums">
+                        <span className="mr-2 text-[11px] font-normal text-[var(--tg-fg-faint)]">{b.count}</span>
+                        <strong className={`${b.highlight ? "text-[20px]" : "text-[15px] font-medium text-[var(--tg-fg)]"}`}>{b.pct}</strong>
+                      </span>
+                    </div>
+                    <div aria-hidden="true" className="mt-2 h-[6px] rounded-full bg-[var(--tg-line)]">
+                      <div className={`h-full rounded-full ${b.highlight ? "bg-[var(--tg-fg)]" : "bg-[var(--tg-fg-faint)]"}`} style={{ width: b.width }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--tg-line-soft)] pt-4">
+                <div>
+                  <strong className="block text-[28px] font-normal leading-[1.1]">88.9%</strong>
+                  <p className={`${small} mt-1`}>Standard · 225/253</p>
+                </div>
+                <div>
+                  <strong className="block text-[28px] font-normal leading-[1.1]">50%</strong>
+                  <p className={`${small} mt-1`}>Commercial · 23/46</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <h3 className={label}>Commercial results one day apart</h3>
+              <p className={`${small} mt-2`}>8–9 December · Same coordinating model and commercial criteria</p>
+              <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)]">
+                {[
+                  ["+64.3%", "Workflows fulfilled", "14 → 23 of 46", true],
+                  ["−25.1%", "Recorded payer charges", "3.39 → 2.54 test USDC", true],
+                  ["−54.4%", "Charges per fulfilled workflow", "0.242 → 0.110 test USDC", true],
+                  ["+17%", "Median time per request", "105.9 → 123.9 seconds", false],
+                ].map(([v, t, s, strong]) => (
+                  <div key={t as string} className="bg-[var(--tg-surface)] p-4">
+                    <strong className={`block text-[24px] font-normal leading-[1.1] ${strong ? "text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}`}>{v}</strong>
+                    <b className="mt-2 block text-[12px] font-medium leading-[1.5] text-[var(--tg-fg)]">{t}</b>
+                    <span className="mt-1 block text-[12px] leading-[1.5] text-[var(--tg-fg-dim)]">{s}</span>
+                  </div>
+                ))}
+              </div>
+              <p className={`${small} mt-3`}>Recorded test payments exclude Telegraph’s own AI and infrastructure costs. The dates show when the tests ran, not how long development took.</p>
+            </div>
+          </div>
+
+          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard tests in all four runs. In Test 2, when other models had additional tools, Claude fulfilled more commercial workflows (29/46 against Telegraph’s 17/46).</p>
+          <p className={`${small} mt-3 max-w-[960px]`}>
+            Fulfilment measures whether the requested intelligence was delivered; factual accuracy was assessed separately. Under the stricter factual criteria, Telegraph recorded 154/253 standard and 2/46 commercial successes in the latest run; GPT recorded 5/46 verified commercial
+            successes. Some reference material is missing, and the criteria for 145 standard requests changed between the last two runs.
+          </p>
+
+          <details className="group mt-8 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]">
+            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 md:px-6 [&::-webkit-details-marker]:hidden">
+              <span className="flex-1 text-[14px] text-[var(--tg-fg)] md:text-[15px]">All four benchmark runs and research details</span>
+              <span
+                aria-hidden
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--tg-line)] text-[16px] leading-none text-[var(--tg-fg-dim)] transition-transform group-open:rotate-45 group-hover:text-[var(--tg-fg)]"
+              >
+                +
+              </span>
+            </summary>
+            <div className="flex flex-col gap-4 border-t border-[var(--tg-line-soft)] px-5 pb-6 pt-5 md:px-6">
+              <DataTable
+                label="Four benchmark runs comparison"
+                minWidth="min-w-[525px]"
+                head={[
+                  "System",
+                  <>
+                    Test 1
+                    <Br />
+                    Standalone
+                  </>,
+                  <>
+                    Test 2
+                    <Br />
+                    Custom tools enabled
+                  </>,
+                  <>
+                    Test 3
+                    <Br />
+                    Standalone
+                  </>,
+                  <>
+                    Test 3 rerun
+                    <Br />
+                    Standalone
+                  </>,
+                ]}
+                rows={runs}
+              />
+              <p className={small}>
+                Combined fulfilment uses the respective standard and commercial assessment criteria for all 299 assigned requests. — means not tested. The selected workload spans five standard intelligence domains and ten commercial domains with relevant specialist supply. Test 2
+                provided Claude and Kimi custom search and retrieval tools; Gemini used native search and URL context. Both latest Telegraph runs used Claude Sonnet 5.5 to coordinate the work. Total comparative operating and development costs were not measured.
+              </p>
+
+              <h3 className={`${label} mt-4`}>Standard and commercial results across all runs</h3>
+              <p className={small}>Each cell shows standard / commercial requests fulfilled, out of 253 and 46 respectively.</p>
+              <DataTable label="Standard and commercial fulfilment by run" minWidth="min-w-[620px]" head={["System", "Test 1", "Test 2", "Test 3", "Rerun"]} rows={split} />
+
+              <h3 className={`${label} mt-4`}>Latest standalone results: quality, charges and time</h3>
+              <DataTable
+                label="Latest standalone detailed results"
+                minWidth="min-w-[620px]"
+                head={[
+                  "System",
+                  <>
+                    Standard
+                    <Br />
+                    fulfilled
+                  </>,
+                  <>
+                    Commercial
+                    <Br />
+                    fulfilled
+                  </>,
+                  <>
+                    Commercial
+                    <Br />
+                    median time
+                  </>,
+                  <>
+                    Commercial
+                    <Br />
+                    charges*
+                  </>,
+                  <>
+                    Verified successes
+                    <Br />
+                    standard / commercial
+                  </>,
+                ]}
+                rows={latest}
+              />
+              <p className={small}>*Telegraph: test-USDC payer charges only. Comparators: estimated USD gateway token charges plus applicable tool fees. These are different cost components.</p>
+              <p className={small}>
+                Claude Opus 5.5 assessed the recorded answers using rubric v1.0. All 5,382 outcomes, including eight non-200 executions, are retained. Among the 108 standard cases whose assessment requirements did not change between the last two runs, 87 were fulfilled in Test 3 and
+                86 in the rerun. Some contemporaneous reference bodies and 12 actual Test 2 Telegraph request files are missing. Standard reference labels remain proposed: 43 cases are flagged for review and 108 lack contemporaneous reference captures per run. Verified success
+                requires full fulfilment, verification of all applicable facts and at least one verified fact. The scripts reproduce the recorded statistics; independent factual reassessment is a separate task.
+              </p>
+            </div>
+          </details>
+
+          <div className="mt-10 flex flex-col gap-6 border-t border-[var(--tg-line)] pt-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-[640px]">
+              <h3 className="m-0 text-[18px] font-normal text-[var(--tg-fg)]">Read the full research</h3>
+              <p className={`${small} mt-2 text-[13px] text-[var(--tg-fg-dim)]`}>Explore the full report, original prompts, delivered responses, individual assessments, available references and reproduction scripts.</p>
+            </div>
+            <p className="m-0 flex flex-wrap items-center gap-3 text-[13px]">
+              <a
+                className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85"
+                href={FULL_RESEARCH}
+              >
+                Full research ↗
+              </a>
+              <a
+                className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-fg)] px-5 font-semibold text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-surface-strong)]"
+                href={EVIDENCE_REPO}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Public evidence ↗
+              </a>
+            </p>
+          </div>
+        </Section>
       </main>
     </ThemeScope>
   )

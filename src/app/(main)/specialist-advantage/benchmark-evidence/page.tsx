@@ -25,7 +25,7 @@ export default function BenchmarkEvidencePage() {
             <p className="m-0 mt-5 max-w-[780px] text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]">{description}</p>
             <p className="m-0 mt-3 text-[12px] text-[var(--tg-fg-faint)]">253 standard requests · 46 commercial workflows · 5,382 response and assessment records</p>
             <p className="m-0 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-              <a className="underline underline-offset-2" href="/specialist-advantage">
+              <a className="underline underline-offset-2" href="/specialist-advantage/full-research">
                 Back to the research
               </a>
               <a className="underline underline-offset-2" href="https://github.com/telegraphprotocol/specialist-advantage" target="_blank" rel="noopener noreferrer">

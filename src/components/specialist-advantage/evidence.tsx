@@ -55,7 +55,7 @@ export function ExploreEvidence() {
         <p className="m-0 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">Benchmark evidence</p>
         <h2 className="m-0 mt-4 max-w-[760px] text-[clamp(24px,3vw,36px)] font-normal leading-[1.2] text-[var(--tg-fg)]">Explore benchmark prompts and responses</h2>
         <p className="m-0 mt-5 max-w-[780px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-          See what was asked, what each system delivered and how it was assessed. All 299 original prompts are searchable, with the complete delivered responses for all four executions, the individual assessments, the assessment requirements and the archived reference evidence. Copy any prompt and try it yourself on Anjoman.
+          See what was asked, what each system delivered and how it was assessed. All 299 original prompts are searchable, with the delivered responses for all four executions (all 5,382 outcomes, including eight non-200 executions, are retained), the individual assessments, the assessment requirements and the available reference evidence. Some reference material and 12 actual Test 2 Telegraph request files are missing. Copy any prompt and try it yourself on Anjoman.
         </p>
         <p className="m-0 mt-3 text-[12px] text-[var(--tg-fg-faint)]">253 standard requests · 46 commercial workflows · 5,382 response and assessment records</p>
         <a
@@ -77,7 +77,7 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
     <Section id="downloads">
       <SectionHeading eyebrow="Evidence access">Reports, data and method files</SectionHeading>
       <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-        The technical appendix covers <strong className="font-semibold text-[var(--tg-fg)]">every model comparison and category table</strong>. The datasets and reproduction script let you <strong className="font-semibold text-[var(--tg-fg)]">recalculate the reported statistics</strong> from 5,382 assessed answers. The original requests, delivered answers, assessments and assessment requirements are available in the repository and the benchmark evidence explorer. Reference coverage remains incomplete for some requests (see the research limitations).
+        The technical appendix covers <strong className="font-semibold text-[var(--tg-fg)]">every model comparison and category table</strong>. The datasets and reproduction script let you <strong className="font-semibold text-[var(--tg-fg)]">recalculate the reported statistics</strong> from 5,382 assessed responses. The original requests, delivered responses, assessments and assessment requirements are available in the repository and the benchmark evidence explorer. Reference coverage remains incomplete for some requests, and 12 actual Test 2 Telegraph request files are missing (see the research limitations).
       </p>
       <p className="m-0 mt-5">
         <a

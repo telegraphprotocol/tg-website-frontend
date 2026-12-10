@@ -1,6 +1,6 @@
 import { Section, SectionHeading } from "@/components/landing/redesign/shared"
 import type { Results } from "@/lib/specialist-advantage"
-import { MODES, SYSTEM_ORDER } from "@/lib/specialist-advantage-shared"
+import { MODES, SYSTEM_ORDER, pct } from "@/lib/specialist-advantage-shared"
 import { SystemMark } from "./comparison-chart"
 
 // Combined fulfilment = standard + commercial fulfilment in the same execution (n = 299).
@@ -59,10 +59,8 @@ export function Overall({ data }: { data: Results }) {
                       {c ? (
                         <div className="flex flex-col gap-2">
                           <span className="flex items-baseline gap-2 tabular-nums">
-                            <span className={`text-[14px] text-[var(--tg-fg)] ${s === "TELEGRAPH" ? "font-semibold" : ""}`}>
-                              {c.success}/{c.n}
-                            </span>
-                            <span className="text-[11px] text-[var(--tg-fg-dim)]">{Math.round((100 * c.success) / c.n)}%</span>
+                            <span className={`text-[14px] text-[var(--tg-fg)] ${s === "TELEGRAPH" ? "font-semibold" : ""}`}>{pct(c.success, c.n)}</span>
+                            <span className="text-[11px] text-[var(--tg-fg-dim)]">({c.success})</span>
                           </span>
                           <span className="h-[6px] w-full max-w-[130px] rounded-full bg-[var(--tg-line)]" aria-hidden>
                             <span
@@ -89,7 +87,7 @@ export function Overall({ data }: { data: Results }) {
       </div>
       {tgLatest && claudeLatest ? (
         <p className="m-0 mt-6 max-w-[860px] text-[13px] leading-[1.85] text-[var(--tg-fg-dim)]">
-          In the latest standalone run, Telegraph fulfilled {tgLatest.success}/{tgLatest.n} ({((100 * tgLatest.success) / tgLatest.n).toFixed(1)}%) and Claude fulfilled {claudeLatest.success}/{claudeLatest.n} ({((100 * claudeLatest.success) / claudeLatest.n).toFixed(1)}%): approximately three times as many requests.
+          In the latest standalone run, Telegraph fulfilled {pct(tgLatest.success, tgLatest.n)} of requests and Claude fulfilled {pct(claudeLatest.success, claudeLatest.n)}: approximately three times as many requests.
         </p>
       ) : null}
     </Section>
