@@ -93,11 +93,10 @@ function B({ children }: { children: ReactNode }) {
 }
 
 // Collapsed by default; the heading doubles as the toggle, so the closed state stays one line tall
-function Expandable({ id, n, title, open, children }: { id: string; n: string; title: string; open?: boolean; children: ReactNode }) {
+function Expandable({ id, n, title, children }: { id: string; n: string; title: string; children: ReactNode }) {
   return (
     <details
       id={id}
-      open={open}
       className="group scroll-mt-24 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]"
     >
       <summary className="flex cursor-pointer select-none list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--tg-surface-strong)] group-open:bg-[var(--tg-surface-strong)] md:gap-5 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
@@ -277,7 +276,7 @@ export default function SpecialistAdvantageSynopsisPage() {
 
         <Section id="explained" className="py-8! md:py-10!">
           <div className="flex flex-col gap-3">
-        <Expandable id="market" n="01" title="An open market for intelligence" open>
+        <Expandable id="market" n="01" title="An open market for intelligence">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
             <div className="flex flex-col gap-4">
               <p className={lead}>
