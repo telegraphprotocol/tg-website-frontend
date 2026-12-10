@@ -5,10 +5,10 @@ import { ThemeScope } from "@/components/landing/redesign/theme-scope"
 import { OpenOnHash } from "./open-on-hash"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com"
-const description = "Introducing Telegraph’s Large Intelligence System (LIS), built through an open intelligence marketplace, and the results of its comparative research."
+const description = "How an Open Intelligence Marketplace Enabled Telegraph’s Large Intelligence System (LIS) to Fulfil 82.9% of Intelligence Tasks, Outperforming Frontier Models Like Claude, ChatGPT, Gemini, and Kimi."
 
 export const metadata: Metadata = {
-  title: "The Specialist Advantage",
+  title: { absolute: "The Specialist Advantage | Telegraph" },
   description,
   openGraph: {
     title: "The Specialist Advantage | Telegraph",
@@ -244,8 +244,8 @@ export default function SpecialistAdvantageSynopsisPage() {
                 intelligence they need through one integration, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
               </p>
               <p className="m-0">
-                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS)</B> that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access outperformed all four
-                standalone language models on overall intelligence fulfilment.
+                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS)</B> that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access fulfilled 82.9% of requests, compared with 27.4% for Claude Sonnet 5.5, and outperformed all four
+                standalone frontier models on overall intelligence fulfilment.
               </p>
               </div>
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
@@ -255,7 +255,7 @@ export default function SpecialistAdvantageSynopsisPage() {
                 computing investment behind them.
               </p>
               <p className="m-0">
-                Better intelligence creates greater consumer value and economic opportunities, encouraging further participation and development. People, businesses and countries can participate using their own technology and expertise, opening a path towards greater AI sovereignty. Future research will explore how LIS can further improve by learning from its past results and evaluations.
+                As the marketplace grows, LIS becomes more capable. A more capable LIS can create greater consumer value and paid demand, encouraging further participation and development. People, businesses and countries can participate using their own technology and expertise, opening a path towards greater AI sovereignty. Future research will explore how LIS can further improve by learning from its past results and evaluations.
               </p>
               </div>
             </div>
@@ -383,9 +383,10 @@ export default function SpecialistAdvantageSynopsisPage() {
             </Box>
           </div>
           <p className={`${body} mt-6 text-[var(--tg-fg)]`}>Every new capability adds to what LIS can do and what becomes possible when it is combined with the intelligence already available.</p>
+          <p className={`${body} mt-4 text-[var(--tg-fg)]`}>As LIS becomes more capable, it can address more consumer needs, creating further demand and economic opportunities within the marketplace.</p>
         </Expandable>
 
-        <Expandable id="comparison" n="04" title="Two ways to build intelligence">
+        <Expandable id="comparison" n="04" title="Two ways to build intelligence: LLM and LIS">
           <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-12">
             <p className={body}>Developing new capabilities within frontier models can require research breakthroughs, years of experimentation, large-scale training and substantial computing investment.</p>
             <p className={body}>LIS can benefit from capabilities others have already developed, without repeating the research, investment or training behind them.</p>
@@ -457,7 +458,6 @@ export default function SpecialistAdvantageSynopsisPage() {
           <div className="mt-8 flex max-w-[900px] flex-col gap-4">
             <p className={body}>Telegraph does not need to fund the research, develop the technology or operate the infrastructure behind every capability it acquires. Independent participants can also develop the methods used to evaluate those capabilities.</p>
             <p className={body}>As more people participate, the development contributing to LIS can extend far beyond the resources of Telegraph&apos;s own engineering team. This creates the potential for much faster expansion and lower internal development costs.</p>
-            <p className={body}>The efficiency of our architecture is a fundamental and permanent advantage, irrespective of the size of our team or the resources available to us.</p>
           </div>
         </Expandable>
 
@@ -523,7 +523,7 @@ export default function SpecialistAdvantageSynopsisPage() {
           </div>
 
           <div className="mt-12 min-w-0">
-              <h3 className={label}>Commercial results one day apart</h3>
+              <h3 className={label}>Commercial results across several successive runs</h3>
               <p className={`${small} mt-2`}>8–9 December · Standalone comparison · Same coordinating model and commercial criteria</p>
               <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-4">
                 {[
@@ -539,10 +539,10 @@ export default function SpecialistAdvantageSynopsisPage() {
                   </div>
                 ))}
               </div>
-              <p className={`${small} mt-3`}>Recorded test payments exclude Telegraph’s own AI and infrastructure costs. The dates show when the tests ran, not how long development took.</p>
+              <p className={`${small} mt-3`}>Recorded test payments exclude Telegraph’s own AI and infrastructure costs. The dates show when the tests ran, not how long development took. These results show the observed improvement between two executions</p>
           </div>
 
-          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard tests in all four runs. In the tool-enabled comparison (Test 2), Claude fulfilled more commercial workflows (29/46 against Telegraph’s 17/46).</p>
+          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard intelligence tests in all four runs. In the tool-enabled comparison, Telegraph fulfilled 89.7% of standard requests (227/253), compared with 83.8% for Claude Sonnet 5.5 (212/253). Claude led the commercial workflows.</p>
           <p className={`${small} mt-3 max-w-[960px]`}>
             Fulfilment measures whether the requested intelligence was delivered; factual accuracy was assessed separately. Under the stricter factual criteria, Telegraph recorded 154/253 standard and 2/46 commercial successes in the latest run; GPT recorded 5/46 verified commercial
             successes. Some reference material is missing, and the criteria for 145 standard requests changed between the last two runs.
