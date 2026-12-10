@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { ArrowDownLine, Box, Eyebrow, Section, SectionHeading } from "@/components/landing/redesign/shared"
 import { ThemeScope } from "@/components/landing/redesign/theme-scope"
+import { OpenOnHash } from "./open-on-hash"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com"
 const description = "Introducing Telegraph’s Large Intelligence System (LIS), built through an open intelligence marketplace, and the results of its comparative research."
@@ -70,12 +71,38 @@ const latest = [
 ]
 
 const body = "m-0 text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]"
-const small = "m-0 text-[12px] leading-[1.7] text-[var(--tg-fg-faint)]"
-const label = "m-0 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]"
+const small = "m-0 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]"
+const label = "m-0 text-[12px] font-normal uppercase tracking-[0.18em] text-[var(--tg-fg-faint)]"
 const tight = "py-12! md:py-16!"
 
 function Br() {
   return <br />
+}
+
+function B({ children }: { children: ReactNode }) {
+  return <strong className="font-semibold text-[var(--tg-fg)]">{children}</strong>
+}
+
+// Collapsed by default; the heading doubles as the toggle, so the closed state stays one line tall
+function Expandable({ id, n, title, children }: { id: string; n: string; title: string; children: ReactNode }) {
+  return (
+    <details
+      id={id}
+      className="group scroll-mt-24 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]"
+    >
+      <summary className="flex cursor-pointer select-none list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--tg-surface-strong)] group-open:bg-[var(--tg-surface-strong)] md:gap-5 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
+        <span className="w-6 shrink-0 text-[12px] tracking-[0.2em] text-[var(--tg-fg-faint)]">{n}</span>
+        <h2 className="m-0 flex-1 text-[clamp(16px,1.9vw,22px)] font-normal leading-[1.25] text-[var(--tg-fg)]">{title}</h2>
+        <span
+          aria-hidden
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--tg-line)] bg-[var(--tg-bg)] text-[18px] leading-none text-[var(--tg-fg-dim)] transition-transform group-open:rotate-45 group-open:border-[var(--tg-fg-faint)] group-hover:text-[var(--tg-fg)]"
+        >
+          +
+        </span>
+      </summary>
+      <div className="border-t border-[var(--tg-line)] px-5 pb-8 md:px-6">{children}</div>
+    </details>
+  )
 }
 
 function DataTable({ label: aria, head, rows, minWidth }: { label: string; head: ReactNode[]; rows: string[][]; minWidth: string }) {
@@ -85,7 +112,7 @@ function DataTable({ label: aria, head, rows, minWidth }: { label: string; head:
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={i} scope="col" className={`border-b border-[var(--tg-line)] px-2 py-3 align-bottom text-[11px] font-normal text-[var(--tg-fg-faint)] ${i === 0 ? "text-left" : "text-right"}`}>
+              <th key={i} scope="col" className={`border-b border-[var(--tg-line)] px-2 py-3 align-bottom text-[12px] font-normal text-[var(--tg-fg-dim)] ${i === 0 ? "text-left" : "text-right"}`}>
                 {h}
               </th>
             ))}
@@ -115,29 +142,61 @@ const iconClass = "h-7 w-7 fill-none stroke-[var(--tg-fg)] stroke-[1.6] [stroke-
 export default function SpecialistAdvantageSynopsisPage() {
   return (
     <ThemeScope>
-      <main id="main" className="text-[var(--tg-fg)]">
-        <header className="border-b border-[var(--tg-line)] px-4 pb-14 pt-28 md:px-8 md:pb-20 md:pt-32">
-          <div className="mx-auto max-w-[1180px]">
+      {/* Page-local greys with stronger contrast than the site defaults (secondary text ~12:1, labels ~8:1 in both themes) */}
+      <main
+        id="main"
+        className="text-[var(--tg-fg)] [--tg-fg-dim:#d4d4d4] [--tg-fg-faint:#a8a8a8] [[data-tg-theme=light]_&]:[--tg-fg-dim:#2b2b30] [[data-tg-theme=light]_&]:[--tg-fg-faint:#52525a]"
+      >
+        <OpenOnHash />
+        {/* On desktop the summary fills the first screen below the 72px sticky navbar; type, spacing and padding scale with the viewport height so it fits without scrolling */}
+        <section
+          id="summary"
+          className="border-b border-[var(--tg-line)] px-4 pb-14 pt-28 md:flex md:min-h-[calc(100svh-72px)] md:flex-col md:justify-center md:px-8 md:py-[clamp(20px,5vh,56px)]"
+        >
+          <div className="mx-auto w-full max-w-[1180px]">
             <Eyebrow>Telegraph research · December 2026</Eyebrow>
-            <h1 className="m-0 mt-5 text-[clamp(32px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.01em]">The Specialist Advantage</h1>
-            <p className="m-0 mt-4 max-w-[900px] text-[clamp(15px,1.6vw,18px)] leading-[1.6] text-[var(--tg-fg-dim)]">Scaling specialist intelligence through an open marketplace</p>
-            <div className="mt-8 flex max-w-[900px] flex-col gap-4">
-              <p className={body}>Much of the intelligence needed to solve complex problems already exists. It is being developed by AI laboratories, researchers, software companies and specialists across the world.</p>
-              <p className={body}>
-                A small engineering team built Telegraph to bring this intelligence together into a system that could continuously grow and improve. Between 3 and 9 December 2026, we tested that system against established language models across 299 intelligence requests, assessing 5,382
-                responses.
+            <h1 className="m-0 mt-5 text-[clamp(32px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.01em] md:mt-[clamp(10px,2vh,20px)] md:text-[clamp(28px,min(5vw,7.5vh),60px)]">
+              The Specialist Advantage
+            </h1>
+            <p className="m-0 mt-4 max-w-[900px] text-[clamp(15px,1.6vw,18px)] leading-[1.6] text-[var(--tg-fg-dim)] md:mt-[clamp(8px,1.6vh,16px)] md:text-[clamp(14px,min(1.6vw,2.4vh),18px)]">
+              Scaling specialist intelligence through an open marketplace
+            </p>
+            <div className="mt-8 flex max-w-[860px] flex-col gap-5 text-[15px] leading-[1.8] text-[var(--tg-fg-dim)] md:mt-[clamp(14px,3vh,32px)] md:max-w-[min(940px,100%)] md:gap-[clamp(8px,1.8vh,20px)] md:text-[clamp(13px,min(1.15vw,1.95vh),17px)] md:leading-[1.7] lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-x-[clamp(32px,4vw,64px)] lg:text-[clamp(12px,min(1.1vw,1.75vh),17px)] lg:leading-[1.65]">
+              <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
+              <p className="m-0">
+                Telegraph is an <B>open intelligence marketplace</B> where people and businesses can produce, sell and purchase specialist intelligence. Providers are ranked on independently measured performance, compete on quality and reach customers worldwide. Consumers request the
+                intelligence they need through one integration, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
               </p>
+              <p className="m-0">
+                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS)</B> that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access outperformed all four
+                standalone language models on overall intelligence fulfilment.
+              </p>
+              </div>
+              <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
+              <p className="m-0">
+                <B>LIS scales beyond any single model or engineering team</B>. Providers develop and operate their own technology, evaluators improve how quality is measured, and Telegraph improves its deliberately lean core. All three can advance independently and
+                simultaneously, allowing faster expansion with lower internal development requirements. Even advances in frontier AI can advance LIS, alongside progress across entire industries, without repeating the research, training and
+                computing investment behind them.
+              </p>
+              <p className="m-0">
+                Better intelligence creates greater consumer value and economic opportunities, encouraging further participation and development. People, businesses and countries can participate using their own technology and expertise, opening a path towards greater AI sovereignty. Future research will explore how LIS can further improve by learning from its past results and evaluations.
+              </p>
+              </div>
             </div>
-            <p className="m-0 mt-8">
-              <a className="inline-flex min-h-[44px] items-center text-[13px] underline underline-offset-2 md:min-h-0" href="#benchmarks">
-                View benchmark results ↓
+            <p className="m-0 mt-8 md:mt-[clamp(12px,2.5vh,32px)]">
+              <a
+                className="inline-flex h-11 items-center gap-2 rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 text-[14px] font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85 md:h-[clamp(34px,4.6vh,44px)]"
+                href="#benchmarks"
+              >
+                View benchmark results <span aria-hidden>↓</span>
               </a>
             </p>
           </div>
-        </header>
+        </section>
 
-        <Section id="market" className={tight}>
-          <SectionHeading wide>An open market for intelligence</SectionHeading>
+        <Section id="explained" className="py-8! md:py-10!">
+          <div className="flex flex-col gap-3">
+        <Expandable id="market" n="01" title="An open market for intelligence">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
             <div className="flex flex-col gap-4">
               <p className={body}>Telegraph is an open marketplace where individuals, businesses and institutions can produce, sell and purchase specialist intelligence. Providers can contribute using their own AI models, software, data, APIs and computing services.</p>
@@ -178,10 +237,30 @@ export default function SpecialistAdvantageSynopsisPage() {
               </div>
             </Box>
           </div>
-        </Section>
+        </Expandable>
 
-        <Section id="lis" className={tight}>
-          <SectionHeading wide>Introducing the Large Intelligence System (LIS)</SectionHeading>
+        <Expandable id="how-intelligence-quality-is-measured" n="02" title="How intelligence quality is measured">
+          <div className="mt-8 flex max-w-[900px] flex-col gap-4">
+            <p className={body}>
+              Different tasks require different ways of measuring performance. Assessing financial intelligence, detecting manipulated videos and evaluating scientific research each requires its own expertise, evidence and methods.
+            </p>
+            <p className={body}>
+              On Telegraph, independent contributors can develop evaluation methods and provide the material used to test them. Just as providers compete to deliver better intelligence, evaluators compete to measure its quality more reliably.
+            </p>
+            <p className={body}>
+              The protocol is designed to independently verify competing evaluation methods using previously unseen test material. A qualified method becomes authoritative for its task, with independent Validators using it to assess providers and finalise their rankings. Better
+              evaluation methods can replace existing ones.
+            </p>
+            <p className={body}>
+              As the marketplace expands into new industries, specialists in those fields can develop the methods needed to measure intelligence within them. Telegraph does not need to develop every method of evaluation itself.
+            </p>
+            <p className={body}>
+              Both intelligence and the ability to measure its quality can therefore improve independently and simultaneously. Consumers benefit from better intelligence, providers are rewarded through paid demand, and LIS becomes more capable.
+            </p>
+          </div>
+        </Expandable>
+
+        <Expandable id="lis" n="03" title="Introducing the Large Intelligence System (LIS)">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
             <div className="flex flex-col gap-4">
               <p className="m-0 text-[16px] leading-[1.7] text-[var(--tg-fg)]">No single provider needs to be the best at everything.</p>
@@ -228,10 +307,9 @@ export default function SpecialistAdvantageSynopsisPage() {
             </Box>
           </div>
           <p className={`${body} mt-6 text-[var(--tg-fg)]`}>Every new capability adds to what LIS can do and what becomes possible when it is combined with the intelligence already available.</p>
-        </Section>
+        </Expandable>
 
-        <Section id="comparison" className={tight}>
-          <SectionHeading wide>Two ways to build intelligence</SectionHeading>
+        <Expandable id="comparison" n="04" title="Two ways to build intelligence">
           <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-12">
             <p className={body}>Developing new capabilities within frontier models can require research breakthroughs, years of experimentation, large-scale training and substantial computing investment.</p>
             <p className={body}>LIS can benefit from capabilities others have already developed, without repeating the research, investment or training behind them.</p>
@@ -243,11 +321,11 @@ export default function SpecialistAdvantageSynopsisPage() {
               </div>
               <div className="border-l border-[var(--tg-line)] p-4" role="columnheader">
                 <strong className="block text-[24px] font-medium leading-[1.1] text-[var(--tg-fg)]">LLM</strong>
-                <span className="mt-1 block text-[12px] text-[var(--tg-fg-faint)]">Large Language Model</span>
+                <span className="mt-1 block text-[13px] text-[var(--tg-fg-dim)]">Large Language Model</span>
               </div>
               <div className="border-l border-[var(--tg-line)] bg-[var(--tg-surface-strong)] p-4" role="columnheader">
                 <strong className="block text-[24px] font-medium leading-[1.1] text-[var(--tg-fg)]">LIS</strong>
-                <span className="mt-1 block text-[12px] text-[var(--tg-fg-faint)]">Large Intelligence System</span>
+                <span className="mt-1 block text-[13px] text-[var(--tg-fg-dim)]">Large Intelligence System</span>
               </div>
             </div>
             {comparison.map(([dim, llm, lis]) => (
@@ -256,21 +334,20 @@ export default function SpecialistAdvantageSynopsisPage() {
                   {dim}
                 </div>
                 <div className="px-4 py-2 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)] md:border-l md:border-[var(--tg-line)] md:py-4" role="cell">
-                  <span className="mb-1 block text-[11px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)] md:hidden">LLM</span>
+                  <span className="mb-1 block text-[12px] uppercase tracking-[0.18em] text-[var(--tg-fg-faint)] md:hidden">LLM</span>
                   {llm}
                 </div>
                 <div className="bg-[var(--tg-surface-strong)] px-4 py-3 text-[13px] leading-[1.7] text-[var(--tg-fg)] md:border-l md:border-[var(--tg-line)] md:py-4" role="cell">
-                  <span className="mb-1 block text-[11px] uppercase tracking-[0.2em] text-[var(--tg-fg-faint)] md:hidden">LIS</span>
+                  <span className="mb-1 block text-[12px] uppercase tracking-[0.18em] text-[var(--tg-fg-faint)] md:hidden">LIS</span>
                   {lis}
                 </div>
               </div>
             ))}
           </div>
           <p className={`${small} mt-3`}>Comparison of the development of frontier language models themselves with LIS.</p>
-        </Section>
+        </Expandable>
 
-        <Section id="small-team" className={tight}>
-          <SectionHeading wide>How a small team built a large system</SectionHeading>
+        <Expandable id="small-team" n="05" title="How a small team built a large system">
           <div className="mt-8 flex max-w-[900px] flex-col gap-3">
             <p className={body}>Telegraph was deliberately designed to minimise the engineering, computing and operational resources needed to develop and run its core system.</p>
             <p className={body}>Three independent sources contribute to the development of LIS:</p>
@@ -303,10 +380,9 @@ export default function SpecialistAdvantageSynopsisPage() {
             <p className={body}>Telegraph does not need to fund the research, develop the technology or operate the infrastructure behind every capability it acquires. Independent participants can also develop the methods used to evaluate those capabilities.</p>
             <p className={body}>As more people participate, the development contributing to LIS can extend far beyond the resources of Telegraph&apos;s own engineering team. This creates the potential for much faster expansion and lower internal development costs.</p>
           </div>
-        </Section>
+        </Expandable>
 
-        <Section id="progress" className={tight}>
-          <SectionHeading wide>Progress across entire industries</SectionHeading>
+        <Expandable id="progress" n="06" title="Progress across entire industries">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.2fr_.8fr] md:gap-12">
             <div className="flex flex-col gap-4">
               <p className={body}>When a frontier AI laboratory develops a better model, that model can also make LIS more capable once it is connected to the marketplace and evaluated.</p>
@@ -320,6 +396,8 @@ export default function SpecialistAdvantageSynopsisPage() {
               <p className={body}>People, businesses and countries can also produce, sell and purchase intelligence using their own models, infrastructure and expertise. This opens a path towards greater AI sovereignty and gives locally developed AI access to a wider market.</p>
               <p className={body}>Our future research will explore how LIS can learn from its past results and evaluations to become better at using the intelligence available to it.</p>
             </div>
+          </div>
+        </Expandable>
           </div>
         </Section>
 
@@ -352,7 +430,7 @@ export default function SpecialistAdvantageSynopsisPage() {
                     <div className={`flex items-baseline justify-between gap-2 text-[13px] ${b.highlight ? "font-semibold text-[var(--tg-fg)]" : "text-[var(--tg-fg-dim)]"}`}>
                       <span>{b.name}</span>
                       <span className="whitespace-nowrap tabular-nums">
-                        <span className="mr-2 text-[11px] font-normal text-[var(--tg-fg-faint)]">{b.count}</span>
+                        <span className="mr-2 text-[12px] font-normal text-[var(--tg-fg-dim)]">{b.count}</span>
                         <strong className={`${b.highlight ? "text-[20px]" : "text-[15px] font-medium text-[var(--tg-fg)]"}`}>{b.pct}</strong>
                       </span>
                     </div>
@@ -402,16 +480,16 @@ export default function SpecialistAdvantageSynopsisPage() {
           </p>
 
           <details className="group mt-8 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]">
-            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 md:px-6 [&::-webkit-details-marker]:hidden">
-              <span className="flex-1 text-[14px] text-[var(--tg-fg)] md:text-[15px]">All four benchmark runs and research details</span>
+            <summary className="flex cursor-pointer select-none list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--tg-surface-strong)] group-open:bg-[var(--tg-surface-strong)] md:gap-5 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
+              <span className="flex-1 text-[15px] leading-[1.35] text-[var(--tg-fg)] md:text-[16px]">All four benchmark runs and research details</span>
               <span
                 aria-hidden
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--tg-line)] text-[16px] leading-none text-[var(--tg-fg-dim)] transition-transform group-open:rotate-45 group-hover:text-[var(--tg-fg)]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--tg-line)] bg-[var(--tg-bg)] text-[18px] leading-none text-[var(--tg-fg-dim)] transition-transform group-open:rotate-45 group-open:border-[var(--tg-fg-faint)] group-hover:text-[var(--tg-fg)]"
               >
                 +
               </span>
             </summary>
-            <div className="flex flex-col gap-4 border-t border-[var(--tg-line-soft)] px-5 pb-6 pt-5 md:px-6">
+            <div className="flex flex-col gap-4 border-t border-[var(--tg-line)] px-5 pb-6 pt-5 md:px-6">
               <DataTable
                 label="Four benchmark runs comparison"
                 minWidth="min-w-[525px]"

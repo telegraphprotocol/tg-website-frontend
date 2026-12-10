@@ -7,6 +7,7 @@ import { Features } from "@/components/landing/redesign/features";
 import { Applications } from "@/components/landing/redesign/applications";
 import { TryAnjoman } from "@/components/landing/redesign/try-anjoman";
 import { GetStarted } from "@/components/landing/redesign/get-started";
+import { Team } from "@/components/landing/redesign/team";
 import { ThemeScope } from "@/components/landing/redesign/theme-scope";
 import { StructuredData } from "@/components/structured-data";
 
@@ -32,6 +33,7 @@ export default function Home() {
         <Applications />
         <TryAnjoman />
         <GetStarted />
+        <Team />
       </ThemeScope>
     </>
   );
