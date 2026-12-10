@@ -79,6 +79,7 @@ const latest = [
 ]
 
 const body = "m-0 text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]"
+const lead = "m-0 text-[14px] font-medium leading-[1.85] text-[var(--tg-fg)] md:font-semibold"
 const small = "m-0 text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]"
 const label = "m-0 text-[12px] font-normal uppercase tracking-[0.18em] text-[var(--tg-fg-faint)]"
 const tight = "py-12! md:py-16!"
@@ -92,10 +93,11 @@ function B({ children }: { children: ReactNode }) {
 }
 
 // Collapsed by default; the heading doubles as the toggle, so the closed state stays one line tall
-function Expandable({ id, n, title, children }: { id: string; n: string; title: string; children: ReactNode }) {
+function Expandable({ id, n, title, open, children }: { id: string; n: string; title: string; open?: boolean; children: ReactNode }) {
   return (
     <details
       id={id}
+      open={open}
       className="group scroll-mt-24 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]"
     >
       <summary className="flex cursor-pointer select-none list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--tg-surface-strong)] group-open:bg-[var(--tg-surface-strong)] md:gap-5 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
@@ -240,17 +242,20 @@ export default function SpecialistAdvantageSynopsisPage() {
             <div className="mt-8 flex max-w-[860px] flex-col gap-5 text-[15px] leading-[1.8] text-[var(--tg-fg-dim)] md:mt-[clamp(14px,3vh,32px)] md:max-w-[min(940px,100%)] md:gap-[clamp(8px,1.8vh,20px)] md:text-[clamp(13px,min(1.15vw,1.95vh),17px)] md:leading-[1.7] lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-x-[clamp(32px,4vw,64px)] lg:text-[clamp(12px,min(1.1vw,1.75vh),17px)] lg:leading-[1.65]">
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
               <p className="m-0">
-                Telegraph is an <B>open intelligence marketplace</B> where people and businesses can produce, sell and purchase specialist intelligence. Providers are ranked on independently measured performance, compete on quality and reach customers worldwide. Consumers request the
+                <B>Telegraph is an open intelligence marketplace where people and businesses can produce, sell and purchase specialist intelligence.</B> Providers are ranked on independently measured performance, compete on quality and reach customers worldwide. Consumers request the
                 intelligence they need through one integration, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
               </p>
               <p className="m-0">
-                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS)</B> that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access fulfilled 82.9% of requests, compared with 27.4% for Claude Sonnet 5.5, and outperformed all four
-                standalone frontier models on overall intelligence fulfilment.
+                <B>
+                  By selecting and combining the best-performing available specialists, Telegraph has built a Large Intelligence System (LIS) that can grow in breadth, quality and complexity. In our latest benchmark, LIS with marketplace access fulfilled 82.9% of requests, compared with 27.4% for Claude Sonnet 5.5 running without
+                  external tools.
+                </B>{" "}
+                LIS outperformed all four standalone frontier models on overall intelligence fulfilment.
               </p>
               </div>
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
               <p className="m-0">
-                <B>LIS scales beyond any single model or engineering team</B>. Providers develop and operate their own technology, evaluators improve how quality is measured, and Telegraph improves its deliberately lean core. All three can advance independently and
+                LIS scales beyond any single model or engineering team. Providers develop and operate their own technology, evaluators improve how quality is measured, and Telegraph improves its deliberately lean core. All three can advance independently and
                 simultaneously, allowing faster expansion with lower internal development requirements. Even advances in frontier AI can advance LIS, alongside progress across entire industries, without repeating the research, training and
                 computing investment behind them.
               </p>
@@ -272,16 +277,16 @@ export default function SpecialistAdvantageSynopsisPage() {
 
         <Section id="explained" className="py-8! md:py-10!">
           <div className="flex flex-col gap-3">
-        <Expandable id="market" n="01" title="An open market for intelligence">
+        <Expandable id="market" n="01" title="An open market for intelligence" open>
           <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
             <div className="flex flex-col gap-4">
-              <p className={body}>Telegraph is an open marketplace where individuals, businesses and institutions can produce, sell and purchase specialist intelligence. Providers can contribute using their own AI models, software, data, APIs and computing services.</p>
-              <p className={body}>Participation is also open to people who can develop ways to measure the quality of that intelligence. These independent participants, called evaluators, develop tests to establish how well providers perform different tasks.</p>
-              <p className={body}>Providers are ranked on their performance and earn money when their intelligence is purchased. Better performance can bring more customers, giving providers a reason to improve and introduce new capabilities.</p>
-              <p className={body}>
-                Through one integration, consumers can request the intelligence they need without having to discover or integrate individual providers. As the marketplace expands, they gain access to new and better intelligence through the same connection, while providers can reach and
-                earn from customers who have never integrated with them directly. Consumers pay only for the intelligence they use.
+              <p className={lead}>
+                Through one integration, consumers can access new and better intelligence without integrating individual providers and pay only for what they use. Providers compete on independently measured performance and can reach and earn from customers who have never integrated with them
+                directly.
               </p>
+              <p className={body}>Telegraph is open to individuals, businesses and institutions. Providers can contribute using their own AI models, software, data, APIs and computing services.</p>
+              <p className={body}>Participation is also open to people who can develop ways to measure the quality of that intelligence. These independent participants, called evaluators, develop tests to establish how well providers perform different tasks.</p>
+              <p className={body}>Providers earn money when their intelligence is purchased. Better performance can bring more customers, giving providers a reason to improve and introduce new capabilities.</p>
             </div>
             <Box className="self-start" >
               <div aria-label="Providers sell intelligence to consumers; independent evaluators measure quality and determine rankings" role="group">
@@ -317,11 +322,14 @@ export default function SpecialistAdvantageSynopsisPage() {
 
         <Expandable id="how-intelligence-quality-is-measured" n="02" title="How intelligence quality is measured">
           <div className="mt-8 flex max-w-[900px] flex-col gap-4">
+            <p className={lead}>
+              Providers compete to deliver better intelligence, while independent evaluators compete to develop better ways of measuring its quality. Both can improve independently and simultaneously, across entire industries.
+            </p>
             <p className={body}>
               Different tasks require different ways of measuring performance. Assessing financial intelligence, detecting manipulated videos and evaluating scientific research each requires its own expertise, evidence and methods.
             </p>
             <p className={body}>
-              On Telegraph, independent contributors can develop evaluation methods and provide the material used to test them. Just as providers compete to deliver better intelligence, evaluators compete to measure its quality more reliably.
+              On Telegraph, independent contributors can develop evaluation methods and provide the material used to test them.
             </p>
             <p className={body}>
               The protocol is designed to independently verify competing evaluation methods using previously unseen test material. A qualified method becomes authoritative for its task, with independent Validators using it to assess providers and finalise their rankings. Better
@@ -331,7 +339,7 @@ export default function SpecialistAdvantageSynopsisPage() {
               As the marketplace expands into new industries, specialists in those fields can develop the methods needed to measure intelligence within them. Telegraph does not need to develop every method of evaluation itself.
             </p>
             <p className={body}>
-              Both intelligence and the ability to measure its quality can therefore improve independently and simultaneously. Consumers benefit from better intelligence, providers are rewarded through paid demand, and LIS becomes more capable.
+              Consumers benefit from better intelligence, providers gain opportunities to earn through paid demand, and LIS becomes more capable.
             </p>
           </div>
         </Expandable>
@@ -339,19 +347,22 @@ export default function SpecialistAdvantageSynopsisPage() {
         <Expandable id="lis" n="03" title="Introducing the Large Intelligence System (LIS)">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.18fr_.82fr] md:gap-12">
             <div className="flex flex-col gap-4">
+              <p className={lead}>
+                Through a single request, consumers can obtain intelligence from multiple specialists without having to discover, select or manage the underlying capabilities themselves. Telegraph identifies what is needed, brings the findings together and checks whether the consumer&apos;s
+                objective has been addressed.
+              </p>
               <p className="m-0 text-[16px] leading-[1.7] text-[var(--tg-fg)]">No single provider needs to be the best at everything.</p>
               <p className={body}>A business investigating a potential supplier, for example, might need company records, financial information, fraud detection and trade intelligence. Different specialists may perform best in each of these areas.</p>
               <p className={body}>
-                Through a single request, Telegraph identifies what is needed, selects specialists based on their measured performance, gathers their findings in parallel where possible and brings them together. It checks whether the customer has received what they asked for, seeks
-                additional intelligence where necessary and identifies any remaining gaps.
+                Telegraph selects specialists based on their measured performance, gathers their findings in parallel where possible, seeks additional intelligence where necessary and identifies any remaining gaps.
               </p>
             </div>
             <Box className="self-start border-l-2 border-l-[var(--tg-fg)]">
               <span className={`${label} block`}>Large Intelligence System</span>
-              <p className="m-0 mt-4 text-[14px] leading-[1.8] text-[var(--tg-fg)]">
-                By bringing the strengths of different specialists together through an open marketplace, Telegraph has built what we call a <strong className="font-semibold">Large Intelligence System (LIS).</strong>
+              <p className={`${lead} mt-4`}>
+                By bringing the strengths of different specialists together through an open marketplace, Telegraph has built a Large Intelligence System (LIS) that can grow in breadth, quality and complexity, addressing increasingly sophisticated consumer objectives as the marketplace
+                expands.
               </p>
-              <p className={`${body} mt-3`}>Its scale comes from the range and quality of intelligence available to it, and what it can accomplish by bringing different capabilities together.</p>
             </Box>
           </div>
           <h3 className={`${label} mt-10`}>LIS can grow in three ways</h3>
@@ -383,13 +394,14 @@ export default function SpecialistAdvantageSynopsisPage() {
             </Box>
           </div>
           <p className={`${body} mt-6 text-[var(--tg-fg)]`}>Every new capability adds to what LIS can do and what becomes possible when it is combined with the intelligence already available.</p>
-          <p className={`${body} mt-4 text-[var(--tg-fg)]`}>As LIS becomes more capable, it can address more consumer needs, creating further demand and economic opportunities within the marketplace.</p>
+          <p className={`${lead} mt-4`}>As the marketplace grows, LIS can become more capable, creating greater consumer value, paid demand and economic opportunities that encourage further participation and development.</p>
         </Expandable>
 
         <Expandable id="comparison" n="04" title="Two ways to build intelligence: LLM and LIS">
-          <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-12">
-            <p className={body}>Developing new capabilities within frontier models can require research breakthroughs, years of experimentation, large-scale training and substantial computing investment.</p>
-            <p className={body}>LIS can benefit from capabilities others have already developed, without repeating the research, investment or training behind them.</p>
+          <div className="mt-8 max-w-[900px]">
+            <p className={lead}>
+              Developing new capabilities within frontier language models can require substantial research, training and computing investment. LIS can benefit from independently developed capabilities without repeating the research, investment or training behind them.
+            </p>
           </div>
           <div aria-label="Comparison of developing frontier language models and LIS" className="mt-8 overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)]" role="table">
             <div className="hidden grid-cols-[180px_1fr_1fr] border-b border-[var(--tg-line)] md:grid" role="row">
@@ -425,9 +437,11 @@ export default function SpecialistAdvantageSynopsisPage() {
         </Expandable>
 
         <Expandable id="small-team" n="05" title="How a small team built a large system">
-          <div className="mt-8 flex max-w-[900px] flex-col gap-3">
-            <p className={body}>Telegraph was designed to scale intelligence efficiently through independent participation, competition and evaluation, without having to develop and operate every underlying capability itself.</p>
-            <p className={body}>Three independent sources contribute to the development of LIS:</p>
+          <div className="mt-8 max-w-[900px]">
+            <p className={lead}>
+              Telegraph was designed to scale intelligence efficiently through independent participation. Providers develop better intelligence, evaluators improve how quality is measured, and Telegraph improves how intelligence is delivered. All three can advance independently and
+              simultaneously.
+            </p>
           </div>
           <div className="mt-6 grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-3">
             <Box>
@@ -453,26 +467,30 @@ export default function SpecialistAdvantageSynopsisPage() {
           </div>
           <Box className="mt-4 text-center md:mt-0">
             <strong className="block text-[16px] font-medium text-[var(--tg-fg)]">All three can improve at the same time.</strong>
-            <span className="mt-2 block text-[13px] leading-[1.7] text-[var(--tg-fg-dim)]">LIS can deliver better intelligence even when the AI model coordinating the work remains unchanged.</span>
           </Box>
           <div className="mt-8 flex max-w-[900px] flex-col gap-4">
+            <p className={body}>LIS can deliver better intelligence even when the AI model coordinating the work remains unchanged.</p>
             <p className={body}>Telegraph does not need to fund the research, develop the technology or operate the infrastructure behind every capability it acquires. Independent participants can also develop the methods used to evaluate those capabilities.</p>
             <p className={body}>As more people participate, the development contributing to LIS can extend far beyond the resources of Telegraph&apos;s own engineering team. This creates the potential for much faster expansion and lower internal development costs.</p>
+            <p className={body}>The efficiency of this architecture remains an advantage regardless of the size of Telegraph&apos;s team, investment or available computing resources.</p>
           </div>
         </Expandable>
 
         <Expandable id="progress" n="06" title="Progress across entire industries">
           <div className="mt-8 grid gap-8 md:grid-cols-[1.2fr_.8fr] md:gap-12">
             <div className="flex flex-col gap-4">
-              <p className={body}>When a frontier AI laboratory develops a better model, that model can also make LIS more capable once it is connected to the marketplace and evaluated.</p>
-              <p className={body}>The same applies to advances in financial intelligence, cybersecurity, scientific research, enterprise software and other industries.</p>
-              <p className={body}>
-                Advances in language models, specialist intelligence and independent evaluation can all contribute to LIS simultaneously. Its ability to deliver better intelligence grows through their collective progress, without depending on the advancement of any single model.
+              <p className={lead}>
+                Advances in frontier AI, specialist intelligence and independent evaluation across entire industries can all contribute to LIS. Telegraph can benefit from their collective progress without having to make every technological breakthrough itself.
               </p>
-              <p className="m-0 text-[16px] leading-[1.7] text-[var(--tg-fg)]">Telegraph does not need to make every technological breakthrough itself to benefit from it.</p>
+              <p className={body}>When a frontier AI laboratory develops a better model, that model can also make LIS more capable once it is connected to the marketplace and evaluated.</p>
+              <p className={body}>
+                The same applies to advances in financial intelligence, cybersecurity, scientific research, enterprise software and other industries. The ability of LIS to deliver better intelligence does not depend on the advancement of any single model.
+              </p>
             </div>
             <div className="flex flex-col gap-4 md:border-l md:border-[var(--tg-line)] md:pl-8">
-              <p className={body}>People, businesses and countries can also produce, sell and purchase intelligence using their own models, infrastructure and expertise. This opens a path towards greater AI sovereignty and gives locally developed AI access to a wider market.</p>
+              <p className={lead}>
+                People, businesses and countries can produce, sell and purchase intelligence using their own technology, infrastructure and expertise, opening a path towards greater AI sovereignty and participation in a global intelligence economy.
+              </p>
               <p className={body}>Our future research will explore how LIS can learn from its past results and evaluations to become better at using the intelligence available to it.</p>
             </div>
           </div>
@@ -504,6 +522,11 @@ export default function SpecialistAdvantageSynopsisPage() {
             retrieval tools, and Gemini used native search and URL context.
           </p>
 
+          <p className={`${lead} mt-6 max-w-[960px]`}>
+            Telegraph led the standard intelligence tests in all four runs. With marketplace access, it achieved 82.9% overall fulfilment against 27.4% for standalone Claude Sonnet 5.5, and 81.6% against 80.6% for Claude in the tool-enabled comparison. Claude led the commercial workflows in
+            the tool-enabled comparison.
+          </p>
+
           <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
             <ComparisonPanel
               title="Standalone comparison"
@@ -518,12 +541,12 @@ export default function SpecialistAdvantageSynopsisPage() {
               bars={toolBars}
               standard={["89.7%", "Standard · 227/253"]}
               commercial={["37.0%", "Commercial · 17/46"]}
-              footnote="Claude Sonnet 5.5 led the commercial workflows in this comparison: 63.0% · 29/46. GPT 6.1 Terra was not tested."
+              footnote="Standard requests: Telegraph 227/253 (89.7%), Claude Sonnet 5.5 212/253 (83.8%). Claude Sonnet 5.5 led the commercial workflows in this comparison: 63.0% · 29/46. GPT 6.1 Terra was not tested."
             />
           </div>
 
           <div className="mt-12 min-w-0">
-              <h3 className={label}>Commercial results across several successive runs</h3>
+              <h3 className={label}>Commercial results across two successive executions</h3>
               <p className={`${small} mt-2`}>8–9 December · Standalone comparison · Same coordinating model and commercial criteria</p>
               <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--tg-line)] bg-[var(--tg-line)] md:grid-cols-4">
                 {[
@@ -542,8 +565,7 @@ export default function SpecialistAdvantageSynopsisPage() {
               <p className={`${small} mt-3`}>Recorded test payments exclude Telegraph’s own AI and infrastructure costs. The dates show when the tests ran, not how long development took. These results show the observed improvement between two executions</p>
           </div>
 
-          <p className="m-0 mt-8 text-[13px] leading-[1.85] text-[var(--tg-fg)]">Telegraph led the standard intelligence tests in all four runs. In the tool-enabled comparison, Telegraph fulfilled 89.7% of standard requests (227/253), compared with 83.8% for Claude Sonnet 5.5 (212/253). Claude led the commercial workflows.</p>
-          <p className={`${small} mt-3 max-w-[960px]`}>
+          <p className={`${small} mt-8 max-w-[960px]`}>
             Fulfilment measures whether the requested intelligence was delivered; factual accuracy was assessed separately. Under the stricter factual criteria, Telegraph recorded 154/253 standard and 2/46 commercial successes in the latest run; GPT recorded 5/46 verified commercial
             successes. Some reference material is missing, and the criteria for 145 standard requests changed between the last two runs.
           </p>

@@ -19,7 +19,7 @@ const FEATURES = [
     eyebrow: "Reliability",
     icon: ShieldCheck,
     title: "Providers fail. Your results don't.",
-    body: "Providers lose quality, go down or hit rate limits. Telegraph keeps ranking them, and sends your request to the next best one when the leader slips. You change nothing.",
+    body: "Telegraph continuously measures provider performance and can select alternatives when providers become unavailable or their performance declines. Your integration stays the same.",
   },
   {
     eyebrow: "Control",

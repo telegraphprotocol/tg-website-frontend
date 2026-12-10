@@ -26,9 +26,9 @@ export function Ranking() {
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] md:gap-16">
         <div className="md:order-2">
           <SectionHeading
-            lede="A general-purpose AI model can answer questions about almost anything, but a specialist weather service can be better at predicting tomorrow's weather. Telegraph measures performance for each task, so you don't have to work out which provider to use."
+            lede="Get the best-performing available intelligence for each task, based on independently measured performance. As better providers emerge, you benefit automatically, without changing your integration."
           >
-            A specialist beats a general model on its own task.
+            The right intelligence for every task.
           </SectionHeading>
           <Reveal delay={250} className="mt-8">
             <CtaButton
