@@ -9,7 +9,7 @@ const ext = (name: string) => name.split(".").pop()!.toUpperCase()
 
 const PRIMARY = [
   { name: "The_Specialist_Advantage.pdf", title: "The Specialist Advantage", detail: "Report" },
-  { name: "Technical_Appendix.pdf", title: "Technical appendix", detail: "Every model comparison, category table, matched outcome and delivery measurement" },
+  { name: "Technical_Appendix.pdf", title: "Technical appendix", detail: "Every model comparison, category table, matched outcome, delivery measurement and requirement-level factual assessment table" },
 ]
 
 function Badge({ children }: { children: string }) {
@@ -81,7 +81,7 @@ export function Evidence({ sizes }: { sizes: Record<string, number> }) {
       </p>
       <p className="m-0 mt-5">
         <a
-          className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-line-strong)] px-5 text-[13px] font-medium text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-surface-hi)]"
+          className="inline-flex h-11 items-center rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 text-[13px] font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85"
           href="https://github.com/telegraphprotocol/specialist-advantage"
           target="_blank"
           rel="noopener noreferrer"

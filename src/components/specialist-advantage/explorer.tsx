@@ -110,6 +110,7 @@ const attainmentGroups: MatrixGroup[] = [
         { label: "Unverified", value: (r) => String(r.unverified_requirements) },
         { label: "Incorrect", value: (r) => String(r.incorrect_requirements) },
         { label: "Contradicted", value: (r) => String(r.contradicted_requirements) },
+        { label: "N/A", value: (r) => String(r.requirements - r.verified_requirements - r.unverified_requirements - r.incorrect_requirements - r.contradicted_requirements) },
       ],
     },
 ]
@@ -566,7 +567,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
       <Section id="compare">
         <SectionHeading
           eyebrow="Performance across all tests"
-          lede="Telegraph led standard intelligence fulfilment in all four executions. In the tool-enabled comparison (Test 2), Telegraph fulfilled 89.7% of standard requests and Claude Sonnet 5.5 fulfilled 83.8%. Claude led commercial workflows, 63.0% to 37.0%."
+          lede="Telegraph led standard intelligence fulfilment in all four executions. In the custom tool-enabled comparison (Test 2), Telegraph fulfilled 89.7% of standard requests and Claude Sonnet 5.5 fulfilled 83.8%. Claude led commercial workflows, 63.0% to 37.0%."
         >
           Fulfilment, verification, latency
         </SectionHeading>
@@ -585,7 +586,7 @@ export function Explorer({ data, improvement }: { data: Results; improvement?: R
           <h3 className="m-0 mb-5 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">All four executions · {SUITES.find((s) => s.id === suite)?.label}</h3>
           <ExecutionsChart data={data} suite={suite} metric={metric} metricLabel={METRICS.find((m) => m.id === metric)?.label ?? ""} />
         </Panel>
-        <Note>Test 2 is the tool-enabled comparison: the comparison models had external tools. The other three executions are standalone comparisons. The lines join executions for readability; each point is a separate run.</Note>
+        <Note>Test 2 is the custom tool-enabled comparison: the comparison models had external tools. The other three executions are standalone comparisons. The lines join executions for readability; each point is a separate run.</Note>
         <h3 className="m-0 mt-12 text-[11px] font-normal uppercase tracking-[0.2em] text-[var(--tg-fg-faint)]">
           Selected execution · {data.tests[test]} · {MODES[test]}
         </h3>

@@ -60,7 +60,7 @@ export function Methodology({ data }: { data: Results }) {
               The commercial workflows were created by translating the intelligence requirements of real applications built on Telegraph into individual prompts, and testing whether Telegraph could deliver that intelligence <B>without running the original applications</B>.
             </p>
             <p className="m-0">
-              The standalone comparisons (Test 3, Test 2 rerun and Test 1) compare Telegraph with language models run through their inference APIs. The tool-enabled comparison (Test 2) gives the competing models custom tools. Telegraph used its integrated specialist providers; both latest Telegraph runs used <B>Claude Sonnet 5.5</B> to coordinate the work.
+              The standalone comparisons (Test 3, Test 2 rerun and Test 1) compare Telegraph with language models run through their inference APIs. The custom tool-enabled comparison (Test 2) gives the competing models custom tools. Telegraph used its integrated specialist providers; both latest Telegraph runs used <B>Claude Sonnet 5.5</B> to coordinate the work.
             </p>
           </div>
         </Block>
@@ -106,7 +106,7 @@ export function Methodology({ data }: { data: Results }) {
           <div className={`mt-5 border-t border-[var(--tg-line-soft)] pt-4 ${prose}`}>
             <p className="m-0">Standalone comparisons used the model inference APIs without external tools.</p>
             <p className="m-0">
-              The tool-enabled comparison (Test 2) supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
+              The custom tool-enabled comparison (Test 2) supplied <B>Brave Search and HTTP fetching</B> for Claude and Kimi (six rounds, 12 calls, 8,000-token cap); Gemini used Google Search and URL context.
             </p>
             <p className="m-0">Later standalone configurations allow 16,000 output tokens. GPT 6.1 Terra joins Test 2 rerun and Test 3; it was not tested in Test 1 or Test 2.</p>
           </div>
@@ -131,6 +131,9 @@ export function Methodology({ data }: { data: Results }) {
             </p>
             <p className="m-0">
               <B>Fulfilled workflows were not all independently verified:</B> in the latest run, 154 Telegraph standard answers and two commercial answers met the verified-fulfilment criterion.
+            </p>
+            <p className="m-0">
+              Strict verified success requires fulfilment, at least one independently verified factual requirement and all remaining requirements verified or not applicable. Not applicable includes undelivered and non-factual requirements. These classifications do not establish a comparative factual accuracy rate or guarantee factual correctness by LIS. The technical appendix gives complete requirement-level counts and limitations for all four runs.
             </p>
             <p className="m-0">
               The four executions use the same original requests. <B>Claude Opus 5.5</B> assessed answers under <B>rubric v1.0</B> using requirements established before grading, blinded answer identifiers, sealed grade records and subsequent unblinding. These classifications are produced by the grader. The rubric was originally scoped to Test 2 and applied to the combined series.
