@@ -162,7 +162,7 @@ function Detail({ c, test, setTest }: { c: CaseDetail; test: string; setTest: (t
       </div>
 
       <p className="m-0 mt-4 text-[12px] text-[var(--tg-fg-faint)]">
-        {test === "t2" ? "Tool-enabled comparison: the competing models had custom tools." : "Standalone comparison: the competing models used their inference APIs only."} Telegraph used its integrated specialist providers.
+        {test === "t2" ? "Custom tool-enabled comparison: the competing models had custom tools." : "Standalone comparison: the competing models used their inference APIs only."} Telegraph used its integrated specialist providers.
       </p>
 
       <div className="mt-4 flex flex-col gap-4">

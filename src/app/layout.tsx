@@ -32,15 +32,8 @@ export const metadata: Metadata = {
   description:
     "One integration gives agents, applications and enterprises access to an ever-evolving marketplace of specialist intelligence, continuously evaluated and ranked by task.",
   keywords: [
-    "AI on-chain",
-    "blockchain AI",
-    "tradeable signals",
-    "Bittensor",
     "AI inference",
-    "on-chain signals",
-    "decentralized AI",
     "AI marketplace",
-    "blockchain intelligence",
     "Telegraph Protocol",
   ],
   authors: [{ name: "Telegraph Protocol" }],

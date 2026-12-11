@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { EVIDENCE_PATH, Evidence, ExploreEvidence } from "@/components/specialist-advantage/evidence"
 import { Explorer } from "@/components/specialist-advantage/explorer"
 import { Methodology } from "@/components/specialist-advantage/methodology"
+import { SectionHash } from "@/components/specialist-advantage/section-hash"
 import { Economics, Meaning, SynopsisLink } from "@/components/specialist-advantage/narrative"
 import { Eyebrow } from "@/components/landing/redesign/shared"
 import { ThemeScope } from "@/components/landing/redesign/theme-scope"
@@ -36,7 +37,7 @@ export default async function SpecialistAdvantagePage() {
   const [data, sizes] = await Promise.all([loadResults(), loadFileSizes()])
   const get = (test: string, suite: string) => data.metrics.find((m) => m.test === test && m.suite === suite && m.system === "TELEGRAPH")!
   const headline = [
-    { m: get("t2", "standard"), text: "of standard requests fulfilled", note: "Tool-enabled comparison (Test 2)" },
+    { m: get("t2", "standard"), text: "of standard requests fulfilled", note: "Custom tool-enabled comparison (Test 2)" },
     { m: get("t3r", "standard"), text: "of standard requests fulfilled", note: "Standalone comparison (Test 3)" },
     { m: get("t3r", "commercial"), text: "of commercial workflows fulfilled", note: "Standalone comparison (Test 3)" },
   ]
@@ -44,6 +45,7 @@ export default async function SpecialistAdvantagePage() {
   return (
     <ThemeScope>
       <main className="text-[var(--tg-fg)]">
+        <SectionHash />
         <header className="flex flex-col md:min-h-[100svh] border-b border-[var(--tg-line)] px-4 pb-16 pt-28 md:px-8 md:pb-20 md:pt-32">
           <div className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-14">
             <div>
@@ -72,7 +74,7 @@ export default async function SpecialistAdvantagePage() {
             </div>
             <div>
             <p className="m-0 max-w-[860px] text-[13px] leading-[1.7] text-[var(--tg-fg)]">
-              Fulfilment and factual accuracy are measured separately.{" "}
+              Intelligence fulfilment is the primary benchmark measure. Separate factual assessments and strict verified success describe the recorded evidence, not an overall factual accuracy rate.{" "}
               <a className="underline underline-offset-2" href="/specialist-advantage/files/Technical_Appendix.pdf">
                 How we tested
               </a>
@@ -89,6 +91,9 @@ export default async function SpecialistAdvantagePage() {
               </a>
               <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="/specialist-advantage/files/Technical_Appendix.pdf">
                 Technical appendix
+              </a>
+              <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="https://github.com/telegraphprotocol/specialist-advantage" target="_blank" rel="noopener noreferrer">
+                GitHub repository ↗
               </a>
               <a className="inline-flex min-h-[44px] items-center underline underline-offset-2 md:min-h-0" href="#downloads">
                 All downloads

@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
+import { ArrowUpRight, BookOpen, FileText } from "lucide-react"
 import { ArrowDownLine, ArrowRightLine, Box, Eyebrow, Section, SectionHeading } from "@/components/landing/redesign/shared"
 import { ThemeScope } from "@/components/landing/redesign/theme-scope"
+import { SectionHash } from "@/components/specialist-advantage/section-hash"
 import { OpenOnHash } from "./open-on-hash"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://telegraphprotocol.com"
@@ -28,6 +30,34 @@ export const metadata: Metadata = {
 
 const FULL_RESEARCH = "/specialist-advantage/full-research"
 const EVIDENCE_REPO = "https://github.com/telegraphprotocol/specialist-advantage"
+
+const RESOURCES = [
+  { label: "Report", tag: "PDF", href: "/specialist-advantage/files/The_Specialist_Advantage.pdf", Icon: FileText },
+  { label: "Appendix", tag: "PDF", href: "/specialist-advantage/files/Technical_Appendix.pdf", Icon: FileText },
+  { label: "Full research", href: FULL_RESEARCH, Icon: BookOpen },
+  { label: "GitHub", href: EVIDENCE_REPO, Icon: ArrowUpRight, external: true },
+]
+
+// One line of buttons to the report, PDFs, evidence explorer and repository, used at the top and the end of the page.
+// Scrolls sideways instead of wrapping when the screen is too narrow.
+function ResourceButtons({ className = "" }: { className?: string }) {
+  return (
+    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+      {RESOURCES.map(({ label, tag, href, Icon, external }) => (
+        <a
+          key={label}
+          className={`inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[var(--tg-line-strong)] bg-[var(--tg-surface)] px-4 text-[13px] font-medium text-[var(--tg-fg)] no-underline transition-colors hover:border-[var(--tg-fg)] hover:bg-[var(--tg-surface-strong)] ${className}`}
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          <Icon className="h-4 w-4 text-[var(--tg-fg-dim)]" aria-hidden />
+          {label}
+          {tag && <span className="rounded-sm border border-[var(--tg-line-strong)] px-1 text-[10px] font-medium tracking-[0.08em] text-[var(--tg-fg-dim)]">{tag}</span>}
+        </a>
+      ))}
+    </div>
+  )
+}
 
 const bars = [
   { name: "Telegraph (LIS)", count: "248/299", pct: "82.9%", width: "82.94314381%", highlight: true },
@@ -76,6 +106,15 @@ const latest = [
   ["GPT 6.1 Terra", "61/253", "9/46", "12.4s", "0.415", "52 / 5"],
   ["Kimi K2.5", "56/253", "2/46", "12.5s", "0.202", "40 / 0"],
   ["Gemini 2.5 Flash", "47/253", "3/46", "17.0s", "0.338", "34 / 3"],
+]
+
+// Requirement-level factual assessment, latest standalone run (Test 3): 726 requirements per system
+const factual = [
+  ["Telegraph (LIS)", "726", "373", "266", "12", "7", "68"],
+  ["Claude Sonnet 5.5", "726", "214", "174", "8", "1", "329"],
+  ["GPT 6.1 Terra", "726", "218", "96", "7", "0", "405"],
+  ["Kimi K2.5", "726", "180", "178", "64", "8", "296"],
+  ["Gemini 2.5 Flash", "726", "168", "109", "46", "3", "400"],
 ]
 
 const body = "m-0 text-[14px] leading-[1.85] text-[var(--tg-fg-dim)]"
@@ -225,6 +264,7 @@ export default function SpecialistAdvantageSynopsisPage() {
         className="text-[var(--tg-fg)] [--tg-fg-dim:#d4d4d4] [--tg-fg-faint:#a8a8a8] [[data-tg-theme=light]_&]:[--tg-fg-dim:#2b2b30] [[data-tg-theme=light]_&]:[--tg-fg-faint:#52525a]"
       >
         <OpenOnHash />
+        <SectionHash />
         {/* On desktop the summary fills the first screen below the 72px sticky navbar; type, spacing and padding scale with the viewport height so it fits without scrolling */}
         <section
           id="summary"
@@ -233,10 +273,10 @@ export default function SpecialistAdvantageSynopsisPage() {
           <div className="mx-auto w-full max-w-[1180px]">
             <Eyebrow>Telegraph research · December 2026</Eyebrow>
             <h1 className="m-0 mt-5 text-[clamp(32px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.01em] md:mt-[clamp(10px,2vh,20px)] md:text-[clamp(28px,min(5vw,7.5vh),60px)]">
-              The Specialist Advantage
+              The marketplace for the world’s intelligence.
             </h1>
             <p className="m-0 mt-4 max-w-[900px] text-[clamp(15px,1.6vw,18px)] leading-[1.6] text-[var(--tg-fg-dim)] md:mt-[clamp(8px,1.6vh,16px)] md:text-[clamp(14px,min(1.6vw,2.4vh),18px)]">
-              Scaling specialist intelligence through an open marketplace
+              Scaling a Large Intelligence System (LIS) through an open marketplace.
             </p>
             <div className="mt-8 flex max-w-[860px] flex-col gap-5 text-[15px] leading-[1.8] text-[var(--tg-fg-dim)] md:mt-[clamp(14px,3vh,32px)] md:max-w-[min(940px,100%)] md:gap-[clamp(8px,1.8vh,20px)] md:text-[clamp(13px,min(1.15vw,1.95vh),17px)] md:leading-[1.7] lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-x-[clamp(32px,4vw,64px)] lg:text-[clamp(12px,min(1.1vw,1.75vh),17px)] lg:leading-[1.65]">
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
@@ -245,8 +285,8 @@ export default function SpecialistAdvantageSynopsisPage() {
                 intelligence they need through <B>one integration</B>, pay only for what they use and gain access to new and better capabilities without integrating individual providers.
               </p>
               <p className="m-0">
-                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS) that can grow in breadth, quality and complexity</B>. In our latest benchmark, LIS with marketplace access fulfilled <B>82.9% of requests</B>, compared with <B>27.4%</B> for Claude Sonnet 5.5 running without
-                external tools. LIS outperformed all four standalone frontier models on overall intelligence fulfilment.
+                By selecting and combining the best-performing available specialists, Telegraph has built a <B>Large Intelligence System (LIS) that can grow in breadth, quality and complexity</B>. In our latest benchmark, LIS fulfilled <B>82.9% of requests</B>, compared with <B>27.4%</B> for Claude Sonnet 5.5 running independently of
+                external tools, outperforming all four standalone language models.
               </p>
               </div>
               <div className="flex flex-col gap-5 md:gap-[clamp(8px,1.8vh,20px)]">
@@ -260,14 +300,16 @@ export default function SpecialistAdvantageSynopsisPage() {
               </p>
               </div>
             </div>
-            <p className="m-0 mt-8 md:mt-[clamp(12px,2.5vh,32px)]">
+            <div className="mt-8 flex flex-col gap-3 md:mt-[clamp(12px,2.5vh,32px)] lg:flex-row lg:items-center">
               <a
-                className="inline-flex h-11 items-center gap-2 rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 text-[14px] font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85 md:h-[clamp(34px,4.6vh,44px)]"
+                className="inline-flex h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-sm border border-[var(--tg-fg)] bg-[var(--tg-fg)] px-5 text-[14px] font-semibold text-[var(--tg-bg)] no-underline transition-opacity hover:opacity-85 md:h-[clamp(34px,4.6vh,44px)]"
                 href="#benchmarks"
               >
                 View benchmark results <span aria-hidden>↓</span>
               </a>
-            </p>
+              <span aria-hidden className="hidden h-6 w-px bg-[var(--tg-line-strong)] lg:block" />
+              <ResourceButtons className="md:h-[clamp(34px,4.6vh,44px)]" />
+            </div>
           </div>
         </section>
 
@@ -514,13 +556,13 @@ export default function SpecialistAdvantageSynopsisPage() {
           </p>
 
           <p className={`${small} mt-6 max-w-[960px]`}>
-            Both comparisons measure Telegraph&apos;s LIS, which kept its marketplace access throughout, against established language models. In the standalone comparison the models ran without external tools. In the tool-enabled comparison Claude and Kimi had custom search and
+            Both comparisons measure Telegraph&apos;s LIS, which kept its marketplace access throughout, against established language models. In the standalone comparison the models ran without external tools. In the custom tool-enabled comparison Claude and Kimi had custom search and
             retrieval tools, and Gemini used native search and URL context.
           </p>
 
           <p className={`${lead} mt-6 max-w-[960px]`}>
-            Telegraph led the standard intelligence tests in all four runs. With marketplace access, it achieved 82.9% overall fulfilment against 27.4% for standalone Claude Sonnet 5.5, and 81.6% against 80.6% for Claude in the tool-enabled comparison. Claude led the commercial workflows in
-            the tool-enabled comparison.
+            Telegraph led the standard intelligence tests in all four runs, achieving 82.9% overall fulfilment against 27.4% for standalone Claude Sonnet 5.5, and 81.6% against 80.6% for Claude in the custom tool-enabled comparison. Claude led the commercial workflows in
+            the custom tool-enabled comparison.
           </p>
 
           <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
@@ -532,7 +574,7 @@ export default function SpecialistAdvantageSynopsisPage() {
               commercial={["50%", "Commercial · 23/46"]}
             />
             <ComparisonPanel
-              title="Tool-enabled comparison"
+              title="Custom tool-enabled comparison"
               note="Test 2 · Requests fulfilled · 5 December"
               bars={toolBars}
               standard={["89.7%", "Standard · 227/253"]}
@@ -562,8 +604,8 @@ export default function SpecialistAdvantageSynopsisPage() {
           </div>
 
           <p className={`${small} mt-8 max-w-[960px]`}>
-            Fulfilment measures whether the requested intelligence was delivered; factual accuracy was assessed separately. Under the stricter factual criteria, Telegraph recorded 154/253 standard and 2/46 commercial successes in the latest run; GPT recorded 5/46 verified commercial
-            successes. Some reference material is missing, and the criteria for 145 standard requests changed between the last two runs.
+            Fulfilment measures whether the requested intelligence was delivered in a usable form. Separate benchmark assessments record factual evidence and stricter verified success; these are not an overall factual accuracy rate or a guarantee of factual correctness by LIS. The full
+            research and technical appendix provide the complete findings and limitations.
           </p>
 
           <details className="group mt-8 rounded-sm border border-[var(--tg-line)] bg-[var(--tg-surface)] transition-colors hover:border-[var(--tg-fg-faint)] open:border-[var(--tg-fg-faint)]">
@@ -590,7 +632,7 @@ export default function SpecialistAdvantageSynopsisPage() {
                   <>
                     Test 2
                     <Br />
-                    Tool-enabled
+                    Custom tool-enabled
                   </>,
                   <>
                     Test 2 rerun
@@ -607,7 +649,7 @@ export default function SpecialistAdvantageSynopsisPage() {
               />
               <p className={small}>
                 Combined fulfilment uses the respective standard and commercial assessment criteria for all 299 assigned requests. — means not tested. The selected workload spans five standard intelligence domains and ten commercial domains with relevant specialist supply. Test 2,
-                the tool-enabled comparison, provided Claude and Kimi custom search and retrieval tools; Gemini used native search and URL context. Both latest Telegraph runs used Claude Sonnet 5.5 to coordinate the work. Total comparative operating and development costs were not measured.
+                the custom tool-enabled comparison, provided Claude and Kimi custom search and retrieval tools; Gemini used native search and URL context. Both latest Telegraph runs used Claude Sonnet 5.5 to coordinate the work. Total comparative operating and development costs were not measured.
               </p>
 
               <h3 className={`${label} mt-4`}>Standard and commercial results across all runs</h3>
@@ -649,6 +691,41 @@ export default function SpecialistAdvantageSynopsisPage() {
                 rows={latest}
               />
               <p className={small}>*Telegraph: test-USDC payer charges only. Comparators: estimated USD gateway token charges plus applicable tool fees. These are different cost components.</p>
+
+              <h3 className={`${label} mt-4`}>Latest standalone results: factual assessment</h3>
+              <p className={small}>All 726 individual requirements per system, including those not delivered. Counts reflect the recorded benchmark assessments, not an overall factual accuracy rate.</p>
+              <DataTable
+                label="Requirement-level factual assessment, latest standalone run"
+                minWidth="min-w-[620px]"
+                head={[
+                  "System",
+                  "Total",
+                  "Verified",
+                  "Unverified",
+                  "Incorrect",
+                  <>
+                    Unresolved
+                    <Br />
+                    contradiction
+                  </>,
+                  "N/A",
+                ]}
+                rows={factual}
+              />
+              <p className={small}>
+                Verified = independently verified; unverified = not contradicted but not independently verified; incorrect = demonstrably incorrect; unresolved contradiction = contradicted without resolution; N/A = not applicable, including undelivered requirements and non-factual
+                requirements.
+              </p>
+              <p className={small}>
+                Telegraph recorded 156/299 strict verified successes (52.2%), including two commercial workflows; GPT recorded five verified commercial successes. Of Telegraph’s 248 fulfilled requests, 92 did not meet strict verified success. Each had at least one unverified requirement;
+                none had a recorded incorrect or unresolved contradictory requirement.
+              </p>
+              <p className={small}>
+                These counts measure the recorded factual assessment of individual requirements, not the proportion of factual claims that are correct. An unverified finding is neither established correct nor established incorrect. N/A is not a common set of subjective tasks: it
+                includes intelligence that was not delivered. A comparative accuracy rate for objectively verifiable requirements would require a system-independent classification and sufficient contemporaneous references. The full report and technical appendix contain the comparative
+                results and standard/commercial splits across all four runs.
+              </p>
+
               <p className={small}>
                 Claude Opus 5.5 assessed the recorded answers using rubric v1.0. All 5,382 outcomes, including eight non-200 executions, are retained. Among the 108 standard cases whose assessment requirements did not change between the last two runs, 87 were fulfilled in Test 2 rerun
                 and 86 in Test 3. Some contemporaneous reference bodies and 12 actual Test 2 Telegraph request files are missing. Standard reference labels remain proposed: 43 cases are flagged for review and 108 lack contemporaneous reference captures per run. Verified success
