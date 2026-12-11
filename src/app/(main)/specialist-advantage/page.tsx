@@ -32,9 +32,9 @@ const FULL_RESEARCH = "/specialist-advantage/full-research"
 const EVIDENCE_REPO = "https://github.com/telegraphprotocol/specialist-advantage"
 
 const RESOURCES = [
+  { label: "Full research", href: FULL_RESEARCH, Icon: BookOpen },
   { label: "Report", tag: "PDF", href: "/specialist-advantage/files/The_Specialist_Advantage.pdf", Icon: FileText },
   { label: "Appendix", tag: "PDF", href: "/specialist-advantage/files/Technical_Appendix.pdf", Icon: FileText },
-  { label: "Full research", href: FULL_RESEARCH, Icon: BookOpen },
   { label: "GitHub", href: EVIDENCE_REPO, Icon: ArrowUpRight, external: true },
 ]
 
