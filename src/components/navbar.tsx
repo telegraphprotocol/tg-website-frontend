@@ -10,6 +10,7 @@ import {
   FileBarChart,
   FileText,
   Lightbulb,
+  Mail,
   Menu,
   Moon,
   Newspaper,
@@ -18,7 +19,8 @@ import {
 } from "lucide-react";
 import { FaDiscord, FaXTwitter } from "react-icons/fa6";
 import { CtaButton } from "./landing/cta-button";
-import { GuideNavLink, GuideNavLinkOverlay } from "./guide-nav-link";
+import { GuideNavLinkMenu, GuideNavLinkOverlay } from "./guide-nav-link";
+import { TalkToTeamLink } from "./talk-to-team-link";
 import { THEMED_PATHS, useRedesignTheme } from "./landing/redesign/theme-context";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -152,7 +154,12 @@ export function Navbar() {
             <span className="font-semibold">Start now</span>
           </CtaButton>
 
-          <GuideNavLink />
+          <TalkToTeamLink
+            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-sm px-[18px] text-[14px] font-medium leading-none no-underline transition-colors ${chipTone}`}
+          >
+            <Mail className="h-4 w-4 opacity-80" aria-hidden />
+            <span>Talk to the team</span>
+          </TalkToTeamLink>
 
           <Link
             href="/why"
@@ -189,6 +196,10 @@ export function Navbar() {
                   : "pointer-events-none opacity-0 -translate-y-1"
               }`}
             >
+              <GuideNavLinkMenu
+                onClick={() => setMoreOpen(false)}
+                className={`flex items-center gap-3 rounded-sm px-3 py-2.5 text-[14px] font-medium text-[var(--tg-fg)] no-underline transition-colors ${isLight ? "hover:bg-black/5" : "hover:bg-[#1a1a1a]"}`}
+              />
               <Link
                 href={WHITEPAPER_URL}
                 onClick={() => setMoreOpen(false)}
@@ -369,12 +380,20 @@ export function Navbar() {
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
 
-          <GuideNavLinkOverlay onClick={close} />
+          <TalkToTeamLink
+            onClick={close}
+            className={`inline-flex items-center gap-3 rounded-sm px-4 py-3 text-[14px] font-medium no-underline transition-colors ${chipTone}`}
+          >
+            <Mail className="h-4 w-4 opacity-80" aria-hidden />
+            <span>Talk to the team</span>
+          </TalkToTeamLink>
 
           <span
             aria-hidden
             className="my-1 block h-px w-full bg-[var(--tg-line)]"
           />
+
+          <GuideNavLinkOverlay onClick={close} />
 
           <Link
             href={WHITEPAPER_URL}

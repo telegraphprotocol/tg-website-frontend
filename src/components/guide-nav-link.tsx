@@ -52,9 +52,8 @@ function useGuideChipTone() {
     : "bg-[#1a1a1a] text-[var(--tg-fg)] hover:bg-[#222]";
 }
 
-export function GuideNavLink({ onClick }: { onClick?: () => void }) {
+export function GuideNavLinkMenu({ onClick, className }: { onClick?: () => void; className?: string }) {
   const { progress, pct } = useGuideProgressPct();
-  const chipTone = useGuideChipTone();
 
   return (
     <Link
@@ -62,15 +61,15 @@ export function GuideNavLink({ onClick }: { onClick?: () => void }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className={`inline-flex h-10 items-center gap-2 rounded-sm px-[18px] text-[14px] font-medium leading-none no-underline transition-colors ${chipTone}`}
+      className={className}
     >
       <BookOpen className="h-4 w-4 opacity-80" aria-hidden />
-      <span>Guide</span>
+      <span className="flex-1">Guide</span>
       {progress && (
-        <>
+        <span className="flex items-center gap-2">
           <MiniBar pct={pct} />
           <span className="text-[11px] opacity-60">{pct}%</span>
-        </>
+        </span>
       )}
     </Link>
   );
