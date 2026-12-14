@@ -155,9 +155,9 @@ export function Navbar() {
           </CtaButton>
 
           <TalkToTeamLink
-            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-sm px-[18px] text-[14px] font-medium leading-none no-underline transition-colors ${chipTone}`}
+            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-sm border border-[var(--tg-fg)] px-[18px] text-[14px] font-semibold leading-none text-[var(--tg-fg)] no-underline transition-colors hover:bg-[var(--tg-fg)]/10`}
           >
-            <Mail className="h-4 w-4 opacity-80" aria-hidden />
+            <Mail className="h-4 w-4" aria-hidden />
             <span>Talk to the team</span>
           </TalkToTeamLink>
 
