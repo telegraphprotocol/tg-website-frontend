@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@/components/google-analytics";
@@ -105,6 +106,11 @@ export default function RootLayout({
       >
         <GoogleAnalytics />
         <XPixel />
+        <Script
+          src="https://analytics.telegraphprotocol.com/script.js"
+          data-website-id="c01400e5-86ca-4233-b06e-19da570e8b97"
+          strategy="afterInteractive"
+        />
         <Providers>{children}</Providers>
       </body>
     </html>
