@@ -2,7 +2,7 @@ import Script from 'next/script'
 
 const X_PIXEL_ID = 'rcv9y'
 
-// X (Twitter) conversion tracking base code and page-load conversion.
+// X (Twitter) base pixel and Specialist Advantage page-load conversion.
 export function XPixel() {
   if (process.env.NODE_ENV !== 'production') {
     return null
@@ -18,7 +18,9 @@ export function XPixel() {
           },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
           a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
           twq('config','${X_PIXEL_ID}');
-          twq('event','tw-rcv9y-rn7cf',{});
+          if (window.location.pathname === '/specialist-advantage') {
+            twq('event','tw-rcv9y-rn7cf',{});
+          }
         `,
       }}
     />
