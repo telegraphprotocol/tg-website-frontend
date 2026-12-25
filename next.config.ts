@@ -11,9 +11,19 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  // Keep the previous combined whitepaper PDF URL working
   async redirects() {
     return [
+      {
+        source: "/specialist-advantage\\:",
+        destination: "/specialist-advantage",
+        permanent: true,
+      },
+      {
+        source: "/specialist-advantage%3A",
+        destination: "/specialist-advantage",
+        permanent: true,
+      },
+      // Keep the previous combined whitepaper PDF URL working
       {
         source: "/Telegraph Whitepaper & Specification V2.0.pdf",
         destination: "/Telegraph Whitepaper & Specification V2.2.pdf",
