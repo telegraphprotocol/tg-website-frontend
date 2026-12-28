@@ -4,8 +4,7 @@ export type Job = {
   meta: string;
   summary: string;
   intro: string[];
-  sections: { heading: string; paragraphs?: string[]; items?: string[] }[];
-  links: [string, string][];
+  sections: { heading: string; paragraphs?: string[]; items?: string[]; links?: [string, string][] }[];
   howToApply: string;
 };
 
@@ -56,13 +55,13 @@ export const JOBS: Job[] = [
         paragraphs: [
           "In our standalone benchmark of 299 requests, Telegraph achieved 82.9% fulfilment, compared with 27.4% for the highest-performing standalone model tested.",
         ],
+        links: [
+          ["Specialist Report", "https://telegraphprotocol.com/specialist-advantage"],
+          ["Website", "https://telegraphprotocol.com"],
+          ["Product", "https://anjoman.ai"],
+          ["GitHub", "https://github.com/telegraphprotocol"],
+        ],
       },
-    ],
-    links: [
-      ["Specialist Report", "https://telegraphprotocol.com/specialist-advantage"],
-      ["Website", "https://telegraphprotocol.com"],
-      ["Product", "https://anjoman.ai"],
-      ["GitHub", "https://github.com/telegraphprotocol"],
     ],
     howToApply:
       "Tell us a little about yourself, share something you've built, and tell us which developers or platforms you'd reach out to first and why.",
