@@ -76,6 +76,22 @@ export default async function JobPage({ params }: Props) {
                 ))}
               </ul>
             )}
+            {section.links && (
+              <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[14px]">
+                {section.links.map(([text, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--tg-fg-dim)] underline underline-offset-4 hover:text-[var(--tg-fg)]"
+                    >
+                      {text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </Section>
       ))}
@@ -83,20 +99,6 @@ export default async function JobPage({ params }: Props) {
       <Section id="apply" className="!py-14 md:!py-20">
         <h2 className={h2}>How to apply</h2>
         <p className={`m-0 mt-6 max-w-[860px] ${body}`}>{job.howToApply}</p>
-        <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[14px]">
-          {job.links.map(([text, href]) => (
-            <li key={href}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--tg-fg-dim)] underline underline-offset-4 hover:text-[var(--tg-fg)]"
-              >
-                {text}
-              </a>
-            </li>
-          ))}
-        </ul>
         <ApplicationForm slug={job.slug} />
       </Section>
     </main>
