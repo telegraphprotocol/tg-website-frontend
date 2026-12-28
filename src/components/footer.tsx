@@ -115,6 +115,12 @@ export function Footer() {
             >
               Whitepaper
             </Link>
+            <Link
+              href="/careers"
+              className="text-[var(--tg-fg-dim)] no-underline hover:text-[var(--tg-fg)]"
+            >
+              Careers
+            </Link>
             <span
               aria-hidden
               className="hidden h-3.5 w-px bg-[var(--tg-line)] md:inline-block"
