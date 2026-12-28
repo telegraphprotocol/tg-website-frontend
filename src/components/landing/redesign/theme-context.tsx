@@ -11,7 +11,7 @@ import {
 const STORAGE_KEY = "tg-redesign-theme";
 
 /** Pages that follow the light/dark toggle. Every other page stays dark. */
-export const THEMED_PATHS = ["/", "/whitepaper", "/earn", "/why", "/specialist-advantage", "/specialist-advantage/full-research", "/specialist-advantage/benchmark-evidence"];
+export const THEMED_PATHS = ["/", "/whitepaper", "/earn", "/why", "/specialist-advantage", "/specialist-advantage/full-research", "/specialist-advantage/benchmark-evidence", "/careers", "/careers/developer-relations-lead"];
 
 type Theme = "dark" | "light";
 
