@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars -- link columns are not rendered yet */
 import Link from "next/link";
 import { FaDiscord, FaXTwitter } from "react-icons/fa6";
+import { ALTERNATIVES } from "@/content/alternatives/pages";
 
 const features = [
   "Lorem Ipsum",
@@ -121,6 +122,15 @@ export function Footer() {
             >
               Careers
             </Link>
+            {ALTERNATIVES.map(({ slug, name }) => (
+              <Link
+                key={slug}
+                href={`/alternatives/${slug}`}
+                className="text-[var(--tg-fg-dim)] no-underline hover:text-[var(--tg-fg)]"
+              >
+                {name} alternative
+              </Link>
+            ))}
             <span
               aria-hidden
               className="hidden h-3.5 w-px bg-[var(--tg-line)] md:inline-block"

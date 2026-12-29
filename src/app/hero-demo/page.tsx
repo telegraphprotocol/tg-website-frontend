@@ -6,6 +6,9 @@ import { LiveFeed } from "./live-feed";
 import { StatStrip } from "./stat-strip";
 import { VerificationSeal } from "./verification-seal";
 import { ReactNode } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 function MockHero({
   title,
