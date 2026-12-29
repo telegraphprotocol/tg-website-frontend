@@ -45,7 +45,11 @@ export function ApplicationForm({ slug }: { slug: string }) {
       const result = await submitApplication(slug, data).catch(() => ({
         error: "Something went wrong. Please try again.",
       }));
-      if (!result.error) return setSent(true);
+      if (!result.error) {
+        // X conversion event for the DevRel job ad.
+        if (slug === "developer-relations-lead") window.twq?.("event", "tw-rcv9y-ronmt", {});
+        return setSent(true);
+      }
       setError(result.error);
       // A Turnstile token can only be used once.
       if (widgetId.current) window.turnstile?.reset(widgetId.current);
