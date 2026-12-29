@@ -10,7 +10,11 @@ export function StructuredData() {
     logo: `${baseUrl}/t-logo.png`,
     description:
       "The marketplace where the world's intelligence competes for every task. Ranked by performance. Driven by demand.",
-    sameAs: ["https://x.com/Telegraphprotoc"],
+    sameAs: [
+      "https://x.com/Telegraphprotoc",
+      "https://github.com/telegraphprotocol",
+      "https://www.npmjs.com/package/@telegraphprotocol/telegraph-protocol-mcp",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Customer Service",
@@ -25,69 +29,19 @@ export function StructuredData() {
     url: baseUrl,
     description:
       "One integration gives agents, applications and enterprises access to an ever-evolving marketplace of specialist intelligence, continuously evaluated and ranked by task.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${baseUrl}/marketplace?search={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "AI Signal Marketplace",
+    serviceType: "Intelligence marketplace",
     provider: {
       "@type": "Organization",
       name: "Telegraph Protocol",
     },
     description:
-      "Telegraph Protocol provides a platform to buy and trade verified AI signals from Bittensor subnets. Turn real-world intelligence into market-ready signals including weather forecasts, media authenticity checks, sports analytics, and content verification.",
+      "The marketplace for the world's intelligence. Providers (miners) supply models, APIs, data and tools for defined tasks called Intents, and are ranked per Intent on measured performance.",
     areaServed: "Worldwide",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "AI Signals",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Weather Signals",
-            description:
-              "Buy on-demand, location-specific weather and environmental forecasts",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Media Signals",
-            description:
-              "Buy authenticity checks for media to detect AI-generated content",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Sport Signals",
-            description:
-              "Buy automated football match analytics and player tracking",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Content Signals",
-            description:
-              "Buy text authenticity checks to detect AI-generated content",
-          },
-        },
-      ],
-    },
   };
 
   return (

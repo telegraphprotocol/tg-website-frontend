@@ -6,6 +6,14 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /api/
 
+# AI crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
 # Sitemap location
 # Note: Update this URL with your actual domain
 Sitemap: https://telegraphprotocol.com/sitemap.xml

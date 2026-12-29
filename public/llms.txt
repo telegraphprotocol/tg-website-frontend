@@ -1,0 +1,26 @@
+# Telegraph
+
+> The marketplace for the world's intelligence. Providers (miners) supply models, APIs, data and tools for defined tasks called Intents, and are ranked per Intent on measured performance.
+
+An app or agent sends a request, a provider delivers a Signal, and the request is paid in USDC. Anjoman (anjoman.ai) is the product where people, developers and agents use Telegraph. Telegraph is on testnet today, using test USDC.
+
+## Telegraph
+
+- [Home](https://telegraphprotocol.com/): what Telegraph is
+- [Why Telegraph](https://telegraphprotocol.com/why): the thinking behind it
+- [Earn](https://telegraphprotocol.com/earn): supply intelligence, build evaluators or run a validator
+- [Whitepaper](https://telegraphprotocol.com/whitepaper): protocol design and economics
+- [The Specialist Advantage](https://telegraphprotocol.com/specialist-advantage): benchmark research
+- [Media](https://telegraphprotocol.com/media): press coverage and interviews
+
+## Comparisons
+
+- [Telegraph as an alternative to OpenRouter](https://telegraphprotocol.com/alternatives/openrouter)
+- [Telegraph as an alternative to Bittensor](https://telegraphprotocol.com/alternatives/bittensor)
+- [Telegraph as an alternative to Venice](https://telegraphprotocol.com/alternatives/venice)
+
+## Start now
+
+- [Anjoman](https://anjoman.ai): send a request
+- [Connect by MCP](https://anjoman.ai/docs/using/mcp-server): give an AI agent Telegraph
+- [Docs](https://anjoman.ai/docs): API keys, requests and payments

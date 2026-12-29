@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.telegraphprotocol.com" }],
+        destination: "https://telegraphprotocol.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/marketplace",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/specialist-advantage\\:",
         destination: "/specialist-advantage",
         permanent: true,

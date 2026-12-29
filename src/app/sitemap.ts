@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { ALTERNATIVES } from '@/content/alternatives/pages'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://telegraphprotocol.com'
@@ -6,13 +7,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/earn`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -24,34 +23,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/careers`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/careers/developer-relations-lead`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/media`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
+    ...['/whitepaper', '/specialist-advantage', ...ALTERNATIVES.map((a) => `/alternatives/${a.slug}`)].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      }),
+    ),
   ]
 }
-
